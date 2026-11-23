@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Artimo DJ v2.9 – sestaveno 23. 11. 2026 – Martin Hejhal. Jeden soubor, offline, Chrome/Edge. -->
+<!-- Artimo DJ v3.0 – sestaveno 23. 11. 2026 – Martin Hejhal. Jeden soubor, offline, Chrome/Edge. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -285,7 +285,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   .stage .sub{font-size:15px}
   .stage .side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .stage .kv{padding:8px 12px} .stage .kv b{font-size:20px}
-  .stage .kv:nth-child(3){grid-column:1 / -1}
+  .stage .kv:nth-child(4){grid-column:1 / -1}
   .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .controls .grow{display:none}
   .controls .btn.lg{font-size:14px;padding:14px 8px;min-width:0;white-space:normal}
@@ -357,8 +357,22 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
 /* ===== v2.9 ===== */
 .pstat{margin-top:12px;gap:8px}
 
+/* ===== v3.0 ===== */
+.spbtns{display:inline-flex;gap:6px}
+.btn.sp{font-size:12px;padding:5px 10px;border-color:var(--line-2)}
+.btn.sp.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.stage .sptop{display:flex;justify-content:flex-end}
+.stage .phase.soft{background:var(--ok);color:#06231A}
+.stage .phase.spec{background:#B693FF;color:#170B33}
+.card h2 .spbtns{margin-right:6px}
+.stage{position:relative}
+@media (max-width:760px){
+  .stage .sptop{position:absolute;top:14px;right:14px}
+  .stage .sptop .btn.sp{min-height:30px;padding:4px 9px}
+}
+
 </style>
-<script>window.DJ = { VERSION: 'v2.9', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
+<script>window.DJ = { VERSION: 'v3.0', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
 </head>
 <body>
 <header class="top hidden" id="hdr">
@@ -557,7 +571,8 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       timing: { main: 90, fadeDown: 4, downLevel: 20, hold: 3, fadeUp: 2, up: 4, fadeOut: 2, pause: 15 },
       betweenRounds: 10,
       volume: 80,
-      ambient: { level: 25, fadeIn: 3, fadeOut: 3 }
+      ambient: { level: 25, fadeIn: 3, fadeOut: 3 },
+      special: { fanfara: '', nastup: '' }
     };
   };
   DJ.settings = {
@@ -571,6 +586,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       if (d.volume == null) d.volume = def.volume;
       if (!d.ambient) d.ambient = def.ambient;
       Object.keys(def.ambient).forEach(function (k) { if (d.ambient[k] == null) d.ambient[k] = def.ambient[k]; });
+      if (!d.special) d.special = def.special;
       d.version = 3; delete d.dances;
       this.data = d; return r;
     },
@@ -682,11 +698,13 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       try { await dir.removeEntry(file); } catch (e) {}
     },
     scan: async function (progress) {
-      var groups = {}, self = this, amb = [], ambName = '_ambient';
-      if (this.mem) this.mem.forEach(function (f, rel) { var d = rel.split('/')[0]; if (lc(d) === '_ambient') { amb.push(f); ambName = d; } else (groups[d] = groups[d] || []).push(f); });
+      // zvláštní podsložky: _ambient (pauzy), _fanfara, _nastup
+      var groups = {}, self = this, SPEC = { _ambient: 'ambient', _fanfara: 'fanfara', _nastup: 'nastup' }, sp = { ambient: [], fanfara: [], nastup: [] }, spName = {};
+      if (this.mem) this.mem.forEach(function (f, rel) { var d = rel.split('/')[0], k = SPEC[lc(d)]; if (k) { sp[k].push(f); spName[k] = d; } else (groups[d] = groups[d] || []).push(f); });
       else {
         for await (var e of this.handle.values()) {
-          if (e.kind === 'directory' && lc(e.name) === '_ambient') { ambName = e.name; for await (var af of e.values()) if (af.kind === 'file') amb.push(await af.getFile()); continue; }
+          var sk = e.kind === 'directory' && SPEC[lc(e.name)];
+          if (sk) { spName[sk] = e.name; for await (var af of e.values()) if (af.kind === 'file') sp[sk].push(await af.getFile()); continue; }
           if (e.kind !== 'directory' || /^[._]/.test(e.name)) continue;
           var list = groups[e.name] = [];
           for await (var f of e.values()) if (f.kind === 'file') list.push(await f.getFile());
@@ -706,14 +724,20 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
           if (progress) progress(++n);
         }
       }
-      var ambient = amb.filter(function (f) { return f.name.charAt(0) !== '.' && self.supported(f.name); })
-        .map(function (f) { return { id: ambName + '/' + f.name, folder: ambName, name: f.name, size: f.size }; });
-      this.index = { version: 3, root: this.handle ? this.handle.name : this.memRoot, scannedAt: new Date().toISOString(), dances: dances, tracks: tracks, ambient: ambient };
+      var spec = {};
+      Object.keys(sp).forEach(function (k) {
+        var nm = spName[k] || ('_' + k);
+        spec[k] = sp[k].filter(function (f) { return f.name.charAt(0) !== '.' && self.supported(f.name); })
+          .sort(function (a, b) { return a.name.localeCompare(b.name, 'cs'); })
+          .map(function (f) { return { id: nm + '/' + f.name, folder: nm, name: f.name, size: f.size }; });
+      });
+      this.index = { version: 3, root: this.handle ? this.handle.name : this.memRoot, scannedAt: new Date().toISOString(), dances: dances, tracks: tracks, ambient: spec.ambient, fanfara: spec.fanfara, nastup: spec.nastup };
       this._reindex(); this.meta = {};
       await DJ.store.writeJSON('library.json', this.index);
     },
     dances: function () { return this.index.dances; },
     ambient: function () { return this.index.ambient || []; },
+    special: function (kind) { return this.index[kind] || []; },
     hasDance: function (folder) { return this.index.dances.some(function (d) { return d.folder === folder; }); },
     pool: function (folder) { return this.index.tracks.filter(function (t) { return t.folder === folder; }); },
     getFile: async function (t) {
@@ -939,13 +963,13 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     emit: function () { var s = this; this.listeners.forEach(function (f) { try { f(s); } catch (e) { console.error(e); } }); },
     now: function () { return this.ctx ? this.ctx.currentTime : 0; },
     running: function () { return this.state === 'run'; },
-    elapsed: function () { return this.cur && this.cur.t0 != null ? Math.max(0, this.now() - this.cur.t0) : 0; },
+    elapsed: function () { return this.cur && this.cur.t0 != null ? Math.max(0, (this.soft ? this.softAt : this.now()) - this.cur.t0) : 0; },
 
     /* ---------- Pět stálých přehrávačů (iOS) ----------
        iOS dovolí spustit zvuk jen přehrávači, který byl aspoň jednou spuštěn klepnutím.
        Proto se při klepnutí na PLAY odemkne 5 přehrávačů (4 pro tance, 1 pro ambient)
        a skladby se v nich jen střídají – nové přehrávače se už nevytvářejí. */
-    POOL: 5,
+    POOL: 6,   // 4 tance, 1 ambient, 1 fanfára/nástup
     silent: function () {
       if (this._silent) return this._silent;
       var n = 400, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer);
@@ -958,12 +982,12 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     initPool: function () {
       if (this.decks) return;
       this.decks = [];
-      for (var i = 0; i < this.POOL; i++) this.decks.push(this.newDeck(i === this.POOL - 1));
+      for (var i = 0; i < this.POOL; i++) this.decks.push(this.newDeck(i < 4 ? 'dance' : (i === 4 ? 'amb' : 'spec')));
     },
-    newDeck: function (amb) {
+    newDeck: function (kind) {
       var a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', '');
-      var s = this.ctx.createMediaElementSource(a); s.connect(amb ? this.ambGain : this.gain);
-      return { a: a, s: s, busy: false, url: null, ok: false, amb: !!amb };
+      var s = this.ctx.createMediaElementSource(a); s.connect(kind === 'amb' ? this.ambGain : (kind === 'spec' ? this.specGain : this.gain));
+      return { a: a, s: s, busy: false, url: null, ok: false, kind: kind };
     },
     /* Volat SYNCHRONNĚ v obsluze klepnutí / klávesy */
     unlock: function () {
@@ -980,10 +1004,11 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
         });
       } catch (e) {}
     },
-    takeDeck: function (url, amb) {
+    takeDeck: function (url, kind) {
+      kind = kind === true ? 'amb' : (kind || 'dance');
       this.initPool();
-      var d = this.decks.filter(function (x) { return !x.busy && x.amb === !!amb; })[0];
-      if (!d) { d = this.newDeck(amb); this.decks.push(d); }
+      var d = this.decks.filter(function (x) { return !x.busy && x.kind === kind; })[0];
+      if (!d) { d = this.newDeck(kind); this.decks.push(d); }
       d.busy = true; d.url = url; d.a.src = url;
       return d;
     },
@@ -1002,6 +1027,8 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       this.gain.connect(this.ctx.destination);
       this.ambGain = this.ctx.createGain(); this.ambGain.gain.value = 0;
       this.ambGain.connect(this.ctx.destination);
+      this.specGain = this.ctx.createGain(); this.specGain.gain.value = 0;
+      this.specGain.connect(this.ctx.destination);
       // iOS: hrát i při zapnutém tichém režimu
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
       var self = this;
@@ -1019,7 +1046,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     start: async function (p, vol01) {
       this.ensureCtx(); this.initPool();
       if (this.ctx.state !== 'running') await this.ctx.resume();
-      this.stopAudio(); this.dropPre();
+      this.stopAudio(); this.dropPre(); this.stopSpecial(); this.soft = false;
       this.p = p; this.vol = vol01; this.manualVol = vol01; this.mode = 'auto';
       this.played = {}; this.paused = false; this.warn = ''; this.state = 'run'; this.pausedTotal = 0;
       this.gain.gain.cancelScheduledValues(this.now()); this.gain.gain.setValueAtTime(0, this.now());
@@ -1030,17 +1057,31 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       await this.startItem(first);
     },
     stop: function () {
-      this.stopAudio(); this.dropPre(); this.ambStop();
+      this.stopAudio(); this.dropPre(); this.ambStop(); this.stopSpecial(); this.soft = false;
       this.state = 'idle'; this.cur = null; this.paused = false; this.warn = '';
       if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
       this.emit();
     },
     FADE: 1,   // ztišení při pauze a náběh při pokračování (s)
     rampTo: function (gn, v, dur) { if (!gn) return; var g = gn.gain, n = this.now(); g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(v, n + dur); },
-    pause: async function (reason, quick) {
+    /* mode: undefined = do ticha (zastaví vše, ctx.suspend)
+             'ambient' = tanec se ztiší a zastaví, hraje ambient, čas stojí (zvukové hodiny běží dál, proto softAt)
+             'special' = jako ambient, ale ztiší i ambient (hraje fanfára/nástup) */
+    pause: async function (reason, quick, mode) {
       if (this.state !== 'run' || this.paused) return;
+      if (mode === 'ambient' && !this.ambAvail()) mode = null;
       this.paused = true; this.pauseReason = reason || ''; this.pauseStartWall = Date.now();
       var tok = this._pauseTok = {}, dur = quick ? 0.05 : this.FADE;
+      if (mode) {
+        this.soft = true; this.softAt = this.now(); this.softMode = mode;
+        this.rampTo(this.gain, 0, dur);
+        if (mode === 'ambient') this.ambIn(true); else this.rampTo(this.ambGain, 0, Math.min(dur, 0.5));
+        this.emit();
+        await new Promise(function (r) { setTimeout(r, dur * 1000 + 30); });
+        if (this._pauseTok !== tok || !this.paused) return;
+        if (this.audio) this.audio.pause();
+        this.emit(); return;
+      }
       this.rampTo(this.gain, 0, dur); this.rampTo(this.ambGain, 0, dur);
       this.emit();
       await new Promise(function (r) { setTimeout(r, dur * 1000 + 30); });
@@ -1054,6 +1095,18 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     resume: async function () {
       if (this.state !== 'run' || !this.paused) return;
       this._pauseTok = null; this.warn = '';
+      if (this.soft) {
+        this.clearSoft(true);
+        if (this.cur && this.cur.kind === 'item' && this.audio) {
+          if (this.audio.paused) { try { await this.audio.play(); } catch (e) { this.paused = true; this.soft = true; this.softAt = this.now() - 0; this.needTap = e && e.name === 'NotAllowedError'; this.emit(); return; } }
+          this.applyGain(this.elapsed(), false, this.FADE);
+          if (this.ambActive) this.ambOut(this.FADE);
+        } else if (this.cur && this.cur.kind === 'gap') {
+          if (this.ambOk()) this.ambIn(); else if (this.ambActive) this.ambOut(this.FADE);
+        } else if (this.cur && this.cur.kind === 'held') { if (this.ambActive) this.ambOut(this.FADE); await this.startItem(this.entryByKey(this.cur.key), this.cur.off || 0); return; }
+        this.lastWall = performance.now(); this.lastCtx = this.now(); this.needTap = false;
+        this.emit(); return;
+      }
       if (this.ctx.state !== 'running') await this.ctx.resume();
       if (this.cur && this.cur.kind === 'item' && this.audio && this.audio.paused) {
         try { await this.audio.play(); } catch (e) { this.paused = true; this.ctx.suspend(); this.needTap = e && e.name === 'NotAllowedError'; this.warn = this.needTap ? '' : 'Prohlížeč nespustil zvuk: ' + e.message; this.emit(); return; }
@@ -1068,6 +1121,16 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       this.emit();
     },
     toggle: function () { return this.paused ? this.resume() : this.pause(); },
+    toggleAmbient: function () { return this.paused ? this.resume() : this.pause('', false, 'ambient'); },
+    /* Ukončí měkkou pauzu: posune začátek položky o dobu pauzy, aby čas navázal */
+    clearSoft: function (keepAmb) {
+      if (!this.soft) return;
+      var shift = this.now() - this.softAt;
+      if (this.cur && this.cur.t0 != null) this.cur.t0 += shift;
+      this.soft = false; this.softMode = null; this.paused = false;
+      this.pausedTotal += Date.now() - this.pauseStartWall;
+      this.stopSpecial();
+    },
     safePause: function (msg) { this.warn = msg; this.pause(msg, true); this.emit(); },
 
     restart: async function () {
@@ -1075,6 +1138,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       var key = this.cur.kind === 'gap' ? this.cur.afterKey : this.cur.key;
       if (!key) return;
       delete this.played[key];
+      if (this.soft) { this.clearSoft(); if (this.audio) this.audio.play().catch(function () {}); if (this.ambActive && this.cur.kind === 'item') this.ambOut(this.FADE); }
       var wasPaused = this.paused;
       if (this.cur.kind === 'item' && this.audio) {
         this.audio.currentTime = 0;
@@ -1087,6 +1151,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     },
     next: async function () {
       if (this.state !== 'run' || !this.cur) return;
+      if (this.soft) this.clearSoft();
       if (this.paused) { this.paused = false; this.pausedTotal += Date.now() - this.pauseStartWall; await this.ctx.resume(); }
       var nx;
       if (this.cur.kind === 'item' || this.cur.kind === 'held') {
@@ -1119,7 +1184,8 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       var self = this, limit = hit ? ref.n : ref.n + 1;
       this.played = {}; es.forEach(function (x) { if (x.n < limit) self.played[x.key] = true; });
       var wasPaused = this.paused;
-      if (wasPaused) { this.paused = false; this.pausedTotal += Date.now() - this.pauseStartWall; await this.ctx.resume(); }
+      if (this.soft) { this.clearSoft(); wasPaused = true; }
+      else if (wasPaused) { this.paused = false; this.pausedTotal += Date.now() - this.pauseStartWall; await this.ctx.resume(); }
       this.warn = '';
       if (hit) await this.startItem(ref, off);
       else {
@@ -1131,8 +1197,57 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       if (wasPaused) await this.pause('', true);
     },
 
+    /* ---------- Fanfára a nástup (podsložky _fanfara, _nastup) ----------
+       Practise se pozastaví (čas stojí), zahraje vybraná skladba v plné hlasitosti,
+       pak vždy naváže ambient, dokud trenér ručně nepokračuje. Funguje i před startem practise. */
+    specialTrack: function (kind) {
+      var list = DJ.lib.special(kind), name = (DJ.settings.data.special || {})[kind];
+      return list.filter(function (t) { return t.name === name; })[0] || list[0] || null;
+    },
+    playSpecial: async function (kind) {
+      var t = this.specialTrack(kind); if (!t) return false;
+      this.ensureCtx(); this.initPool();
+      this.stopSpecial();
+      if (this.state === 'run') {
+        if (!this.paused) this.pause('', false, 'special');
+        else if (!this.soft) { this.soft = true; this.softAt = this.now(); this.softMode = 'special'; this._pauseTok = null; }
+        else { this.softMode = 'special'; this.rampTo(this.ambGain, 0, 0.5); }
+      } else {
+        if (this.ambActive) this.rampTo(this.ambGain, 0, 0.5);
+        this.vol = (DJ.settings.data.volume || 80) / 100;
+      }
+      if (this.ctx.state !== 'running') await this.ctx.resume();
+      var self = this, f;
+      try { f = await DJ.lib.getFile(t); } catch (e) { this.warn = 'Skladbu ' + t.id + ' se nepodařilo načíst.'; this.emit(); return false; }
+      var d = this.takeDeck(URL.createObjectURL(f), 'spec');
+      this.spec = { kind: kind, deck: d, name: t.name };
+      d.a.onended = function () { if (self.spec && self.spec.deck === d) self.specialEnd(); };
+      var g = this.specGain.gain, n = this.now();
+      g.cancelScheduledValues(n); g.setValueAtTime(0, n); g.linearRampToValueAtTime(this.vol, n + 0.05);
+      try { await d.a.play(); } catch (e) { this.stopSpecial(); this.warn = 'Skladbu se nepodařilo spustit – klepněte znovu.'; this.emit(); return false; }
+      this.emit(); return true;
+    },
+    /* Konec (nebo ruční ukončení) fanfáry/nástupu → ambient */
+    specialEnd: function (fade) {
+      var d = this.spec && this.spec.deck, self = this;
+      if (!d) return;
+      this.spec = null;
+      if (fade) { this.rampTo(this.specGain, 0, 0.6); setTimeout(function () { self.releaseDeck(d); }, 700); }
+      else this.releaseDeck(d);
+      if (this.state === 'run' && this.soft) this.softMode = 'ambient';
+      this.ambIn(true);
+      this.emit();
+    },
+    stopSpecial: function () {
+      if (!this.spec) return;
+      var d = this.spec.deck; this.spec = null;
+      if (this.specGain) this.rampTo(this.specGain, 0, 0.3);
+      var self = this; setTimeout(function () { self.releaseDeck(d); }, 350);
+    },
+
     /* ---------- Ambient v pauzách (podsložka _ambient) ---------- */
-    ambOk: function () { return !!(this.p && this.p.ambient && DJ.lib.ambient().length && DJ.lib.available()); },
+    ambAvail: function () { return !!(DJ.lib.ambient().length && DJ.lib.available()); },
+    ambOk: function (force) { return this.ambAvail() && !!(force || (this.p && this.p.ambient)); },
     ambLevel: function () { return this.vol * (DJ.settings.data.ambient.level / 100); },
     ambLoad: async function () {
       var list = DJ.lib.ambient(); if (!list.length) return false;
@@ -1143,7 +1258,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
         this.ambRelease();
         var d = this.takeDeck(URL.createObjectURL(f), true), a = d.a;
         this.amb = a; this.ambDeck = d;
-        a.onended = function () { self.ambRelease(); if (self.ambActive) self.ambLoad().then(function (ok) { if (ok && self.ambActive && !self.paused) self.amb.play().catch(function () {}); }); };
+        a.onended = function () { self.ambRelease(); if (self.ambActive) self.ambLoad().then(function (ok) { if (ok && self.ambActive && (!self.paused || self.soft)) self.amb.play().catch(function () {}); }); };
         return true;
       } catch (e) { return false; }
     },
@@ -1152,14 +1267,14 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       this.releaseDeck(this.ambDeck);
       this.amb = this.ambDeck = null;
     },
-    ambIn: async function () {
-      if (!this.ambOk()) return;
+    ambIn: async function (force) {
+      if (!this.ambOk(force)) return;
       this.ambActive = true; this.ambFading = false; clearTimeout(this.ambTimer);
       if (!this.amb && !(await this.ambLoad())) { this.ambActive = false; return; }
       if (!this.ambActive) return;
       var g = this.ambGain.gain, n = this.now(), fi = Math.max(0.05, DJ.settings.data.ambient.fadeIn);
       g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(this.ambLevel(), n + fi);
-      if (!this.paused) this.amb.play().catch(function () {});
+      if (!this.paused || this.soft) this.amb.play().catch(function () {});
     },
     ambOut: function (sec) {
       if (!this.ambActive || this.ambFading) return;
@@ -1167,7 +1282,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       var g = this.ambGain.gain, n = this.now(), self = this; sec = Math.max(0.05, sec);
       g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(0, n + sec);
       clearTimeout(this.ambTimer);
-      this.ambTimer = setTimeout(function () { if (self.ambFading) { self.ambActive = false; self.ambFading = false; if (self.amb) self.amb.pause(); } }, sec * 1000 + 150);
+      this.ambTimer = setTimeout(function () { if (self.ambFading) { self.ambActive = false; self.ambFading = false; if (self.amb) self.amb.pause(); self.emit(); } }, sec * 1000 + 150);
     },
     ambStop: function () {
       clearTimeout(this.ambTimer); this.ambActive = this.ambFading = false;
@@ -1600,26 +1715,42 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
         '<button class="btn sm" data-act="export" data-id="' + p.id + '">JSON</button><button class="btn sm danger" data-act="del" data-id="' + p.id + '">Smazat</button></div>';
     }
   };
+  /* Malá tlačítka Fanfára / Nástup (vpravo nahoře) */
+  A.specBtns = function () {
+    return '<span class="spbtns">' + [['fanfara', 'Fanfára'], ['nastup', 'Nástup']].map(function (x) {
+      var has = !!E.specialTrack(x[0]), on = E.spec && E.spec.kind === x[0];
+      return '<button class="btn sm sp' + (on ? ' on' : '') + '" data-act="p-spec" data-k="' + x[0] + '"' + (has ? '' : ' disabled title="Podsložka _' + x[0] + ' je prázdná"') + '>' + (on ? '♪ ' : '') + x[1] + '</button>';
+    }).join('') + '</span>';
+  };
+  /* Pruh „hraje fanfára / ambient“ mimo běžící practise (před startem) */
+  A.idleAudio = function () {
+    if (E.state === 'run') return '';
+    if (E.spec) return '<div class="notice info row"><span class="grow"><b>Hraje ' + (E.spec.kind === 'fanfara' ? 'fanfára' : 'nástup') + '</b>' + esc(E.spec.name) + ' – potom naváže ambient.</span><button class="btn sm" data-act="sp-end">Ukončit</button></div>';
+    if (E.ambActive && !E.ambFading) return '<div class="notice info row"><span class="grow"><b>Hraje ambient</b>Practise spustíte tlačítkem PLAY.</span><button class="btn sm" data-act="amb-stop">Ztlumit ambient</button></div>';
+    return '';
+  };
   A.views.prestart = function () {
     var p = A.byId(A.playId), st = P.status(p), vol = A.startVol != null ? A.startVol : DJ.settings.data.volume;
     var html = A.banner();
     if (E.state === 'done' && E.p && E.p.id === p.id) html += '<div class="notice ok"><b>Practise dokončen</b></div>';
-    html += '<div class="card"><h2>' + esc(p.name) + '<span class="grow"></span><button class="btn" data-act="back">← Seznam</button></h2>' +
+    html += A.idleAudio();
+    html += '<div class="card"><h2>' + esc(p.name) + '<span class="grow"></span>' + A.specBtns() + '<button class="btn" data-act="back">← Seznam</button></h2>' +
       '<div class="grid g4"><div class="field"><span>Kola</span><b class="kpi">' + p.rounds.filter(function (r) { return r.dances.length; }).length + '</b></div><div class="field"><span>Vystoupení</span><b class="kpi">' + st.count + '</b></div>' +
       '<div class="field"><span>Délka</span><b class="kpi">' + fmt(P.totalDur(p)) + '</b></div><div class="field"><span>Konec při startu teď</span><b class="kpi">' + U.clock(new Date(Date.now() + P.totalDur(p) * 1000)) + '</b></div></div>' +
       '<div class="row prow" style="margin-top:16px;gap:24px"><label class="field" style="flex:1;max-width:420px"><span>Hlasitost: <b id="volTxt">' + vol + ' %</b></span><input type="range" min="0" max="100" value="' + vol + '" data-act-input="startvol"></label>' +
       (p.waitRounds ? '<div class="field"><span>Mezi koly</span><b style="line-height:36px">čeká na mezerník</b></div>' : '<label class="field"><span>Pauza mezi koly (s)</span><input type="number" min="0" data-pf="betweenRounds" value="' + p.betweenRounds + '"></label>') + '</div></div>';
     p.rounds.forEach(function (r, i) { if (r.dances.length) html += '<div class="card"><h2><span class="num">' + (i + 1) + '</span>' + esc(r.name) + '<span class="small muted" style="font-weight:600">' + P.roundCount(r) + ' vystoupení · ' + fmt(P.roundDur(r)) + '</span></h2>' + A.roundSvg(r, { h: 90 }) + '</div>'; });
     html += '<div class="row" style="justify-content:center;margin:22px 0"><button class="btn primary lg" style="font-size:22px;padding:18px 54px" data-act="play"' + (st.ready && L.available() ? '' : ' disabled') + '>▶ PLAY</button></div>' +
-      '<p class="small muted kbdhint" style="text-align:center"><kbd>Mezerník</kbd> pauza / spustit další · <kbd>R</kbd><kbd>R</kbd> restart · <kbd>N</kbd><kbd>N</kbd> další · <kbd>M</kbd> automat · <kbd>↑</kbd><kbd>↓</kbd> hlasitost · <kbd>F</kbd> celá obrazovka</p>';
+      '<p class="small muted kbdhint" style="text-align:center"><kbd>Mezerník</kbd> pauza do ticha / spustit další · <kbd>A</kbd> pauza s ambientem · <kbd>R</kbd><kbd>R</kbd> restart · <kbd>N</kbd><kbd>N</kbd> další · <kbd>M</kbd> automat · <kbd>↑</kbd><kbd>↓</kbd> hlasitost · <kbd>F</kbd> celá obrazovka</p>';
     main().innerHTML = html;
   };
 
   /* ----- přehrávač ----- */
-  A.sig = function () { var c = E.cur || {}; return [E.state, c.kind, c.key, c.afterKey, E.paused, E.needTap, E.mode, E.warn, c.reason, c.dur, c.wait, E.ambActive, E.p && E.p.updatedAt].join('|'); };
+  A.sig = function () { var c = E.cur || {}; return [E.state, c.kind, c.key, c.afterKey, E.paused, E.needTap, E.soft, E.softMode, E.spec && E.spec.kind, E.mode, E.warn, c.reason, c.dur, c.wait, E.ambActive, E.p && E.p.updatedAt].join('|'); };
   A.paintPlayer = function (force) {
     if (A.view !== 'practise') return;
-    if (E.state !== 'run') { if (force || A._sig !== 'end') { A._sig = 'end'; A.playId = E.p ? E.p.id : A.playId; A.views.practise(); A.renderHeader(); } return; }
+    var idleSig = 'end|' + (E.spec ? E.spec.kind : '') + '|' + (E.ambActive && !E.ambFading);
+    if (E.state !== 'run') { if (force || A._sig !== idleSig) { A._sig = idleSig; A.playId = E.p ? E.p.id : A.playId; A.views.practise(); A.renderHeader(); } return; }
     var sig = A.sig();
     if (force || sig !== A._sig) { A._sig = sig; A.buildStage(); }
     A.updateStage();
@@ -1633,17 +1764,18 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     var prev = c.kind === 'gap' ? E.entryByKey(c.afterKey) : null, roundGap = prev && e && prev.round.id !== e.round.id;
     var phase = { gap: c.wait ? 'Připraveno – čeká na start' : (roundGap ? 'Pauza mezi koly' : 'Pauza mezi tanci'), held: 'Čeká', loading: 'Načítám' }[c.kind] || '';
     var nx = e ? E.nextAfter(e.key) : null, rounds = p.rounds.filter(function (r) { return P.roundCount(r); }), rNo = e ? rounds.indexOf(e.round) + 1 : 0;
-    html += '<div class="stage"><div><span class="phase" id="phase">' + esc(phase) + '</span><div class="times' + (c.wait ? ' wait' : '') + '"><div class="el"><span>' + (c.kind === 'gap' ? (c.wait ? 'Čeká' : 'Pauza') : 'Hraje') + '</span><b id="elT">0:00</b><i id="totT"></i></div>' +
+    html += '<div class="stage"><div><div class="phrow"><span class="phase" id="phase">' + esc(phase) + '</span></div><div class="times' + (c.wait ? ' wait' : '') + '"><div class="el"><span>' + (c.kind === 'gap' ? (c.wait ? 'Čeká' : 'Pauza') : 'Hraje') + '</span><b id="elT">0:00</b><i id="totT"></i></div>' +
       '<div class="rem"><span>' + (c.kind === 'gap' ? (c.wait ? 'Start' : 'Do dalšího tance') : 'Do konce') + '</span><b id="bigT">0:00</b></div></div>' +
       (e ? '<div class="dn">' + (c.kind === 'gap' ? '<span class="prep">Připravte se: </span>' : '') + esc(L.label(e.dance.folder)) + (e.dance.groups > 1 ? ' · skupina ' + (e.g + 1) + ' z ' + e.dance.groups : '') + '</div>' +
         '<div class="sub">' + esc(e.round.name) + ' · kolo ' + rNo + ' z ' + rounds.length + ' · vystoupení ' + (e.n + 1) + ' z ' + es.length + '</div>' +
         '<div class="sub">Další: ' + (nx ? esc(L.label(nx.dance.folder) + (nx.dance.groups > 1 ? ' – skupina ' + (nx.g + 1) : '')) + (nx.round.id !== e.round.id ? ' (' + esc(nx.round.name) + ')' : '') : 'konec practise') + '</div>' : '') +
-      '</div><div class="side"><div class="kv"><span>Practise zbývá</span><b id="remT">0:00</b></div><div class="kv"><span>Předpokládaný konec</span><b id="endT">–</b></div>' +
+      '</div><div class="side"><div class="sptop">' + A.specBtns() + '</div><div class="kv"><span>Practise zbývá</span><b id="remT">0:00</b></div><div class="kv"><span>Předpokládaný konec</span><b id="endT">–</b></div>' +
       '<div class="kv"><span>Skladba</span><b class="song">' + esc(e && e.ref ? e.ref.name : '–') + '</b></div>' + (E.ambActive ? '<div class="kv amb"><span>V pauze hraje</span><b>ambient</b></div>' : '') + '</div>' +
       (e ? '<div class="rcurve' + (roundGap ? ' dim' : '') + '">' + A.roundSvg(e.round, { h: 34, cursor: 'cursor', cur: c.kind === 'gap' ? null : c.key }) + '</div>' : '') + '</div>';
     var canFs = !!document.documentElement.requestFullscreen;
     html += '<div class="card ctlcard" style="margin-top:14px">' + (c.wait ? '<button class="btn primary go" data-act="p-go">▶ SPUSTIT ' + esc(e ? L.label(e.dance.folder).toUpperCase() : 'DALŠÍ') + '</button>' : '') + '<div class="controls">' +
-      '<button class="btn lg ' + (E.paused ? 'primary' : '') + '" data-act="p-toggle">' + (E.paused ? '▶ POKRAČOVAT' : '❚❚ PAUZA') + '</button>' +
+      (E.paused ? '<button class="btn lg primary" data-act="p-toggle">' + (E.spec ? '▶ POKRAČOVAT V PRACTISE' : '▶ POKRAČOVAT') + '</button>' + (E.spec ? '<button class="btn lg" data-act="sp-end">■ Ukončit ' + (E.spec.kind === 'fanfara' ? 'fanfáru' : 'nástup') + '</button>' : '')
+        : '<button class="btn lg" data-act="p-pamb"' + (E.ambAvail() ? '' : ' disabled title="Podsložka _ambient je prázdná"') + '>❚❚ PAUZA + AMBIENT</button><button class="btn lg" data-act="p-toggle">❚❚ PAUZA DO TICHA</button>') +
       '<button class="btn lg" data-act="p-restart">⟲ RESTART TANCE</button>' +
       (c.wait ? '' : '<button class="btn lg" data-act="p-next">' + (c.kind === 'gap' ? '⏭ PŘESKOČIT PAUZU' : '⏭ DALŠÍ TANEC') + '</button>') +
       (c.kind === 'gap' && !c.wait ? '<button class="btn lg" data-act="p-ext" data-s="10">+10 s</button><button class="btn lg" data-act="p-ext" data-s="30">+30 s</button>' : '') +
@@ -1670,7 +1802,9 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     if (c.kind === 'item') { var x = E.elapsed(); left = c.dur - x; ph.textContent = (E.paused ? 'Pozastaveno · ' : '') + P.phaseAt(E.curRound().timing, x).label; }
     else if (c.kind === 'gap' && c.wait) { left = 0; }
     else if (c.kind === 'gap') { left = c.dur - E.elapsed(); if (E.paused && ph.textContent.indexOf('Pozastaveno') < 0) ph.textContent = 'Pozastaveno · ' + ph.textContent; }
-    ph.className = 'phase' + (E.paused ? ' paused' : (c.kind === 'gap' ? ' pause' : ''));
+    if (E.spec) ph.textContent = 'Hraje ' + (E.spec.kind === 'fanfara' ? 'fanfára' : 'nástup');
+    else if (E.paused && E.soft) ph.textContent = 'Pozastaveno · hraje ambient';
+    ph.className = 'phase' + (E.spec ? ' spec' : (E.paused ? (E.soft ? ' soft' : ' paused') : (c.kind === 'gap' ? ' pause' : '')));
     el.textContent = c.wait ? '▶' : fmt(left);
     var elT = U.$('#elT'), totT = U.$('#totT');
     if (elT) {
@@ -1784,7 +1918,11 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       '<label class="field"><span>Hlasitost ambientu (%)</span><input type="number" min="0" max="100" data-s="amb:level" value="' + S.ambient.level + '"></label>' +
       '<label class="field"><span>Náběh (s)</span><input type="number" min="0" data-s="amb:fadeIn" value="' + S.ambient.fadeIn + '"></label>' +
       '<label class="field"><span>Stažení před tancem (s)</span><input type="number" min="0" data-s="amb:fadeOut" value="' + S.ambient.fadeOut + '"></label></div></div>';
-    html += '<div class="card"><h2><span class="num">4</span>Export a import</h2><div class="row">' + (A.list.length ? '<select id="expSel">' + A.list.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join('') + '</select>' +
+    html += '<div class="card"><h2><span class="num">4</span>Fanfára a nástup</h2><div class="grid g2">' + [['fanfara', 'Fanfára', '_fanfara'], ['nastup', 'Nástup', '_nastup']].map(function (x) {
+      var list = L.special(x[0]), cur = E.specialTrack(x[0]);
+      return '<label class="field"><span>' + x[1] + ' <span class="chip">' + x[2] + '</span></span>' + (list.length ? '<select data-s="sp:' + x[0] + '">' + list.map(function (t) { return '<option' + (cur && cur.name === t.name ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select>' : '<span class="muted small" style="line-height:36px">podsložka ' + x[2] + ' je prázdná nebo chybí</span>') + '</label>';
+    }).join('') + '</div></div>';
+    html += '<div class="card"><h2><span class="num">5</span>Export a import</h2><div class="row">' + (A.list.length ? '<select id="expSel">' + A.list.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join('') + '</select>' +
       '<button class="btn" data-act="export-sel">Stáhnout JSON</button><span style="width:20px"></span>' : '') + '<button class="btn" data-act="import">Načíst JSON</button></div></div>';
     main().innerHTML = html;
   };
@@ -1843,7 +1981,16 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     A.list = A.list.filter(function (x) { return x !== p; }); if (A.p === p) A.p = null;
     A.render();
   };
-  acts.back = function () { A.playId = null; A.render(); };
+  acts.back = function () { if (E.state !== 'run') { if (E.spec) E.specialEnd(true); if (E.ambActive) E.ambOut(1); } A.playId = null; A.render(); };
+  acts['p-spec'] = async function (b) {
+    var k = b.dataset.k, nm = k === 'fanfara' ? 'fanfáru' : 'nástup';
+    if (!(await U.confirm(k === 'fanfara' ? 'Fanfára' : 'Nástup', 'Opravdu pustit ' + nm + '?' + (E.running() ? '<br><span class="muted">Practise se pozastaví a po skončení bude hrát ambient, dokud nestisknete Pokračovat.</span>' : ''), 'Pustit ' + nm))) return;
+    E.unlock();
+    await E.playSpecial(k);
+  };
+  acts['sp-end'] = function () { E.specialEnd(true); };
+  acts['amb-stop'] = function () { E.ambOut(1); setTimeout(function () { A.render(); }, 1200); };
+  acts['p-pamb'] = function () { E.toggleAmbient(); };
   acts['play-open'] = function (b) { A.playId = b.dataset.id; A.startVol = null; A.render(); };
   acts.play = async function () {
     var p = A.byId(A.playId), es = P.entries(p), fails = [];
@@ -1912,6 +2059,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     if (t.dataset.pf) { var p = A.byId(A.playId); p.betweenRounds = Math.max(0, +t.value || 0); p.updatedAt = new Date().toISOString(); await A.persist(p); return A.render(); }
     if (t.dataset.s) {
       var S = DJ.settings.data, k = t.dataset.s, v = Math.max(0, +t.value || 0);
+      if (k.indexOf('sp:') === 0) { S.special[k.slice(3)] = t.value; await DJ.settings.save(); U.toast('Uloženo.', 'ok', 1200); return; }
       if (k.indexOf('amb:') === 0) { k = k.slice(4); S.ambient[k] = k === 'level' ? Math.min(100, v) : v; }
       else if (k === 'betweenRounds') S.betweenRounds = v; else if (k === 'volume') S.volume = Math.min(100, Math.round(v)); else S.timing[k] = k === 'downLevel' ? Math.min(100, v) : v;
       if (S.timing.main < 1) S.timing.main = 1;
@@ -1993,6 +2141,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       else { lastKey = { k: k, t: Date.now() }; U.toast(k === 'r' ? 'Restart tance: stiskněte R znovu' : 'Další tanec: stiskněte N znovu', '', 1500); }
     }
     else if (k === 'm') E.takeover();
+    else if (k === 'a') E.toggleAmbient();
     else if (k === 'arrowup' || k === 'arrowdown') {
       ev.preventDefault();
       var base = E.mode === 'manual' ? E.manualVol : (E.cur && E.cur.kind === 'item' ? E.currentGain() : E.vol);
