@@ -1,0 +1,1821 @@
+<!doctype html>
+<!-- Artimo DJ v2.6 – sestaveno 23. 11. 2026 – Martin Hejhal. Jeden soubor, offline, Chrome/Edge. -->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05072B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Artimo DJ">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==">
+<title>Artimo DJ</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==">
+<style>
+:root{
+  --bg:#05072B; --bg-2:#080A33; --card:#10123A; --card-2:#171A45; --field:#1C1F4A; --line:#24275A; --line-2:#363A6E;
+  --text:#ECEEF8; --text-2:#B9BCD6; --muted:#8487A8;
+  --accent:#F5D3A8; --accent-2:#F0C48C; --accent-fg:#14152E; --accent-soft:rgba(245,211,168,.12);
+  --tab:#3E4063; --hbtn:#1B1E47;
+  --ok:#5FD39A; --ok-soft:rgba(95,211,154,.13); --warn:#F2C35B; --warn-soft:rgba(242,195,91,.13);
+  --danger:#FF6B74; --danger-soft:rgba(255,107,116,.13); --info:#8FB4FF; --info-soft:rgba(143,180,255,.13);
+  --sh-2:0 8px 28px rgba(0,0,0,.45); --sh-3:0 18px 50px rgba(0,0,0,.6);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);font-size:14px;line-height:1.45;color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.hidden{display:none !important}
+
+/* Hlavička jako Artimo Counter */
+header.top{display:flex;align-items:center;gap:16px;height:50px;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--line);flex:none}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand img{height:34px;width:auto}
+.brand .name{font-weight:800;font-size:17px;letter-spacing:.01em;line-height:1;white-space:nowrap}
+.brand .name em{font-style:normal;color:var(--accent)}
+.brand .name small{display:block;font-weight:600;font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:0;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+nav.tabs{display:flex;gap:2px;margin-left:12px;background:var(--hbtn);border-radius:8px;padding:3px}
+nav.tabs button{border:0;background:transparent;padding:6px 16px;border-radius:6px;font-weight:600;font-size:13px;color:var(--text-2);cursor:pointer;position:relative}
+nav.tabs button:hover:not(:disabled){color:var(--text)}
+nav.tabs button.on{background:var(--tab);color:#fff}
+nav.tabs button:disabled{opacity:.35;cursor:default}
+nav.tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--danger);margin-left:6px;vertical-align:middle;box-shadow:0 0 8px var(--danger)}
+.tools{display:flex;gap:6px;margin-left:8px}
+.hbtn{border:0;background:var(--hbtn);color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:7px;cursor:pointer}
+.hbtn:hover,.hbtn.on{background:var(--tab)}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:7px;background:var(--line);font-size:11px;font-weight:700;color:var(--text-2);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.err{background:var(--danger-soft);color:var(--danger)} .chip.info{background:var(--info-soft);color:var(--info)}
+.chip.y{background:var(--accent);color:var(--accent-fg)}
+
+main{flex:1 0 auto;padding:20px;max-width:1500px;width:100%;margin:0 auto}
+footer.sig{flex:none;text-align:right;font-size:11px;color:var(--muted);padding:10px 26px 14px}
+
+/* Prvky */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-2);background:var(--card-2);color:var(--text);
+  padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap;line-height:1.2;font-size:13px}
+.btn:hover{border-color:#50558f;background:#1F2352}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.primary:hover{background:var(--accent-2)}
+.btn.danger{color:var(--danger)} .btn.danger:hover{border-color:var(--danger)}
+.btn.danger.solid{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--text-2)}
+.btn.ghost:hover{background:var(--card-2);color:var(--text)}
+.btn.sm{padding:5px 9px;font-size:12px;border-radius:7px}
+.btn.lg{padding:13px 20px;font-size:16px;border-radius:10px}
+.btn.armed{background:var(--danger);border-color:var(--danger);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card + .card{margin-top:14px}
+.card h2{margin:0 0 12px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.card h3{margin:14px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.num{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:7px;background:var(--accent);font-size:12px;font-weight:800;color:var(--accent-fg)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.muted{color:var(--muted)} .small{font-size:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field>span{font-size:12px;font-weight:700;color:var(--text-2)}
+input[type=text],input[type=password],input[type=number],select,textarea{border:1px solid var(--field);background:var(--field);border-radius:8px;padding:8px 10px;font-size:14px;font-weight:500;min-width:0;color:var(--text)}
+input:disabled,select:disabled,textarea:disabled{opacity:.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+select option,select optgroup{background:var(--card)}
+input[type=number]{width:90px}
+input[type=checkbox],input[type=range]{accent-color:var(--accent)}
+textarea{resize:vertical;min-height:60px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.timing{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.timing input[type=number]{width:100%}
+label.check{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+table.t{width:100%;border-collapse:collapse}
+table.t th{text-align:left;font-size:11px;font-weight:700;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t tr.cur td{background:var(--accent-soft)}
+table.t tr.done td{color:var(--muted)}
+table.t tr:last-child td{border-bottom:0}
+.notice{border-radius:10px;padding:12px 14px;margin-bottom:14px;border:1px solid}
+.notice.warn{background:var(--warn-soft);border-color:rgba(242,195,91,.35);color:#F7D98F}
+.notice.err{background:var(--danger-soft);border-color:rgba(255,107,116,.35);color:#FFB3B8}
+.notice.info{background:var(--info-soft);border-color:rgba(143,180,255,.3);color:#C5D6FF}
+.notice.ok{background:var(--ok-soft);border-color:rgba(95,211,154,.3);color:#A8EBC9}
+.notice b{display:block;margin-bottom:4px;color:#fff}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.libbox{border:1px solid var(--line);background:var(--bg-2);border-radius:10px;padding:12px 14px;margin-top:10px}
+
+/* Seznam practise */
+.plist .item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.plist .item:last-child{border-bottom:0}
+.plist .item .t{font-weight:700;font-size:15px}
+.plist .item .d{font-size:12px;color:var(--muted)}
+
+/* Editor kol */
+.round{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg-2);margin-bottom:12px}
+.round.locked{opacity:.65}
+.round .head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.round .head input{font-weight:700;font-size:16px;flex:1}
+.dances{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dance{display:flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:9px;padding:5px 6px 5px 10px;background:var(--card-2)}
+.dance.locked{opacity:.55}
+.dance.unknown{border-color:var(--danger)} .dance.unknown .code{color:var(--danger)}
+.dance .code{font-weight:800;min-width:34px;color:var(--accent)}
+.dance input[type=number]{width:52px;padding:4px 6px;font-size:14px}
+.dance .x{border:0;background:transparent;cursor:pointer;color:var(--muted);padding:2px 5px;border-radius:6px;font-size:15px}
+.dance .x:hover{background:var(--line);color:var(--text)}
+.dance .x:disabled{opacity:.3;cursor:default}
+.sumline{font-size:12px;color:var(--text-2);margin-top:6px}
+
+/* Playlist */
+.st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.st.ok{background:var(--ok-soft);color:var(--ok)} .st.err{background:var(--danger-soft);color:var(--danger)}
+.st.warn{background:var(--warn-soft);color:var(--warn)} .st.info{background:var(--info-soft);color:var(--info)}
+.track{font-weight:600}
+.track small{display:block;color:var(--muted);font-weight:400;font-size:11px;font-family:var(--mono)}
+
+/* Moderátor */
+.stage{background:linear-gradient(160deg,#151848,#0B0D35);border:1px solid var(--line-2);color:#fff;border-radius:16px;padding:26px 30px;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;box-shadow:var(--sh-2)}
+.stage .phase{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:800;border-radius:8px;padding:6px 16px;font-size:18px;letter-spacing:.02em}
+.stage .phase.pause{background:#fff;color:var(--accent-fg)}
+.stage .phase.paused{background:var(--danger);color:#fff}
+.stage .big{font-size:clamp(84px,12vw,190px);font-weight:800;line-height:1;letter-spacing:-.02em;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.stage .dn{font-size:clamp(28px,3.2vw,48px);font-weight:800;line-height:1.1}
+.stage .sub{font-size:clamp(16px,1.5vw,22px);color:var(--text-2);margin-top:6px}
+.stage .side{display:flex;flex-direction:column;gap:12px}
+.stage .kv{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.stage .kv span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.stage .kv b{font-size:clamp(22px,2.2vw,34px);font-weight:800}
+.stage .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}
+.stage .bar i{display:block;height:100%;background:var(--accent);width:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.vol{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vol input[type=range]{width:280px}
+.mode{font-weight:800;padding:6px 14px;border-radius:8px;font-size:15px}
+.mode.auto{background:var(--ok-soft);color:var(--ok)}
+.mode.man{background:var(--warn-soft);color:var(--warn)}
+.btn.take{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:800;font-size:15px;padding:11px 18px}
+body.fs header.top, body.fs footer.sig{display:none}
+body.fs main{max-width:none}
+
+/* Modální okno a hlášky */
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(2,3,20,.7);display:grid;place-items:center;z-index:50;padding:20px}
+.modal{background:var(--card);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--sh-3);width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column}
+.modal.wide{width:min(900px,100%)}
+.modal .mh{padding:16px 20px;border-bottom:1px solid var(--line);font-weight:800;font-size:16px}
+.modal .mb{padding:16px 20px;overflow:auto}
+.modal .mf{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}
+#toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{background:var(--card-2);border:1px solid var(--line-2);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--sh-2);max-width:420px;font-weight:600}
+.toast.err{background:#5A1F2C;border-color:var(--danger)} .toast.ok{background:#173D33;border-color:var(--ok)}
+
+/* Úvodní obrazovky */
+.login{max-width:460px;margin:7vh auto 0}
+.login .card{padding:26px}
+.login h1{margin:0 0 4px;font-size:22px}
+.pick{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pick .o{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.pick .o:hover{background:var(--card-2)}
+.pick .o.used{color:var(--muted)}
+kbd{font-family:var(--mono);font-size:12px;background:var(--card-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:1px 6px}
+@media (max-width:1000px){.stage{grid-template-columns:1fr} .g3,.g4{grid-template-columns:1fr 1fr}}
+
+/* ===== v2.0 ===== */
+input.short{padding:6px 9px;font-size:13px;width:220px}
+input.rname{width:200px;font-weight:700}
+.kpi{font-size:22px;font-weight:800}
+.seg{display:inline-flex;background:var(--hbtn);border-radius:8px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--text-2);font-weight:700;font-size:12px;padding:5px 12px;border-radius:6px;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-fg)}
+.bubbles{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.bub{border:1px solid var(--line-2);background:transparent;color:var(--text-2);border-radius:999px;padding:5px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.bub:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.bub:disabled{opacity:.35;cursor:default}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.tile{width:210px;border:1px solid var(--line-2);background:var(--card-2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.tile.locked{opacity:.55}
+.tile.bad{border-color:var(--danger)}
+.tile .tt{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tile .tt b{font-size:16px;color:var(--accent)}
+.grp{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--text-2);white-space:nowrap}
+.grp button,.tb button{border:1px solid var(--line-2);background:transparent;color:var(--text-2);border-radius:6px;width:22px;height:22px;line-height:1;cursor:pointer;font-weight:700;padding:0}
+.grp button:hover:not(:disabled),.tb button:hover:not(:disabled){color:var(--text);border-color:var(--accent)}
+.grp button:disabled,.tb button:disabled{opacity:.3;cursor:default}
+.songs{display:flex;flex-direction:column;gap:2px;min-height:18px}
+.songs .s{font-size:11px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.songs .s[data-act]{cursor:pointer} .songs .s[data-act]:hover{color:var(--accent)}
+.songs .s.miss{color:var(--danger)} .songs .s.done{color:var(--muted);text-decoration:line-through}
+.tb{display:flex;gap:4px;justify-content:flex-end}
+.curvebox{position:relative;margin-top:8px}
+.curve{display:block;width:100%}
+.curve .cf{fill:rgba(245,211,168,.13)} .curve .cs{fill:none;stroke:var(--accent);stroke-width:2}
+.curve .csep{stroke:var(--line-2);stroke-dasharray:3 4}
+.clabels{position:relative;height:20px}
+.clabels .cl{position:absolute;top:3px;text-align:center;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.clabels .cl.on{color:#fff}
+.ccur{position:absolute;top:0;left:0;width:3px;margin-left:-1.5px;background:#fff;border-radius:2px;box-shadow:0 0 10px rgba(255,255,255,.6);pointer-events:none}
+.ccur::after{content:"";position:absolute;bottom:-7px;left:-6px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-sizing:border-box}
+.stage .rcurve{grid-column:1 / -1;margin-top:-6px}
+.stage .rcurve.dim .curve{opacity:.45}
+.stage .prep{color:var(--muted);font-weight:600}
+.stage .song{font-size:17px;word-break:break-word}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.dcard{border:1px solid var(--line-2);background:var(--bg-2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.dcard b{font-size:16px;color:var(--accent)} .dcard span{font-size:12px;color:var(--text-2)}
+.dcard.bad{border-color:var(--danger)}
+.mp{padding:10px 0;border-bottom:1px solid var(--line)} .mp:last-child{border-bottom:0}
+.mp b{color:var(--accent)}
+.notice.row{display:flex}
+.round.locked{opacity:.65}
+
+/* ===== v2.5: čekání, ambient, jezdec, dotyk, telefon a tablet ===== */
+html{-webkit-text-size-adjust:100%}
+button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ccur{pointer-events:auto;cursor:grab;touch-action:none}
+.ccur::before{content:"";position:absolute;top:-6px;bottom:-14px;left:-22px;width:46px}
+.rcurve .curvebox{cursor:pointer}
+.curvebox.dragging .ccur{background:var(--accent);cursor:grabbing}
+.ctip{position:absolute;top:-30px;transform:translateX(-50%);background:#fff;color:var(--accent-fg);font-weight:800;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;z-index:3}
+.stage .big.wait{color:var(--accent)}
+.btn.go{display:block;width:100%;font-size:24px;padding:20px;margin-bottom:14px;border-radius:12px;font-weight:800}
+.stage .kv.amb b{color:var(--ok);font-size:18px}
+.opts{margin-top:12px;gap:22px}
+
+@media (pointer:coarse){
+  .btn{min-height:42px} .btn.sm{min-height:36px;padding:7px 12px}
+  .bub{padding:9px 14px;font-size:14px}
+  .grp button,.tb button{width:32px;height:32px;font-size:16px}
+  .seg button{padding:9px 14px;font-size:13px}
+  .kbdhint{display:none}
+  input[type=range]{height:32px}
+  label.check input{width:22px;height:22px}
+  .songs .s{font-size:13px;padding:3px 0}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  header.top{height:auto;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));gap:8px}
+  .top .right{gap:6px} .top .right .chip{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bg-2);border-top:1px solid var(--line);z-index:40;display:grid;grid-template-columns:repeat(3,1fr)}
+  nav.tabs button{padding:12px 6px;font-size:15px}
+  main{padding:12px}
+  .card{padding:14px}
+  .card h2{flex-wrap:wrap}
+  .grid.g4,.grid.g3{grid-template-columns:1fr 1fr}
+  .timing{grid-template-columns:1fr 1fr}
+  input.short,input.rname{width:100% !important}
+  .row > .field{flex:1 1 140px}
+  .row > select{flex:1 1 100%}
+  .plist .item{flex-wrap:wrap;gap:8px}
+  .plist .item > .grow{flex-basis:100%}
+  .plist .item [data-act=play-open]{flex:1 1 100%;font-size:18px;padding:14px}
+  .tile{width:calc(50% - 5px);min-width:0;padding:10px}
+  .tile .tt{flex-wrap:wrap;row-gap:6px}
+  .tile .tt b{flex:1 1 100%}
+  .grp{width:100%;justify-content:space-between}
+  .tb{justify-content:space-between}
+  .bubbles{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .bub{flex:none}
+  .stage{padding:16px;gap:12px;border-radius:14px}
+  .stage .big{font-size:22vw;margin:10px 0 4px}
+  .stage .phase{font-size:15px}
+  .stage .dn{font-size:26px}
+  .stage .sub{font-size:15px}
+  .stage .side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stage .kv{padding:8px 12px} .stage .kv b{font-size:20px}
+  .stage .kv:nth-child(3){grid-column:1 / -1}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .controls .grow{display:none}
+  .controls .btn.lg{font-size:14px;padding:14px 8px;min-width:0;white-space:normal}
+  .controls .fsb{display:none}
+  .vol{gap:10px} .vol input[type=range]{width:100%;flex:1 1 100%;order:3}
+  .btn.take{flex:1}
+  table.t td:nth-child(4),table.t th:nth-child(4){display:none}
+  .modal-bg{padding:0;align-items:end}
+  .modal,.modal.wide{width:100%;max-height:92vh;border-radius:16px 16px 0 0}
+  .brand img{height:28px} .brand .name{font-size:15px} .brand .name small{max-width:120px}
+  footer.sig{text-align:center}
+  .kbdhint{display:none}
+  .prow > .field{flex:1 1 100% !important;max-width:none !important}
+  #toasts{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+
+/* ===== v2.6: kompaktní přehrávač ===== */
+.stage{padding:18px 22px;gap:16px 22px;border-radius:14px}
+.stage .phase{font-size:13px;padding:4px 12px;border-radius:7px}
+.times{display:flex;gap:30px;align-items:flex-end;margin:10px 0 8px;flex-wrap:wrap}
+.times span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.times b{font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.times .el b{font-size:clamp(28px,2.6vw,40px);color:var(--text-2)}
+.times .el i{font-style:normal;font-size:14px;font-weight:700;color:var(--muted);margin-left:6px}
+.times .rem b{font-size:clamp(44px,4.4vw,68px);color:#fff}
+.times.wait .rem b{color:var(--accent)}
+.stage .dn{font-size:clamp(22px,2.1vw,30px)}
+.stage .sub{font-size:14px;margin-top:4px}
+.stage .side{gap:8px}
+.stage .kv{padding:8px 12px;border-radius:10px}
+.stage .kv span{font-size:11px}
+.stage .kv b{font-size:clamp(18px,1.6vw,24px)}
+.stage .song{font-size:14px !important}
+.stage .kv.amb b{font-size:15px}
+.stage .rcurve{margin-top:-4px}
+.ctlcard{padding:12px 14px}
+.ctlcard .controls{gap:8px;margin-top:0}
+.ctlcard .btn.lg{padding:9px 14px;font-size:13px;border-radius:9px}
+.btn.go{font-size:18px;padding:12px;margin-bottom:10px}
+.ctlcard .vol{margin-top:10px !important;gap:10px}
+.mode{font-size:12px;padding:5px 10px}
+.vol input[type=range]{width:220px}
+.btn.take{font-size:12px;padding:8px 12px}
+.ctlcard + .card{padding:12px 14px}
+.ctlcard + .card h2{font-size:14px;margin-bottom:6px}
+.ctlcard + .card table.t td{padding:5px 8px;font-size:13px}
+@media (max-width:760px){
+  .times{gap:18px}
+  .times .el b{font-size:8vw}
+  .times .rem b{font-size:15vw}
+  .ctlcard .btn.lg{padding:12px 8px;font-size:14px}
+  .btn.go{font-size:20px;padding:16px}
+}
+
+</style>
+<script>window.DJ = { VERSION: 'v2.6', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
+</head>
+<body>
+<header class="top hidden" id="hdr">
+  <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==" alt="Artimo"><div class="name">ARTIMO <em>DJ</em><small id="sub">practise · DJ</small></div></div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="right" id="hdrRight"></div>
+</header>
+<main id="main"><div class="empty">Načítám</div></main>
+<footer class="sig">ArtimoDJ, created by Martin Hejhal, 2026, <span id="ver"></span></footer>
+<div id="toasts"></div>
+<script>
+'use strict';
+/* ===== storage.js ===== */
+/* storage.js – sestaveno 22. 11. 2026
+   Úložiště: (a) složka na disku přes File System Access API, (b) záložně IndexedDB prohlížeče.
+   IndexedDB navíc vždy drží odkazy (handle) na datovou složku a hudební knihovnu. */
+
+
+(function () {
+  var dbp = null;
+  function idb() {
+    if (!dbp) dbp = new Promise(function (res, rej) {
+      var r = indexedDB.open('artimo-dj', 1);
+      r.onupgradeneeded = function () {
+        var d = r.result;
+        if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
+        if (!d.objectStoreNames.contains('files')) d.createObjectStore('files');
+      };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+    return dbp;
+  }
+  function tx(store, mode, fn) {
+    return idb().then(function (d) {
+      return new Promise(function (res, rej) {
+        var t = d.transaction(store, mode), out;
+        var r = fn(t.objectStore(store));
+        if (r) r.onsuccess = function () { out = r.result; };
+        t.oncomplete = function () { res(out); };
+        t.onerror = function () { rej(t.error); };
+        t.onabort = function () { rej(t.error); };
+      });
+    });
+  }
+  DJ.kv = {
+    get: function (k) { return tx('kv', 'readonly', function (s) { return s.get(k); }); },
+    set: function (k, v) { return tx('kv', 'readwrite', function (s) { return s.put(v, k); }); },
+    del: function (k) { return tx('kv', 'readwrite', function (s) { return s.delete(k); }); }
+  };
+
+  /* ---------- Backend: IndexedDB ---------- */
+  function IdbBackend() { this.kind = 'idb'; this.label = 'úložiště prohlížeče (IndexedDB)'; }
+  IdbBackend.prototype.read = function (p) { return tx('files', 'readonly', function (s) { return s.get(p); }).then(function (v) { return v == null ? null : v; }); };
+  IdbBackend.prototype.write = function (p, str) { return tx('files', 'readwrite', function (s) { return s.put(str, p); }); };
+  IdbBackend.prototype.remove = function (p) { return tx('files', 'readwrite', function (s) { return s.delete(p); }); };
+  IdbBackend.prototype.listAll = function () { return tx('files', 'readonly', function (s) { return s.getAllKeys(); }); };
+  IdbBackend.prototype.list = function (dir) {
+    var pre = dir.replace(/\/?$/, '/');
+    return this.listAll().then(function (keys) {
+      return keys.filter(function (k) { return k.indexOf(pre) === 0 && k.slice(pre.length).indexOf('/') < 0; })
+        .map(function (k) { return k.slice(pre.length); });
+    });
+  };
+
+  /* ---------- Backend: složka (File System Access API) ---------- */
+  function FolderBackend(h) { this.kind = 'folder'; this.h = h; this.label = 'složka „' + h.name + '“'; }
+  FolderBackend.prototype._dir = async function (parts, create) {
+    var d = this.h;
+    for (var i = 0; i < parts.length; i++) d = await d.getDirectoryHandle(parts[i], { create: !!create });
+    return d;
+  };
+  FolderBackend.prototype.read = async function (p) {
+    var parts = p.split('/'), name = parts.pop();
+    try {
+      var d = await this._dir(parts, false);
+      var f = await (await d.getFileHandle(name)).getFile();
+      return await f.text();
+    } catch (e) { if (e && e.name === 'NotFoundError') return null; throw e; }
+  };
+  FolderBackend.prototype.write = async function (p, str) {
+    var parts = p.split('/'), name = parts.pop();
+    var d = await this._dir(parts, true);
+    // createWritable zapisuje do dočasného souboru a teprve close() ho atomicky nahradí
+    var w = await (await d.getFileHandle(name, { create: true })).createWritable();
+    await w.write(str); await w.close();
+  };
+  FolderBackend.prototype.remove = async function (p) {
+    var parts = p.split('/'), name = parts.pop();
+    try { var d = await this._dir(parts, false); await d.removeEntry(name); }
+    catch (e) { if (!e || e.name !== 'NotFoundError') throw e; }
+  };
+  FolderBackend.prototype.list = async function (dir) {
+    var out = [];
+    try {
+      var d = await this._dir(dir.split('/').filter(Boolean), false);
+      for await (var e of d.values()) if (e.kind === 'file') out.push(e.name);
+    } catch (e) { if (!e || e.name !== 'NotFoundError') throw e; }
+    return out;
+  };
+  FolderBackend.prototype.listAll = async function () {
+    var out = [];
+    async function walk(d, pre) {
+      for await (var e of d.values()) {
+        if (e.kind === 'file') out.push(pre + e.name);
+        else await walk(e, pre + e.name + '/');
+      }
+    }
+    await walk(this.h, '');
+    return out;
+  };
+
+  DJ.fsSupported = typeof window.showDirectoryPicker === 'function';
+
+  async function perm(h, ask) {
+    if (!h || !h.queryPermission) return 'denied';
+    var o = { mode: 'readwrite' };
+    var s = await h.queryPermission(o);
+    if (s !== 'granted' && ask) { try { s = await h.requestPermission(o); } catch (e) { s = 'denied'; } }
+    return s;
+  }
+  DJ.perm = perm;
+
+  DJ.store = {
+    backend: null,
+    /* Zjistí uložený režim. Vrací 'new' | 'ok' | 'needPermission' | 'lost' */
+    init: async function () {
+      var mode = await DJ.kv.get('dataMode');
+      if (!mode) return 'new';
+      if (mode === 'idb') { this.backend = new IdbBackend(); return 'ok'; }
+      var h = await DJ.kv.get('dataHandle');
+      if (!h) return 'lost';
+      this._pending = h;
+      var s = await perm(h, false);
+      if (s === 'granted') { this.backend = new FolderBackend(h); return 'ok'; }
+      return 'needPermission';
+    },
+    regrant: async function () {
+      var h = this._pending || await DJ.kv.get('dataHandle');
+      var s = await perm(h, true);
+      if (s === 'granted') { this.backend = new FolderBackend(h); return true; }
+      return false;
+    },
+    useIdb: async function () { this.backend = new IdbBackend(); await DJ.kv.set('dataMode', 'idb'); },
+    useFolder: async function (h) { this.backend = new FolderBackend(h); await DJ.kv.set('dataHandle', h); await DJ.kv.set('dataMode', 'folder'); },
+    newIdb: function () { return new IdbBackend(); },
+    newFolder: function (h) { return new FolderBackend(h); },
+
+    /* Čtení JSON s obnovou ze zálohy .bak, když je soubor poškozený */
+    readJSON: async function (p, fallback) {
+      var s = await this.backend.read(p);
+      if (s == null) return { data: fallback, missing: true };
+      try { return { data: JSON.parse(s) }; }
+      catch (e) {
+        var b = await this.backend.read(p + '.bak');
+        if (b != null) { try { return { data: JSON.parse(b), recovered: true }; } catch (e2) {} }
+        return { data: fallback, corrupt: true };
+      }
+    },
+    /* Zápis: kontrola serializace, záloha předchozí verze jako .bak, zápis, kontrolní přečtení */
+    writeJSON: async function (p, obj) {
+      var str = JSON.stringify(obj, null, 1);
+      JSON.parse(str);
+      var prev = await this.backend.read(p);
+      if (prev != null && prev !== str) { try { JSON.parse(prev); await this.backend.write(p + '.bak', prev); } catch (e) {} }
+      await this.backend.write(p, str);
+      var back = await this.backend.read(p);
+      if (back !== str) throw new Error('Kontrolní přečtení souboru ' + p + ' nesouhlasí');
+    },
+    remove: function (p) { var b = this.backend; return b.remove(p).then(function () { return b.remove(p + '.bak'); }); },
+    list: function (d) { return this.backend.list(d); },
+
+    /* Přesun dat do jiného úložiště: kopie + ověření; původní data zůstávají */
+    migrate: async function (target, progress) {
+      var keys = (await this.backend.listAll()).filter(function (k) { return /\.json(\.bak)?$/.test(k); });
+      for (var i = 0; i < keys.length; i++) {
+        var v = await this.backend.read(keys[i]);
+        await target.write(keys[i], v);
+        var back = await target.read(keys[i]);
+        if (back !== v) throw new Error('Ověření selhalo u souboru ' + keys[i]);
+        if (progress) progress(i + 1, keys.length);
+      }
+      return keys.length;
+    }
+  };
+})();
+
+/* ===== settings.js ===== */
+/* settings.js – výchozí hodnoty (časování, pauza mezi koly, hlasitost) */
+(function () {
+  function uid(p) { return (p || '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  DJ.uid = uid;
+  DJ.defaultSettings = function () {
+    return {
+      version: 3,
+      timing: { main: 90, fadeDown: 4, downLevel: 20, hold: 3, fadeUp: 2, up: 4, fadeOut: 2, pause: 15 },
+      betweenRounds: 10,
+      volume: 80,
+      ambient: { level: 25, fadeIn: 3, fadeOut: 3 }
+    };
+  };
+  DJ.settings = {
+    data: null,
+    load: async function () {
+      var r = await DJ.store.readJSON('settings.json', null);
+      var d = r.data || DJ.defaultSettings(), def = DJ.defaultSettings();
+      if (!d.timing || d.version !== 3) d.timing = def.timing;
+      Object.keys(def.timing).forEach(function (k) { if (d.timing[k] == null) d.timing[k] = def.timing[k]; });
+      if (d.betweenRounds == null) d.betweenRounds = def.betweenRounds;
+      if (d.volume == null) d.volume = def.volume;
+      if (!d.ambient) d.ambient = def.ambient;
+      Object.keys(def.ambient).forEach(function (k) { if (d.ambient[k] == null) d.ambient[k] = def.ambient[k]; });
+      d.version = 3; delete d.dances;
+      this.data = d; return r;
+    },
+    save: function () { return DJ.store.writeJSON('settings.json', this.data); }
+  };
+})();
+
+/* ===== library.js ===== */
+/* library.js – hudba ze složky artimo_practise: co podsložka, to tanec.
+   Soubory se berou jen přímo z podsložky tance (bez hlubších podsložek).
+   Skladba: id = „podsložka/soubor“ + velikost a otisk (velikost + SHA-256 prvních 64 kB) pro párování. */
+(function () {
+  var EXT = { mp3: 'audio/mpeg', wav: 'audio/wav', flac: 'audio/flac', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg' };
+  function ext(n) { var m = /\.([a-z0-9]+)$/i.exec(n); return m ? m[1].toLowerCase() : ''; }
+  async function fingerprint(file) {
+    var buf = await file.slice(0, 65536).arrayBuffer();
+    var h = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+    var s = ''; for (var i = 0; i < 8; i++) s += ('0' + h[i].toString(16)).slice(-2);
+    return file.size.toString(36) + '-' + s;
+  }
+  function lc(s) { return String(s || '').toLowerCase(); }
+  // obvyklé pořadí tanců (podle části názvu podsložky); ostatní abecedně za nimi
+  var ORDER = ['samba', 'cha', 'rumba', 'paso', 'jive', 'waltz', 'tango', 'vien', 'val', 'slow', 'quick'];
+  function rank(name) { var n = lc(name); for (var i = 0; i < ORDER.length; i++) if (n.indexOf(ORDER[i]) >= 0) return i; return 99; }
+
+  DJ.lib = {
+    handle: null, mem: null, status: 'none',   // none | ok | needPermission | mem
+    index: { root: '', scannedAt: null, dances: [], tracks: [] },
+    byId: {}, meta: {},
+    label: function (folder) { var s = String(folder || ''); return s.charAt(0).toUpperCase() + s.slice(1); },
+    load: async function () {
+      var r = await DJ.store.readJSON('library.json', null);
+      var d = r.data;
+      if (!d || d.version !== 3) d = { version: 3, root: '', scannedAt: null, dances: [], tracks: [] };
+      this.index = d; this._reindex();
+      var h = await DJ.kv.get('rootHandle');
+      if (h) {
+        this.handle = h;
+        var s = 'denied'; try { s = await h.queryPermission({ mode: 'read' }); } catch (e) {}
+        this.status = s === 'granted' ? 'ok' : 'needPermission';
+      } else this.status = 'none';
+    },
+    _reindex: function () { var m = {}; this.index.tracks.forEach(function (t) { m[t.id] = t; }); this.byId = m; },
+    available: function () { return this.status === 'ok' || this.status === 'mem'; },
+    regrant: async function () {
+      if (!this.handle) return false;
+      try { this.status = (await this.handle.requestPermission({ mode: 'read' })) === 'granted' ? 'ok' : 'needPermission'; } catch (e) { this.status = 'needPermission'; }
+      return this.status === 'ok';
+    },
+    pick: async function () {
+      var h = await window.showDirectoryPicker({ id: 'artimo-practise', mode: 'read' });
+      this.handle = h; this.mem = null; this.status = 'ok';
+      await DJ.kv.set('rootHandle', h);
+    },
+    /* Záložní režim bez File System Access API (jen do zavření aplikace) */
+    useFileList: function (files) {
+      var m = new Map(), root = '';
+      Array.prototype.forEach.call(files, function (f) {
+        var p = (f.webkitRelativePath || f.name).split('/');
+        if (p.length !== 3) return;
+        root = p[0]; m.set(p[1] + '/' + p[2], f);
+      });
+      this.mem = m; this.handle = null; this.status = 'mem'; this.memRoot = root;
+    },
+    supported: function (n) { return !!EXT[ext(n)]; },
+    scan: async function (progress) {
+      var groups = {}, self = this, amb = [], ambName = '_ambient';
+      if (this.mem) this.mem.forEach(function (f, rel) { var d = rel.split('/')[0]; if (lc(d) === '_ambient') { amb.push(f); ambName = d; } else (groups[d] = groups[d] || []).push(f); });
+      else {
+        for await (var e of this.handle.values()) {
+          if (e.kind === 'directory' && lc(e.name) === '_ambient') { ambName = e.name; for await (var af of e.values()) if (af.kind === 'file') amb.push(await af.getFile()); continue; }
+          if (e.kind !== 'directory' || /^[._]/.test(e.name)) continue;
+          var list = groups[e.name] = [];
+          for await (var f of e.values()) if (f.kind === 'file') list.push(await f.getFile());
+        }
+      }
+      var dances = [], tracks = [], n = 0;
+      Object.keys(groups).forEach(function (k) { if (/^[._]/.test(k)) delete groups[k]; });
+      var names = Object.keys(groups).sort(function (a, b) { return rank(a) - rank(b) || a.localeCompare(b, 'cs'); });
+      for (var i = 0; i < names.length; i++) {
+        var d = names[i], files = groups[d].filter(function (f) { return f.name.charAt(0) !== '.' && self.supported(f.name); });
+        files.sort(function (a, b) { return a.name.localeCompare(b.name, 'cs'); });
+        dances.push({ folder: d, count: files.length, other: groups[d].length - files.length });
+        for (var j = 0; j < files.length; j++) {
+          var file = files[j];
+          tracks.push({ id: d + '/' + file.name, folder: d, name: file.name, size: file.size, fp: await fingerprint(file) });
+          if (progress) progress(++n);
+        }
+      }
+      var ambient = amb.filter(function (f) { return f.name.charAt(0) !== '.' && self.supported(f.name); })
+        .map(function (f) { return { id: ambName + '/' + f.name, folder: ambName, name: f.name, size: f.size }; });
+      this.index = { version: 3, root: this.handle ? this.handle.name : this.memRoot, scannedAt: new Date().toISOString(), dances: dances, tracks: tracks, ambient: ambient };
+      this._reindex(); this.meta = {};
+      await DJ.store.writeJSON('library.json', this.index);
+    },
+    dances: function () { return this.index.dances; },
+    ambient: function () { return this.index.ambient || []; },
+    hasDance: function (folder) { return this.index.dances.some(function (d) { return d.folder === folder; }); },
+    pool: function (folder) { return this.index.tracks.filter(function (t) { return t.folder === folder; }); },
+    getFile: async function (t) {
+      if (this.mem) { var f = this.mem.get(t.id); if (!f) throw new Error('Soubor ' + t.id + ' není načtený'); return f; }
+      if (!this.handle) throw new Error('Složka s hudbou není vybraná');
+      var dir = await this.handle.getDirectoryHandle(t.folder);
+      return await (await dir.getFileHandle(t.name)).getFile();
+    },
+    verify: async function (t) {
+      if (this.meta[t.id]) return this.meta[t.id];
+      var res;
+      try {
+        var f = await this.getFile(t);
+        res = await new Promise(function (ok) {
+          var a = new Audio(), url = URL.createObjectURL(f), done = false;
+          function fin(r) { if (done) return; done = true; clearTimeout(to); a.removeAttribute('src'); a.load(); URL.revokeObjectURL(url); ok(r); }
+          var to = setTimeout(function () { fin({ ok: false, err: 'nenačetl se do 10 s' }); }, 10000);
+          a.preload = 'metadata';
+          a.onloadedmetadata = function () { fin({ ok: true, duration: a.duration }); };
+          a.onerror = function () { fin({ ok: false, err: 'prohlížeč soubor nepřehraje' }); };
+          a.src = url;
+        });
+      } catch (e) { res = { ok: false, err: e && e.name === 'NotFoundError' ? 'soubor chybí' : (e.message || String(e)) }; }
+      this.meta[t.id] = res; return res;
+    },
+    refOf: function (t) { return { id: t.id, folder: t.folder, name: t.name, size: t.size, fp: t.fp }; },
+    /* Dohledá skladbu z uloženého odkazu – jen v podsložce daného tance */
+    resolve: function (ref) {
+      if (!ref) return null;
+      var t = this.byId[ref.id];
+      if (t && (!ref.size || t.size === ref.size)) return t;
+      var pool = this.pool(ref.folder);
+      return (ref.fp && pool.filter(function (x) { return x.fp === ref.fp; })[0]) ||
+        pool.filter(function (x) { return x.name === ref.name; })[0] || null;
+    }
+  };
+})();
+
+/* ===== playlist.js ===== */
+/* playlist.js – model practise, časování a obálka, výběr skladeb, export/import JSON */
+(function () {
+  var SCHEMA = 'artimo-dj', SCHEMA_VER = 2;
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function num(v, d, min, max) { v = Number(v); if (!isFinite(v)) v = d; if (min != null && v < min) v = min; if (max != null && v > max) v = max; return v; }
+  var TK = ['main', 'fadeDown', 'downLevel', 'hold', 'fadeUp', 'up', 'fadeOut', 'pause'];
+
+  DJ.P = {
+    clone: clone, TK: TK,
+    newRound: function (name) { return { id: DJ.uid('r'), name: name || 'Kolo', mode: 'random', waitNext: false, timing: clone(DJ.settings.data.timing), dances: [] }; },
+    newDance: function (folder) { return { uid: DJ.uid('d'), folder: folder, groups: 1, tracks: [null] }; },
+    newPractise: function () {
+      var now = new Date().toISOString();
+      return { id: DJ.uid('p'), name: 'Nový practise', note: '', createdAt: now, updatedAt: now, rev: 0, betweenRounds: DJ.settings.data.betweenRounds, waitRounds: false, ambient: true, rounds: [DJ.P.newRound('Kolo 1')] };
+    },
+    normalize: function (p) {
+      var def = DJ.settings.data.timing;
+      p.name = String(p.name || 'Bez názvu'); p.note = String(p.note || '');
+      p.betweenRounds = num(p.betweenRounds, DJ.settings.data.betweenRounds, 0, 3600);
+      p.waitRounds = !!p.waitRounds; p.ambient = p.ambient !== false;
+      p.rounds = Array.isArray(p.rounds) ? p.rounds.filter(function (r) { return r && typeof r === 'object'; }) : [];
+      p.rounds.forEach(function (r, i) {
+        r.id = r.id || DJ.uid('r'); r.name = String(r.name || ('Kolo ' + (i + 1)));
+        r.mode = r.mode === 'manual' ? 'manual' : 'random'; r.waitNext = !!r.waitNext;
+        var t = r.timing || {}, o = {};
+        TK.forEach(function (k) { o[k] = num(t[k], def[k], 0, k === 'downLevel' ? 100 : 3600); });
+        if (o.main < 1) o.main = 1;
+        r.timing = o;
+        r.dances = (Array.isArray(r.dances) ? r.dances : []).filter(function (d) { return d && d.folder; });
+        r.dances.forEach(function (d) {
+          d.uid = d.uid || DJ.uid('d'); d.folder = String(d.folder); d.groups = Math.round(num(d.groups, 1, 1, 20));
+          d.tracks = (Array.isArray(d.tracks) ? d.tracks : []).slice(0, d.groups).map(function (t) {
+            if (!t || typeof t !== 'object' || !t.name || /[\/\\]/.test(t.name)) return null;
+            return { id: d.folder + '/' + t.name, folder: d.folder, name: String(t.name), size: Number(t.size) || 0, fp: t.fp ? String(t.fp) : '' };
+          });
+          while (d.tracks.length < d.groups) d.tracks.push(null);
+        });
+      });
+      return p;
+    },
+
+    /* ---------- Časování: hlavní část → zeslabení → útlum → zesílení → závěr → doznění ---------- */
+    itemDur: function (t) { return t.main + t.fadeDown + t.hold + t.fadeUp + t.up + t.fadeOut; },
+    envPoints: function (t) {
+      var low = t.downLevel / 100, x = t.main, pts = [[0, 1], [x, 1]];
+      x += t.fadeDown; pts.push([x, low]);
+      x += t.hold; pts.push([x, low]);
+      x += t.fadeUp; pts.push([x, 1]);
+      x += t.up; pts.push([x, 1]);
+      if (t.fadeOut > 0) { x += t.fadeOut; pts.push([x, 0]); }
+      return pts;
+    },
+    envAt: function (t, x) {
+      var p = this.envPoints(t);
+      if (x <= 0) return 1;
+      for (var i = 1; i < p.length; i++) if (x <= p[i][0]) { var s = p[i][0] - p[i - 1][0]; return s <= 0 ? p[i][1] : p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (x - p[i - 1][0]) / s; }
+      return p[p.length - 1][1];
+    },
+    phaseAt: function (t, x) {
+      var b = [['main', 'Hlavní hudba', t.main], ['down', 'Zeslabování', t.fadeDown], ['hold', 'Útlum', t.hold], ['up', 'Zesilování', t.fadeUp], ['end', 'Závěr', t.up], ['out', 'Doznění', t.fadeOut]], acc = 0;
+      for (var i = 0; i < b.length; i++) { acc += b[i][2]; if (x < acc) return { id: b[i][0], label: b[i][1], left: acc - x }; }
+      return { id: 'out', label: 'Doznění', left: 0 };
+    },
+
+    /* ---------- Vystoupení ---------- */
+    entries: function (p) {
+      var out = [], n = 0;
+      p.rounds.forEach(function (r, ri) {
+        r.dances.forEach(function (d, di) {
+          for (var g = 0; g < d.groups; g++) out.push({ key: r.id + '|' + d.uid + '|' + g, ri: ri, di: di, g: g, round: r, dance: d, ref: d.tracks[g] || null, n: n++ });
+        });
+      });
+      return out;
+    },
+    roundCount: function (r) { return r.dances.reduce(function (s, d) { return s + d.groups; }, 0); },
+    pauseIn: function (r) { return r.waitNext ? 0 : r.timing.pause; },
+    /* Délka pauzy mezi dvěma po sobě jdoucími vystoupeními; Infinity = čeká na mezerník */
+    gapLen: function (p, prev, next) {
+      if (prev.round.id === next.round.id) return prev.round.waitNext ? Infinity : prev.round.timing.pause;
+      return p.waitRounds ? Infinity : p.betweenRounds;
+    },
+    roundDur: function (r) { var c = this.roundCount(r); return c ? c * this.itemDur(r.timing) + (c - 1) * this.pauseIn(r) : 0; },
+    totalDur: function (p) {
+      var self = this, rs = p.rounds.filter(function (r) { return self.roundCount(r) > 0; });
+      return rs.reduce(function (s, r) { return s + self.roundDur(r); }, 0) + Math.max(0, rs.length - 1) * (p.waitRounds ? 0 : p.betweenRounds);
+    },
+    /* Časová osa kola pro křivku: [{start, dur, entry}] a celková délka */
+    timeline: function (r) {
+      var self = this, out = [], x = 0, it = this.itemDur(r.timing), es = [];
+      r.dances.forEach(function (d) { for (var g = 0; g < d.groups; g++) es.push({ dance: d, g: g }); });
+      var gap = this.pauseIn(r);
+      es.forEach(function (e, i) { if (i) x += gap; out.push({ start: x, dur: it, dance: e.dance, g: e.g, key: r.id + '|' + e.dance.uid + '|' + e.g }); x += it; });
+      return { items: out, total: x };
+    },
+    /* Stav practise: kolik vystoupení nemá dostupnou skladbu */
+    status: function (p) {
+      var es = this.entries(p), miss = 0, unknown = {};
+      es.forEach(function (e) {
+        if (!DJ.lib.hasDance(e.dance.folder)) unknown[e.dance.folder] = true;
+        if (!e.ref || !DJ.lib.resolve(e.ref)) miss++;
+      });
+      return { count: es.length, missing: miss, unknown: Object.keys(unknown), ready: es.length > 0 && miss === 0 };
+    },
+
+    /* ---------- Výběr skladeb ---------- */
+    usedIds: function (p, except) {
+      var m = {};
+      this.entries(p).forEach(function (e) { if (e.ref && !(except && except[e.key])) m[e.ref.id] = (m[e.ref.id] || 0) + 1; });
+      return m;
+    },
+    /* Náhodně doplní položky (keys). Nejdřív nepoužité skladby, když dojdou, nejméně použité. */
+    fill: function (p, keys) {
+      var ks = {}; keys.forEach(function (k) { ks[k] = true; });
+      var used = this.usedIds(p, ks);
+      this.entries(p).forEach(function (e) {
+        if (!ks[e.key]) return;
+        var pool = DJ.lib.pool(e.dance.folder);
+        if (!pool.length) { e.dance.tracks[e.g] = null; return; }
+        var min = Math.min.apply(null, pool.map(function (t) { return used[t.id] || 0; }));
+        var free = pool.filter(function (t) { return (used[t.id] || 0) === min; });
+        var t = free[Math.floor(Math.random() * free.length)];
+        used[t.id] = (used[t.id] || 0) + 1;
+        e.dance.tracks[e.g] = DJ.lib.refOf(t);
+      });
+    },
+    keysWhere: function (p, fn) { return this.entries(p).filter(fn).map(function (e) { return e.key; }); },
+    syncTracks: function (p) {
+      p.rounds.forEach(function (r) { r.dances.forEach(function (d) { d.tracks = d.tracks.slice(0, d.groups); while (d.tracks.length < d.groups) d.tracks.push(null); }); });
+    },
+
+    /* ---------- Export / import ---------- */
+    exportObj: function (p) {
+      var c = clone(p); delete c.rev;
+      return { schema: SCHEMA, schemaVersion: SCHEMA_VER, exportedAt: new Date().toISOString(), app: 'ArtimoDJ ' + DJ.VERSION, practise: c };
+    },
+    importObj: function (text) {
+      var o, warn = [];
+      try { o = JSON.parse(text); } catch (e) { throw new Error('Soubor není platný JSON.'); }
+      if (!o || typeof o !== 'object' || o.schema !== SCHEMA || !o.practise || !Array.isArray(o.practise.rounds)) throw new Error('Soubor není export Artimo DJ.');
+      if (o.schemaVersion > SCHEMA_VER) warn.push('Soubor je z novější verze aplikace.');
+      var p = clone(o.practise);
+      p.id = DJ.uid('p'); p.rev = 0; p.createdAt = p.updatedAt = new Date().toISOString();
+      (p.rounds || []).forEach(function (r) { if (r) { r.id = DJ.uid('r'); (r.dances || []).forEach(function (d) { if (d) d.uid = DJ.uid('d'); }); } });
+      this.normalize(p);
+      var st = this.status(p);
+      if (st.unknown.length) warn.push('Tance, které ve složce nejsou: ' + st.unknown.join(', ') + '.');
+      if (st.missing) warn.push(st.missing + ' skladeb ve složce nebylo nalezeno – doplňte je v Editoru.');
+      return { p: p, warnings: warn };
+    }
+  };
+})();
+
+/* ===== engine.js ===== */
+/* engine.js – sestaveno 22. 11. 2026
+   Přehrávač. Jediné hodiny = AudioContext.currentTime (monotónní, zastaví se při ctx.suspend()).
+   Pauza = pozastavení <audio> + ctx.suspend(), takže se zastaví hudba, naplánované rampy hlasitosti
+   i všechny logické časovače. setInterval slouží jen ke kontrole přechodů a překreslení, nic nepočítá. */
+
+(function () {
+  var P = function () { return DJ.P; };
+  var E = DJ.engine = {
+    ctx: null, gain: null, p: null, state: 'idle',  // idle | run | done
+    cur: null,      // { kind: 'item'|'gap'|'held'|'loading', key, t0, dur, afterKey, reason }
+    played: {}, paused: false, pauseReason: '', vol: 0.8, mode: 'auto', manualVol: 0.8,
+    audio: null, url: null, src: null, pre: null, timer: null, lastWall: 0, listeners: [], warn: '',
+    pauseStartWall: 0, pausedTotal: 0,
+
+    on: function (fn) { this.listeners.push(fn); },
+    emit: function () { var s = this; this.listeners.forEach(function (f) { try { f(s); } catch (e) { console.error(e); } }); },
+    now: function () { return this.ctx ? this.ctx.currentTime : 0; },
+    running: function () { return this.state === 'run'; },
+    elapsed: function () { return this.cur && this.cur.t0 != null ? Math.max(0, this.now() - this.cur.t0) : 0; },
+
+    ensureCtx: function () {
+      if (this.ctx) return;
+      var C = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new C({ latencyHint: 'playback' });
+      this.gain = this.ctx.createGain();
+      this.gain.connect(this.ctx.destination);
+      this.ambGain = this.ctx.createGain(); this.ambGain.gain.value = 0;
+      this.ambGain.connect(this.ctx.destination);
+      // iOS: hrát i při zapnutém tichém režimu
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+      var self = this;
+      this.ctx.onstatechange = function () {
+        if (self.state === 'run' && !self.paused && self.ctx.state !== 'running' && !self._suspending)
+          self.safePause('Zvukový výstup prohlížeče se přerušil (' + self.ctx.state + '). Zkontrolujte zvuk a pokračujte.');
+      };
+      if (navigator.mediaDevices && navigator.mediaDevices.addEventListener)
+        navigator.mediaDevices.addEventListener('devicechange', function () {
+          if (self.state === 'run' && !self.paused) self.safePause('Změnilo se zvukové zařízení (sluchátka, reproduktor, HDMI). Ověřte, odkud hraje zvuk, a pokračujte.');
+        });
+    },
+
+    /* ---------- Řízení ---------- */
+    start: async function (p, vol01) {
+      this.ensureCtx();
+      if (this.ctx.state !== 'running') await this.ctx.resume();
+      this.stopAudio(); this.dropPre();
+      this.p = p; this.vol = vol01; this.manualVol = vol01; this.mode = 'auto';
+      this.played = {}; this.paused = false; this.warn = ''; this.state = 'run'; this.pausedTotal = 0;
+      this.gain.gain.cancelScheduledValues(this.now()); this.gain.gain.setValueAtTime(0, this.now());
+      var first = P().entries(p)[0];
+      if (!first) { this.state = 'idle'; throw new Error('Practise nemá žádné vystoupení.'); }
+      this.lastWall = performance.now();
+      if (!this.timer) this.timer = setInterval(this.tick.bind(this), 100);
+      await this.startItem(first);
+    },
+    stop: function () {
+      this.stopAudio(); this.dropPre(); this.ambStop();
+      this.state = 'idle'; this.cur = null; this.paused = false; this.warn = '';
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      this.emit();
+    },
+    pause: async function (reason) {
+      if (this.state !== 'run' || this.paused) return;
+      this.paused = true; this.pauseReason = reason || ''; this.pauseStartWall = Date.now();
+      if (this.audio) this.audio.pause();
+      if (this.amb) this.amb.pause();
+      this._suspending = true;
+      try { await this.ctx.suspend(); } finally { this._suspending = false; }
+      this.emit();
+    },
+    resume: async function () {
+      if (this.state !== 'run' || !this.paused) return;
+      this.warn = '';
+      await this.ctx.resume();
+      if (this.cur && this.cur.kind === 'item' && this.audio) {
+        try { await this.audio.play(); } catch (e) { this.paused = true; this.ctx.suspend(); this.warn = 'Prohlížeč nespustil zvuk: ' + e.message; this.emit(); return; }
+      }
+      if (this.amb && this.ambActive) this.amb.play().catch(function () {});
+      this.pausedTotal += Date.now() - this.pauseStartWall;
+      this.paused = false; this.lastWall = performance.now();
+      if (this.cur && this.cur.kind === 'held') { await this.startItem(this.entryByKey(this.cur.key)); return; }
+      this.emit();
+    },
+    toggle: function () { return this.paused ? this.resume() : this.pause(); },
+    safePause: function (msg) { this.warn = msg; this.pause(msg); this.emit(); },
+
+    restart: async function () {
+      if (this.state !== 'run' || !this.cur) return;
+      var key = this.cur.kind === 'gap' ? this.cur.afterKey : this.cur.key;
+      if (!key) return;
+      delete this.played[key];
+      var wasPaused = this.paused;
+      if (this.cur.kind === 'item' && this.audio) {
+        this.audio.currentTime = 0;
+        this.cur.t0 = this.now();
+        this.applyGain(0, true);
+        this.emit(); return;
+      }
+      if (wasPaused) { this.paused = false; await this.ctx.resume(); }
+      await this.startItem(this.entryByKey(key));
+    },
+    next: async function () {
+      if (this.state !== 'run' || !this.cur) return;
+      if (this.paused) { this.paused = false; this.pausedTotal += Date.now() - this.pauseStartWall; await this.ctx.resume(); }
+      var nx;
+      if (this.cur.kind === 'item' || this.cur.kind === 'held') {
+        this.played[this.cur.key] = true; this.stopAudio();
+        nx = this.nextAfter(this.cur.key);
+      } else if (this.cur.kind === 'gap') nx = this.nextAfter(this.cur.afterKey);
+      if (!nx) return this.finish();
+      await this.startItem(nx);
+    },
+    extend: function (sec) {
+      if (this.cur && this.cur.kind === 'gap' && !this.cur.wait) {
+        this.cur.dur = Math.max(this.elapsed() + 1, this.cur.dur + sec);
+        if (this.ambFading) this.ambIn();
+        this.emit();
+      }
+    },
+    /* Posun kamkoli v kole (jezdec na křivce). t = sekunda od začátku kola. */
+    seek: async function (round, t) {
+      if (this.state !== 'run') return;
+      var tl = P().timeline(round), items = tl.items; if (!items.length) return;
+      var es = P().entries(this.p), byKey = {}; es.forEach(function (x) { byKey[x.key] = x; });
+      var hit = null, gapAfter = null, off = 0;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (t < it.start && i > 0) { gapAfter = items[i - 1]; off = t - (gapAfter.start + gapAfter.dur); break; }
+        if (t < it.start + it.dur) { hit = it; off = Math.max(0, t - it.start); break; }
+      }
+      if (!hit && !gapAfter) { hit = items[items.length - 1]; off = Math.max(0, hit.dur - 0.5); }
+      var ref = byKey[(hit || gapAfter).key]; if (!ref) return;
+      var self = this, limit = hit ? ref.n : ref.n + 1;
+      this.played = {}; es.forEach(function (x) { if (x.n < limit) self.played[x.key] = true; });
+      var wasPaused = this.paused;
+      if (wasPaused) { this.paused = false; this.pausedTotal += Date.now() - this.pauseStartWall; await this.ctx.resume(); }
+      this.warn = '';
+      if (hit) await this.startItem(ref, off);
+      else {
+        this.stopAudio(); this.dropPre();
+        var nx = byKey[items[items.indexOf(gapAfter) + 1].key], len = P().gapLen(this.p, ref, nx);
+        this.cur = { kind: 'gap', afterKey: ref.key, t0: this.now() - (isFinite(len) ? Math.min(off, len) : 0), dur: len, wait: !isFinite(len) };
+        this.ambIn(); this.emit();
+      }
+      if (wasPaused) await this.pause();
+    },
+
+    /* ---------- Ambient v pauzách (podsložka _ambient) ---------- */
+    ambOk: function () { return !!(this.p && this.p.ambient && DJ.lib.ambient().length && DJ.lib.available()); },
+    ambLevel: function () { return this.vol * (DJ.settings.data.ambient.level / 100); },
+    ambLoad: async function () {
+      var list = DJ.lib.ambient(); if (!list.length) return false;
+      this.ambIdx = this.ambIdx == null ? Math.floor(Math.random() * list.length) : (this.ambIdx + 1) % list.length;
+      var t = list[this.ambIdx], self = this;
+      try {
+        var f = await DJ.lib.getFile(t), url = URL.createObjectURL(f), a = new Audio();
+        a.src = url; a.preload = 'auto';
+        var s = this.ctx.createMediaElementSource(a); s.connect(this.ambGain);
+        this.ambRelease();
+        this.amb = a; this.ambSrc = s; this.ambUrl = url;
+        a.onended = function () { self.ambRelease(); if (self.ambActive) self.ambLoad().then(function (ok) { if (ok && self.ambActive && !self.paused) self.amb.play().catch(function () {}); }); };
+        return true;
+      } catch (e) { return false; }
+    },
+    ambRelease: function () {
+      if (!this.amb) return;
+      this.amb.onended = null; this.amb.pause(); try { this.ambSrc.disconnect(); } catch (e) {}
+      this.amb.removeAttribute('src'); this.amb.load(); URL.revokeObjectURL(this.ambUrl);
+      this.amb = this.ambSrc = this.ambUrl = null;
+    },
+    ambIn: async function () {
+      if (!this.ambOk()) return;
+      this.ambActive = true; this.ambFading = false; clearTimeout(this.ambTimer);
+      if (!this.amb && !(await this.ambLoad())) { this.ambActive = false; return; }
+      if (!this.ambActive) return;
+      var g = this.ambGain.gain, n = this.now(), fi = Math.max(0.05, DJ.settings.data.ambient.fadeIn);
+      g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(this.ambLevel(), n + fi);
+      if (!this.paused) this.amb.play().catch(function () {});
+    },
+    ambOut: function (sec) {
+      if (!this.ambActive || this.ambFading) return;
+      this.ambFading = true;
+      var g = this.ambGain.gain, n = this.now(), self = this; sec = Math.max(0.05, sec);
+      g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(0, n + sec);
+      clearTimeout(this.ambTimer);
+      this.ambTimer = setTimeout(function () { if (self.ambFading) { self.ambActive = false; self.ambFading = false; if (self.amb) self.amb.pause(); } }, sec * 1000 + 150);
+    },
+    ambStop: function () {
+      clearTimeout(this.ambTimer); this.ambActive = this.ambFading = false;
+      if (this.ambGain) { this.ambGain.gain.cancelScheduledValues(this.now()); this.ambGain.gain.setValueAtTime(0, this.now()); }
+      this.ambRelease();
+    },
+
+
+    /* ---------- Hlasitost ---------- */
+    setManual: function (v01) {
+      this.mode = 'manual'; this.manualVol = v01;
+      if (!this.gain) return;
+      var g = this.gain.gain, n = this.now();
+      g.cancelScheduledValues(n); g.setValueAtTime(v01, n);
+      this.emit();
+    },
+    takeover: function () {
+      this.mode = 'auto';
+      if (this.gain && this.cur && this.cur.kind === 'item') this.applyGain(this.elapsed(), false, 1.5);
+      this.emit();
+    },
+    /* Naplánuje obálku od pozice x. fromZero = začátek skladby (krátký náběh z ticha),
+       glide = plynulý přechod ze současné hodnoty (převzetí automatem) bez skoku. */
+    applyGain: function (x, fromZero, glide) {
+      var g = this.gain.gain, n = this.now(), r = this.curRound(), t0 = this.cur.t0;
+      g.cancelScheduledValues(n);
+      if (this.mode === 'manual') { g.setValueAtTime(this.manualVol, n); return; }
+      var v = this.vol, pts = P().envPoints(r.timing), from = x;
+      if (fromZero) { g.setValueAtTime(0, n); from = x + 0.03; g.linearRampToValueAtTime(v * P().envAt(r.timing, from), t0 + from); }
+      else if (glide) { g.setValueAtTime(g.value, n); from = x + glide; g.linearRampToValueAtTime(v * P().envAt(r.timing, from), t0 + from); }
+      else g.setValueAtTime(v * P().envAt(r.timing, x), n);
+      pts.forEach(function (pt) { if (pt[0] > from) g.linearRampToValueAtTime(v * pt[1], t0 + pt[0]); });
+    },
+    currentGain: function () { return this.gain ? this.gain.gain.value : this.vol; },
+
+    /* ---------- Položky ---------- */
+    entryByKey: function (k) { return P().entries(this.p).filter(function (e) { return e.key === k; })[0] || null; },
+    nextAfter: function (k) {
+      var es = P().entries(this.p), self = this, i = -1;
+      for (var j = 0; j < es.length; j++) if (es[j].key === k) { i = j; break; }
+      if (i >= 0) return es[i + 1] || null;
+      return es.filter(function (e) { return !self.played[e.key]; })[0] || null;
+    },
+    curEntry: function () {
+      if (!this.cur) return null;
+      if (this.cur.kind === 'gap') return this.nextAfter(this.cur.afterKey);
+      return this.entryByKey(this.cur.key);
+    },
+    curRound: function () { var e = this.entryByKey(this.cur.key); return e ? e.round : null; },
+    isLocked: function (key) {
+      if (this.state !== 'run') return false;
+      return !!this.played[key] || (this.cur && this.cur.key === key && this.cur.kind !== 'gap');
+    },
+    checkEntry: function (e) {
+      if (!e.ref) return 'Tanec ' + DJ.lib.label(e.dance.folder) + ' (skupina ' + (e.g + 1) + ') nemá vybranou skladbu.';
+      if (!DJ.lib.available()) return 'Složka s hudbou není přístupná (povolte přístup).';
+      if (!DJ.lib.resolve(e.ref)) return 'Skladba ' + e.ref.id + ' ve složce chybí.';
+      return '';
+    },
+    startItem: async function (e, off) {
+      if (!e) return this.finish();
+      off = off || 0;
+      this.stopAudio();
+      if (this.ambActive) this.ambOut(Math.min(1.5, DJ.settings.data.ambient.fadeOut));
+      var why = this.checkEntry(e);
+      if (why) { this.cur = { kind: 'held', key: e.key, reason: why }; this.paused = true; this.pauseStartWall = Date.now(); this.emit(); return; }
+      var t = DJ.lib.resolve(e.ref), token = {};
+      this._token = token;
+      this.cur = { kind: 'loading', key: e.key };
+      this.emit();
+      try {
+        var a, url;
+        if (this.pre && this.pre.key === e.key && this.pre.id === t.id) { a = this.pre.audio; url = this.pre.url; this.pre = null; }
+        else { this.dropPre(); var f = await DJ.lib.getFile(t); url = URL.createObjectURL(f); a = new Audio(); a.preload = 'auto'; a.src = url; }
+        if (this._token !== token) { URL.revokeObjectURL(url); return; }
+        var src = this.ctx.createMediaElementSource(a); src.connect(this.gain);
+        this.audio = a; this.url = url; this.src = src;
+        var self = this, key = e.key;
+        a.onended = function () { if (self.cur && self.cur.key === key && self.cur.kind === 'item') self.endItem(true); };
+        a.onerror = function () { if (self.cur && self.cur.key === key) self.safePause('Soubor ' + t.id + ' se nepodařilo přehrát (chybí nebo je poškozený).'); };
+        this.gain.gain.cancelScheduledValues(this.now()); this.gain.gain.setValueAtTime(0, this.now());
+        a.currentTime = off;
+        await a.play();
+        if (this._token !== token) return;
+        this.cur = { kind: 'item', key: key, t0: this.now() - off, dur: P().itemDur(e.round.timing) };
+        this.applyGain(off, true);
+        this.emit();
+        this.preload();
+      } catch (err) {
+        this.cur = { kind: 'held', key: e.key, reason: 'Nelze spustit skladbu ' + t.id + ': ' + (err.message || err) };
+        this.paused = true; this.pauseStartWall = Date.now(); this.emit();
+      }
+    },
+    endItem: function (early) {
+      var key = this.cur.key; this.played[key] = true;
+      this.fadeStop();
+      var e = this.entryByKey(key), nx = this.nextAfter(key);
+      if (!nx) return this.finish();
+      if (early) this.warn = 'Skladba skončila dřív, než bylo nastaveno – přechod na pauzu.';
+      var len = P().gapLen(this.p, e, nx);
+      if (len <= 0) return this.startItem(nx);
+      this.cur = { kind: 'gap', afterKey: key, t0: this.now(), dur: len, wait: !isFinite(len) };
+      this.ambIn();
+      this.emit();
+    },
+    finish: function () { this.stopAudio(); this.dropPre(); this.ambStop(); this.state = 'done'; this.cur = null; this.paused = false; this.emit(); },
+    fadeStop: function () {
+      var a = this.audio, s = this.src, u = this.url;
+      this.audio = this.src = this.url = null;
+      if (!a) return;
+      var g = this.gain.gain, n = this.now();
+      g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(0, n + 0.04);
+      setTimeout(function () { a.pause(); try { s.disconnect(); } catch (e) {} a.removeAttribute('src'); a.load(); URL.revokeObjectURL(u); }, 60);
+    },
+    stopAudio: function () {
+      this._token = null;
+      if (this.audio) { this.audio.onended = this.audio.onerror = null; this.audio.pause(); try { this.src.disconnect(); } catch (e) {} this.audio.removeAttribute('src'); this.audio.load(); URL.revokeObjectURL(this.url); }
+      this.audio = this.src = this.url = null;
+    },
+    preload: async function () {
+      var cur = this.cur; if (!cur) return;
+      var nx = this.nextAfter(cur.key);
+      if (!nx || this.checkEntry(nx)) return;
+      var t = DJ.lib.resolve(nx.ref);
+      if (this.pre && this.pre.key === nx.key && this.pre.id === t.id) return;
+      this.dropPre();
+      try {
+        var f = await DJ.lib.getFile(t), url = URL.createObjectURL(f), a = new Audio();
+        a.preload = 'auto'; a.src = url; a.load();
+        this.pre = { key: nx.key, id: t.id, audio: a, url: url };
+      } catch (e) { this.warn = 'Další skladbu (' + t.id + ') se nepodařilo připravit: ' + e.message; this.emit(); }
+    },
+    dropPre: function () { if (this.pre) { this.pre.audio.removeAttribute('src'); this.pre.audio.load(); URL.revokeObjectURL(this.pre.url); this.pre = null; } },
+    /* Po úpravě playlistu za běhu: zahodit připravenou skladbu, pokud už neodpovídá. */
+    changed: function () {
+      if (this.state !== 'run') return;
+      if (this.pre) { var nx = this.cur && this.nextAfter(this.cur.kind === 'gap' ? this.cur.afterKey : this.cur.key); if (!nx || nx.key !== this.pre.key || !nx.ref || nx.ref.id !== this.pre.id) this.dropPre(); }
+      if (this.cur && this.cur.kind === 'item') this.preload();
+      this.emit();
+    },
+
+    tick: function () {
+      var w = performance.now(), dw = w - this.lastWall; this.lastWall = w;
+      if (this.state !== 'run' || !this.cur) return;
+      if (!this.paused && dw > 4000) { this.safePause('Aplikace byla ' + Math.round(dw / 1000) + ' s zastavená (uspání, zamčení obrazovky nebo zatížení počítače). Practise je pozastavený.'); return; }
+      if (this.paused) { this.emit(); return; }
+      var x = this.elapsed();
+      if (this.cur.kind === 'gap' && isFinite(this.cur.dur) && this.ambActive && !this.ambFading && this.cur.dur - x <= DJ.settings.data.ambient.fadeOut) this.ambOut(this.cur.dur - x);
+      if (this.cur.kind === 'item' && x >= this.cur.dur) this.endItem(false);
+      else if (this.cur.kind === 'gap' && x >= this.cur.dur) { var nx = this.nextAfter(this.cur.afterKey); if (nx) this.startItem(nx); else this.finish(); }
+      else this.emit();
+    },
+
+    /* ---------- Přehled času ---------- */
+    remaining: function () {
+      var es = P().entries(this.p), p = this.p, c = this.cur;
+      if (!c) return 0;
+      var idx = -1, k = c.kind === 'gap' ? c.afterKey : c.key;
+      for (var i = 0; i < es.length; i++) if (es[i].key === k) { idx = i; break; }
+      var sum = 0, j0 = idx, gapFirst = false;
+      if (c.kind === 'item') { sum = Math.max(0, c.dur - this.elapsed()); j0 = idx + 1; gapFirst = true; }
+      else if (c.kind === 'gap') { sum = isFinite(c.dur) ? Math.max(0, c.dur - this.elapsed()) : 0; j0 = idx + 1; }
+      if (j0 < 0) j0 = 0;
+      for (var j = j0; j < es.length; j++) {
+        if ((j > j0 || gapFirst) && es[j - 1]) { var gl = P().gapLen(p, es[j - 1], es[j]); if (isFinite(gl)) sum += gl; }
+        sum += P().itemDur(es[j].round.timing);
+      }
+      return sum;
+    }
+  };
+})();
+
+/* ===== ui.js ===== */
+/* ui.js – pomocné funkce rozhraní */
+
+(function () {
+  var U = DJ.ui = {};
+  U.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  U.$ = function (s, r) { return (r || document).querySelector(s); };
+  U.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  U.fmt = function (sec) {
+    sec = Math.max(0, Math.ceil(sec - 0.0001));
+    var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  };
+  U.clock = function (d) { return d.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }); };
+  U.date = function (iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('cs-CZ') + ' ' + d.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }); };
+  U.ymd = function (d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+
+  U.toast = function (msg, kind, ms) {
+    var t = document.createElement('div'); t.className = 'toast ' + (kind || ''); t.textContent = msg;
+    U.$('#toasts').appendChild(t);
+    setTimeout(function () { t.remove(); }, ms || 3500);
+  };
+
+  /* Modální okno. buttons: [{label, cls, value}] → Promise s hodnotou stisknutého tlačítka (null = zavřeno) */
+  U.modal = function (title, body, buttons, opts) {
+    opts = opts || {};
+    return new Promise(function (res) {
+      var bg = document.createElement('div'); bg.className = 'modal-bg';
+      bg.innerHTML = '<div class="modal ' + (opts.wide ? 'wide' : '') + '" role="dialog" aria-modal="true"><div class="mh">' + U.esc(title) + '</div><div class="mb"></div><div class="mf"></div></div>';
+      var mb = bg.querySelector('.mb'), mf = bg.querySelector('.mf');
+      if (typeof body === 'string') mb.innerHTML = body; else mb.appendChild(body);
+      (buttons || [{ label: 'Zavřít', value: null }]).forEach(function (b) {
+        var el = document.createElement('button'); el.className = 'btn ' + (b.cls || ''); el.textContent = b.label;
+        el.onclick = function () {
+          if (b.check && !b.check(mb)) return;
+          close(b.value === undefined ? b.label : b.value, mb);
+        };
+        mf.appendChild(el);
+      });
+      function close(v) { document.removeEventListener('keydown', key, true); bg.remove(); U.modalOpen--; res(opts.collect ? { v: v, body: mb } : v); }
+      function key(e) { if (e.key === 'Escape') { e.stopPropagation(); close(null); } }
+      document.addEventListener('keydown', key, true);
+      bg.addEventListener('mousedown', function (e) { if (e.target === bg && !opts.sticky) close(null); });
+      document.body.appendChild(bg); U.modalOpen++;
+      if (opts.onOpen) opts.onOpen(mb, close);
+      var f = mb.querySelector('input,select,textarea'); if (f) f.focus(); else { var lb = mf.lastChild; if (lb) lb.focus(); }
+    });
+  };
+  U.modalOpen = 0;
+  /* Okno průběhu bez tlačítek – vrací funkci pro zavření */
+  U.busy = function (title, html) {
+    var bg = document.createElement('div'); bg.className = 'modal-bg';
+    bg.innerHTML = '<div class="modal"><div class="mh">' + U.esc(title) + '</div><div class="mb">' + html + '</div></div>';
+    document.body.appendChild(bg); U.modalOpen++;
+    return function () { if (bg.isConnected) { bg.remove(); U.modalOpen--; } };
+  };
+  U.confirm = function (title, html, okLabel, danger) {
+    return U.modal(title, html, [{ label: 'Zrušit', value: false }, { label: okLabel || 'Potvrdit', cls: danger ? 'danger solid' : 'primary', value: true }]).then(function (v) { return v === true; });
+  };
+  /* Ochrana rizikových tlačítek: první stisk tlačítko „natáhne“, druhý do 3 s akci provede. */
+  U.armed = null;
+  U.arm = function (el, label) {
+    if (U.armed && U.armed.el === el && Date.now() - U.armed.t < 3000) { U.disarm(); return true; }
+    U.disarm();
+    U.armed = { el: el, t: Date.now(), txt: el.innerHTML };
+    el.classList.add('armed'); el.textContent = label || 'Opravdu? Stiskni znovu';
+    U.armed.to = setTimeout(U.disarm, 3000);
+    return false;
+  };
+  U.disarm = function () { if (!U.armed) return; clearTimeout(U.armed.to); if (U.armed.el.isConnected) { U.armed.el.classList.remove('armed'); U.armed.el.innerHTML = U.armed.txt; } U.armed = null; };
+
+  U.download = function (name, text) {
+    var a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  };
+  U.pickFile = function (accept, dir) {
+    return new Promise(function (res) {
+      var i = document.createElement('input'); i.type = 'file'; if (accept) i.accept = accept;
+      if (dir) { i.webkitdirectory = true; i.multiple = true; }
+      i.onchange = function () { res(i.files); }; i.click();
+    });
+  };
+  /* Malý graf obálky hlasitosti */
+  U.envSvg = function (t) {
+    var pts = DJ.P.envPoints(t), T = DJ.P.itemDur(t) || 1, W = 260, H = 46;
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + (p[0] / T * W).toFixed(1) + ' ' + (H - 4 - p[1] * (H - 10)).toFixed(1); }).join(' ');
+    if (t.fadeOut <= 0) d += ' L' + W + ' ' + (H - 4 - (H - 10)) + ' L' + W + ' ' + (H - 4);
+    return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="display:block"><path d="' + d + ' L' + W + ' ' + (H - 4) + ' L0 ' + (H - 4) + 'Z" fill="rgba(245,211,168,.14)"/><path d="' + d + '" fill="none" stroke="#F5D3A8" stroke-width="2"/></svg>';
+  };
+})();
+
+/* ===== app.js ===== */
+/* app.js – obrazovky Practise, Editor, Nastavení; ukládání; ovládání */
+(function () {
+  var U = DJ.ui, P = DJ.P, E = DJ.engine, L = DJ.lib, esc = U.esc, fmt = U.fmt;
+  var A = DJ.app = { view: 'practise', p: null, list: [], playId: null, save: { state: 'saved', timer: null, err: '' } };
+  var main = function () { return U.$('#main'); };
+  var TL = { main: 'Hraje (s)', fadeDown: 'Zeslabení (s)', downLevel: 'Útlum na (%)', hold: 'Držet útlum (s)', fadeUp: 'Zesílení (s)', up: 'Závěr (s)', fadeOut: 'Doznění (s)', pause: 'Pauza mezi tanci (s)' };
+
+  /* =================== START =================== */
+  A.boot = async function () {
+    U.$('#ver').textContent = DJ.VERSION;
+    if (!window.indexedDB || !window.crypto || !crypto.subtle) { main().innerHTML = '<div class="notice err"><b>Nepodporovaný prohlížeč</b>Otevřete aplikaci v aktuálním Chrome nebo Edge.</div>'; return; }
+    await DJ.store.useIdb();
+    var r = await DJ.settings.load(); if (r.missing) await DJ.settings.save();
+    await L.load();
+    await A.loadList();
+    A.ready = true;
+    A.show(L.index.dances.length ? 'practise' : 'settings');
+  };
+  A.loadList = async function () {
+    var names = (await DJ.store.list('practise')).filter(function (n) { return /\.json$/.test(n); }), out = [];
+    for (var i = 0; i < names.length; i++) {
+      var r = await DJ.store.readJSON('practise/' + names[i], null);
+      if (r.data && r.data.rounds) out.push(P.normalize(r.data));
+    }
+    out.sort(function (a, b) { return b.updatedAt < a.updatedAt ? -1 : 1; });
+    A.list = out;
+    if (A.p) { var cur = A.byId(A.p.id); if (cur) A.p = cur; }
+  };
+  A.byId = function (id) { return A.list.filter(function (p) { return p.id === id; })[0] || null; };
+
+  A.show = function (v) { A.view = v; U.disarm(); A.render(); };
+  A.render = function () {
+    document.body.classList.toggle('fs', !!document.fullscreenElement && A.view === 'practise');
+    A.renderHeader();
+    var fn = A.views[A.view]; if (fn) fn();
+  };
+  A.renderHeader = function () {
+    if (!A.ready) return;
+    U.$('#hdr').classList.remove('hidden');
+    U.$('#tabs').innerHTML = [['practise', 'Practise'], ['editor', 'Editor'], ['settings', 'Nastavení']].map(function (t) {
+      var dot = t[0] === 'practise' && E.running() ? '<span class="dot"></span>' : '';
+      return '<button data-act="tab" data-v="' + t[0] + '" class="' + (A.view === t[0] ? 'on' : '') + '">' + t[1] + dot + '</button>';
+    }).join('');
+    var sv = A.save, sc = { saved: ['ok', 'Uloženo'], dirty: ['warn', 'Neuloženo'], saving: ['info', 'Ukládám'], error: ['err', 'Chyba ukládání'] }[sv.state];
+    var playing = E.running() && E.p ? E.p.name : '';
+    U.$('#sub').textContent = playing ? '▶ ' + playing : (A.view === 'editor' && A.p ? A.p.name : 'practise · DJ');
+    U.$('#hdrRight').innerHTML = (A.view === 'editor' && A.p ? '<span class="chip ' + sc[0] + '" title="' + esc(sv.err) + '">' + sc[1] + '</span>' : '') +
+      '<span class="chip ' + (L.available() ? '' : 'warn') + '">' + (L.index.root ? esc(L.index.root) + ' · ' + L.index.dances.length + ' tanců' : 'hudba nevybrána') + '</span>';
+  };
+  A.banner = function () {
+    if (L.status === 'needPermission') return '<div class="notice warn row"><span class="grow"><b>Hudba čeká na povolení</b>Prohlížeč potřebuje znovu povolit čtení složky „' + esc(L.index.root || L.handle.name) + '“.</span><button class="btn primary" data-act="regrant">Povolit přístup k hudbě</button></div>';
+    if (L.index.dances.length && !L.available() && !L.handle) return '<div class="notice warn row"><span class="grow"><b>Načtěte hudbu</b>Tento prohlížeč si složku nepamatuje – po spuštění ji vyberte znovu.</span><button class="btn primary" data-act="pick-mem">Načíst složku artimo_practise</button></div>';
+    if (!L.index.dances.length) return '<div class="notice info row"><span class="grow"><b>Není vybraná složka s hudbou</b>Vyberte složku artimo_practise v Nastavení.</span><button class="btn primary" data-act="tab" data-v="settings">Nastavení</button></div>';
+    return '';
+  };
+
+  /* =================== UKLÁDÁNÍ =================== */
+  A.path = function (p) { return 'practise/' + p.id + '.json'; };
+  A.touch = function () {
+    if (!A.p) return;
+    A.p.updatedAt = new Date().toISOString();
+    A.save.state = 'dirty'; A.renderHeader();
+    clearTimeout(A.save.timer); A.save.timer = setTimeout(A.flush, 600);
+    E.changed();
+  };
+  A.flush = async function () {
+    clearTimeout(A.save.timer);
+    var p = A.p; if (!p || A.save.state === 'saved') return;
+    A.save.state = 'saving'; A.renderHeader();
+    try { p.rev = (p.rev || 0) + 1; await DJ.store.writeJSON(A.path(p), p); A.save.state = A.save.state === 'saving' ? 'saved' : A.save.state; A.save.err = ''; }
+    catch (e) { A.save.state = 'error'; A.save.err = e.message || String(e); U.toast('Uložení se nepodařilo: ' + A.save.err, 'err', 8000); }
+    A.renderHeader();
+  };
+  A.live = function () { return E.running() && E.p && A.p && E.p.id === A.p.id; };
+  A.add = async function (p) { await DJ.store.writeJSON(A.path(p), p); A.list.unshift(p); };
+
+  /* =================== KŘIVKA KOLA =================== */
+  /* SVG obálky hlasitosti přes celé kolo; cursor = id prvku jezdce (jen v přehrávači) */
+  A.roundSvg = function (r, opts) {
+    opts = opts || {};
+    var tl = P.timeline(r), W = 1000, H = opts.h || 110, top = 6, base = H - 2, T = tl.total || 1;
+    var X = function (s) { return (s / T * W).toFixed(1); }, Y = function (v) { return (base - v * (base - top)).toFixed(1); };
+    var d = 'M0 ' + base, labels = '', seps = '';
+    tl.items.forEach(function (it, i) {
+      d += ' L' + X(it.start) + ' ' + base;
+      P.envPoints(r.timing).forEach(function (pt) { d += ' L' + X(it.start + pt[0]) + ' ' + Y(pt[1]); });
+      d += ' L' + X(it.start + it.dur) + ' ' + base;
+      var lab = L.label(it.dance.folder) + (it.dance.groups > 1 ? ' ' + (it.g + 1) : '');
+      labels += '<span class="cl' + (opts.cur === it.key ? ' on' : '') + '" style="left:' + (it.start / T * 100).toFixed(2) + '%;width:' + (it.dur / T * 100).toFixed(2) + '%">' + esc(lab) + '</span>';
+      if (i) seps += '<line x1="' + X(it.start) + '" x2="' + X(it.start) + '" y1="' + top + '" y2="' + base + '" class="csep" vector-effect="non-scaling-stroke"/>';
+    });
+    d += ' L' + W + ' ' + base;
+    return '<div class="curvebox"><svg class="curve" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="height:' + H + 'px">' + seps +
+      '<path d="' + d + ' Z" class="cf"/><path d="' + d + '" class="cs" vector-effect="non-scaling-stroke"/></svg>' +
+      (opts.cursor ? '<div class="ccur" id="' + opts.cursor + '" style="height:' + H + 'px"></div>' : '') + '<div class="clabels">' + labels + '</div></div>';
+  };
+
+  /* =================== PRACTISE =================== */
+  A.views = {};
+  A.views.practise = function () {
+    if (E.state === 'run' && E.p) { A._sig = ''; return A.paintPlayer(true); }
+    if (A.playId && A.byId(A.playId)) return A.views.prestart();
+    A.playId = null;
+    var ready = [], wip = [];
+    A.list.forEach(function (p) { (P.status(p).ready ? ready : wip).push(p); });
+    var html = A.banner() + '<div class="card"><h2>K přehrání<span class="grow"></span><button class="btn primary" data-act="new">Nový practise</button></h2>' +
+      (ready.length ? '<div class="plist">' + ready.map(row).join('') + '</div>' : '<div class="empty">Zatím žádný practise není připravený. Practise se tu objeví, jakmile má v Editoru u všech tanců skladbu.</div>') + '</div>';
+    if (wip.length) html += '<div class="card"><h2>Rozpracované</h2><div class="plist">' + wip.map(row).join('') + '</div></div>';
+    main().innerHTML = html;
+    function row(p) {
+      var st = P.status(p), rs = p.rounds.filter(function (r) { return r.dances.length; }).length;
+      return '<div class="item"><div class="grow"><div class="t">' + esc(p.name) + '</div>' + (p.note ? '<div class="d">' + esc(p.note) + '</div>' : '') +
+        '<div class="d">' + rs + ' kol · ' + st.count + ' vystoupení · ' + fmt(P.totalDur(p)) + ' · upraveno ' + U.date(p.updatedAt) + '</div></div>' +
+        (st.ready ? '<button class="btn primary" data-act="play-open" data-id="' + p.id + '">▶ Přehrát</button>' : '<span class="chip warn">' + (st.count ? 'chybí ' + st.missing + ' skladeb' : 'bez tanců') + '</span>') +
+        '<button class="btn sm" data-act="edit" data-id="' + p.id + '">Upravit</button><button class="btn sm" data-act="dup" data-id="' + p.id + '">Duplikovat</button>' +
+        '<button class="btn sm" data-act="export" data-id="' + p.id + '">JSON</button><button class="btn sm danger" data-act="del" data-id="' + p.id + '">Smazat</button></div>';
+    }
+  };
+  A.views.prestart = function () {
+    var p = A.byId(A.playId), st = P.status(p), vol = A.startVol != null ? A.startVol : DJ.settings.data.volume;
+    var html = A.banner();
+    if (E.state === 'done' && E.p && E.p.id === p.id) html += '<div class="notice ok"><b>Practise dokončen</b></div>';
+    html += '<div class="card"><h2>' + esc(p.name) + '<span class="grow"></span><button class="btn" data-act="back">← Seznam</button></h2>' +
+      '<div class="grid g4"><div class="field"><span>Kola</span><b class="kpi">' + p.rounds.filter(function (r) { return r.dances.length; }).length + '</b></div><div class="field"><span>Vystoupení</span><b class="kpi">' + st.count + '</b></div>' +
+      '<div class="field"><span>Délka</span><b class="kpi">' + fmt(P.totalDur(p)) + '</b></div><div class="field"><span>Konec při startu teď</span><b class="kpi">' + U.clock(new Date(Date.now() + P.totalDur(p) * 1000)) + '</b></div></div>' +
+      '<div class="row prow" style="margin-top:16px;gap:24px"><label class="field" style="flex:1;max-width:420px"><span>Hlasitost: <b id="volTxt">' + vol + ' %</b></span><input type="range" min="0" max="100" value="' + vol + '" data-act-input="startvol"></label>' +
+      (p.waitRounds ? '<div class="field"><span>Mezi koly</span><b style="line-height:36px">čeká na mezerník</b></div>' : '<label class="field"><span>Pauza mezi koly (s)</span><input type="number" min="0" data-pf="betweenRounds" value="' + p.betweenRounds + '"></label>') + '</div></div>';
+    p.rounds.forEach(function (r, i) { if (r.dances.length) html += '<div class="card"><h2><span class="num">' + (i + 1) + '</span>' + esc(r.name) + '<span class="small muted" style="font-weight:600">' + P.roundCount(r) + ' vystoupení · ' + fmt(P.roundDur(r)) + '</span></h2>' + A.roundSvg(r, { h: 90 }) + '</div>'; });
+    html += '<div class="row" style="justify-content:center;margin:22px 0"><button class="btn primary lg" style="font-size:22px;padding:18px 54px" data-act="play"' + (st.ready && L.available() ? '' : ' disabled') + '>▶ PLAY</button></div>' +
+      '<p class="small muted kbdhint" style="text-align:center"><kbd>Mezerník</kbd> pauza / spustit další · <kbd>R</kbd><kbd>R</kbd> restart · <kbd>N</kbd><kbd>N</kbd> další · <kbd>M</kbd> automat · <kbd>↑</kbd><kbd>↓</kbd> hlasitost · <kbd>F</kbd> celá obrazovka</p>';
+    main().innerHTML = html;
+  };
+
+  /* ----- přehrávač ----- */
+  A.sig = function () { var c = E.cur || {}; return [E.state, c.kind, c.key, c.afterKey, E.paused, E.mode, E.warn, c.reason, c.dur, c.wait, E.ambActive, E.p && E.p.updatedAt].join('|'); };
+  A.paintPlayer = function (force) {
+    if (A.view !== 'practise') return;
+    if (E.state !== 'run') { if (force || A._sig !== 'end') { A._sig = 'end'; A.playId = E.p ? E.p.id : A.playId; A.views.practise(); A.renderHeader(); } return; }
+    var sig = A.sig();
+    if (force || sig !== A._sig) { A._sig = sig; A.buildStage(); }
+    A.updateStage();
+  };
+  A.buildStage = function () {
+    var p = E.p, c = E.cur || {}, es = P.entries(p), e = E.curEntry(), html = '';
+    if (E.warn) html += '<div class="notice err"><b>Pozor</b>' + esc(E.warn) + '</div>';
+    if (c.kind === 'held') html += '<div class="notice err row"><span class="grow"><b>Practise čeká</b>' + esc(c.reason) + '</span><button class="btn sm primary" data-act="tab" data-v="editor">Otevřít editor</button><button class="btn sm" data-act="p-toggle">Zkusit znovu</button><button class="btn sm" data-act="p-next">Přeskočit</button></div>';
+    var prev = c.kind === 'gap' ? E.entryByKey(c.afterKey) : null, roundGap = prev && e && prev.round.id !== e.round.id;
+    var phase = { gap: c.wait ? 'Připraveno – čeká na start' : (roundGap ? 'Pauza mezi koly' : 'Pauza mezi tanci'), held: 'Čeká', loading: 'Načítám' }[c.kind] || '';
+    var nx = e ? E.nextAfter(e.key) : null, rounds = p.rounds.filter(function (r) { return P.roundCount(r); }), rNo = e ? rounds.indexOf(e.round) + 1 : 0;
+    html += '<div class="stage"><div><span class="phase" id="phase">' + esc(phase) + '</span><div class="times' + (c.wait ? ' wait' : '') + '"><div class="el"><span>' + (c.kind === 'gap' ? (c.wait ? 'Čeká' : 'Pauza') : 'Hraje') + '</span><b id="elT">0:00</b><i id="totT"></i></div>' +
+      '<div class="rem"><span>' + (c.kind === 'gap' ? (c.wait ? 'Start' : 'Do dalšího tance') : 'Do konce') + '</span><b id="bigT">0:00</b></div></div>' +
+      (e ? '<div class="dn">' + (c.kind === 'gap' ? '<span class="prep">Připravte se: </span>' : '') + esc(L.label(e.dance.folder)) + (e.dance.groups > 1 ? ' · skupina ' + (e.g + 1) + ' z ' + e.dance.groups : '') + '</div>' +
+        '<div class="sub">' + esc(e.round.name) + ' · kolo ' + rNo + ' z ' + rounds.length + ' · vystoupení ' + (e.n + 1) + ' z ' + es.length + '</div>' +
+        '<div class="sub">Další: ' + (nx ? esc(L.label(nx.dance.folder) + (nx.dance.groups > 1 ? ' – skupina ' + (nx.g + 1) : '')) + (nx.round.id !== e.round.id ? ' (' + esc(nx.round.name) + ')' : '') : 'konec practise') + '</div>' : '') +
+      '</div><div class="side"><div class="kv"><span>Practise zbývá</span><b id="remT">0:00</b></div><div class="kv"><span>Předpokládaný konec</span><b id="endT">–</b></div>' +
+      '<div class="kv"><span>Skladba</span><b class="song">' + esc(e && e.ref ? e.ref.name : '–') + '</b></div>' + (E.ambActive ? '<div class="kv amb"><span>V pauze hraje</span><b>ambient</b></div>' : '') + '</div>' +
+      (e ? '<div class="rcurve' + (roundGap ? ' dim' : '') + '">' + A.roundSvg(e.round, { h: 96, cursor: 'cursor', cur: c.kind === 'gap' ? null : c.key }) + '</div>' : '') + '</div>';
+    var canFs = !!document.documentElement.requestFullscreen;
+    html += '<div class="card ctlcard" style="margin-top:14px">' + (c.wait ? '<button class="btn primary go" data-act="p-go">▶ SPUSTIT ' + esc(e ? L.label(e.dance.folder).toUpperCase() : 'DALŠÍ') + '</button>' : '') + '<div class="controls">' +
+      '<button class="btn lg ' + (E.paused ? 'primary' : '') + '" data-act="p-toggle">' + (E.paused ? '▶ POKRAČOVAT' : '❚❚ PAUZA') + '</button>' +
+      '<button class="btn lg" data-act="p-restart">⟲ RESTART TANCE</button>' +
+      (c.wait ? '' : '<button class="btn lg" data-act="p-next">' + (c.kind === 'gap' ? '⏭ PŘESKOČIT PAUZU' : '⏭ DALŠÍ TANEC') + '</button>') +
+      (c.kind === 'gap' && !c.wait ? '<button class="btn lg" data-act="p-ext" data-s="10">+10 s</button><button class="btn lg" data-act="p-ext" data-s="30">+30 s</button>' : '') +
+      '<span class="grow"></span>' + (canFs ? '<button class="btn lg fsb" data-act="fs">Celá obrazovka</button>' : '') + '<button class="btn lg danger" data-act="p-stop">■ STOP</button></div>' +
+      '<div class="vol" style="margin-top:16px"><span class="mode ' + (E.mode === 'auto' ? 'auto' : 'man') + '">' + (E.mode === 'auto' ? 'AUTO' : 'MANUÁL') + '</span>' +
+      '<input type="range" min="0" max="100" id="volR" data-act-input="vol"><b id="volV" style="min-width:52px">0 %</b>' +
+      '<button class="btn take" data-act="p-auto"' + (E.mode === 'auto' ? ' disabled' : '') + '>PŘEVZÍT AUTOMATEM</button></div></div>';
+    var up = es.slice(e ? e.n : 0, (e ? e.n : 0) + 5);
+    html += '<div class="card"><h2>Pořadí<span class="grow"></span><button class="btn sm" data-act="tab" data-v="editor">Upravit zbývající</button></h2><table class="t">' +
+      up.map(function (x) { return '<tr class="' + (x.key === c.key && c.kind !== 'gap' ? 'cur' : '') + '"><td>' + (x.n + 1) + '</td><td><b>' + esc(L.label(x.dance.folder)) + '</b></td><td>' + (x.dance.groups > 1 ? 'skupina ' + (x.g + 1) + '/' + x.dance.groups : '') + '</td><td class="small muted">' + esc(x.round.name) + '</td><td class="track">' + esc(x.ref ? x.ref.name : '—') + '</td></tr>'; }).join('') + '</table></div>';
+    main().innerHTML = html;
+  };
+  /* poloha jezdce v kole (s) */
+  A.roundPos = function () {
+    var c = E.cur || {}, e = E.curEntry(); if (!e) return 0;
+    var tl = P.timeline(e.round), it = tl.items.filter(function (x) { return x.key === (c.kind === 'gap' ? c.afterKey : c.key); })[0];
+    if (c.kind === 'item' && it) return it.start + Math.min(E.elapsed(), it.dur);
+    if (c.kind === 'gap') { if (!it) return 0; var f = c.dur ? Math.min(1, E.elapsed() / c.dur) : 1; return it.start + it.dur + f * e.round.timing.pause; }
+    var h = tl.items.filter(function (x) { return x.key === c.key; })[0]; return h ? h.start : 0;
+  };
+  A.updateStage = function () {
+    var c = E.cur || {}, el = U.$('#bigT'); if (!el) return;
+    var left = 0, ph = U.$('#phase');
+    if (c.kind === 'item') { var x = E.elapsed(); left = c.dur - x; ph.textContent = (E.paused ? 'Pozastaveno · ' : '') + P.phaseAt(E.curRound().timing, x).label; }
+    else if (c.kind === 'gap' && c.wait) { left = 0; }
+    else if (c.kind === 'gap') { left = c.dur - E.elapsed(); if (E.paused && ph.textContent.indexOf('Pozastaveno') < 0) ph.textContent = 'Pozastaveno · ' + ph.textContent; }
+    ph.className = 'phase' + (E.paused ? ' paused' : (c.kind === 'gap' ? ' pause' : ''));
+    el.textContent = c.wait ? '▶' : fmt(left);
+    var elT = U.$('#elT'), totT = U.$('#totT');
+    if (elT) {
+      if (c.kind === 'item') { elT.textContent = fmt(Math.floor(E.elapsed())); totT.textContent = '/ ' + fmt(c.dur); }
+      else if (c.kind === 'gap') { elT.textContent = fmt(Math.floor(E.elapsed())); totT.textContent = c.wait ? '' : '/ ' + fmt(c.dur); }
+      else { elT.textContent = '–'; totT.textContent = ''; }
+    }
+    var rem = E.remaining();
+    U.$('#remT').textContent = fmt(rem);
+    U.$('#endT').textContent = U.clock(new Date(Date.now() + rem * 1000));
+    var cur = U.$('#cursor'), e = E.curEntry();
+    if (cur && e && !A.drag) { var T = P.timeline(e.round).total || 1; cur.style.left = Math.min(100, A.roundPos() / T * 100).toFixed(2) + '%'; }
+    var vr = U.$('#volR');
+    if (vr && document.activeElement !== vr) { var g = Math.round((E.mode === 'manual' ? E.manualVol : (c.kind === 'item' ? E.currentGain() : E.vol)) * 100); vr.value = g; U.$('#volV').textContent = g + ' %'; }
+  };
+
+  /* =================== EDITOR =================== */
+  A.views.editor = function () {
+    var p = A.p;
+    var sel = '<select data-act-change="switch"><option value="">— vyberte practise —</option>' + A.list.map(function (x) { return '<option value="' + x.id + '"' + (p && p.id === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>';
+    var html = A.banner() + '<div class="card"><div class="row">' + sel + '<button class="btn primary" data-act="new">Nový practise</button>';
+    if (!p) { main().innerHTML = html + '</div></div>'; return; }
+    var live = A.live(), es = P.entries(p);
+    html += '<span class="grow"></span><button class="btn sm" data-act="dup" data-id="' + p.id + '">Duplikovat</button><button class="btn sm" data-act="export" data-id="' + p.id + '">JSON</button></div>' +
+      '<div class="row" style="margin-top:12px"><label class="field"><span>Název</span><input type="text" class="short" maxlength="60" data-f="name" value="' + esc(p.name) + '"></label>' +
+      '<label class="field"><span>Popis</span><input type="text" class="short" style="width:320px" maxlength="120" data-f="note" value="' + esc(p.note) + '"></label>' +
+      '<label class="field"><span>Pauza mezi koly (s)</span><input type="number" min="0" data-f="betweenRounds" value="' + p.betweenRounds + '"' + (p.waitRounds ? ' disabled' : '') + '></label>' +
+      '<div class="field"><span>Celkem</span><b style="font-size:16px;line-height:36px">' + es.length + ' vystoupení · ' + fmt(P.totalDur(p)) + '</b></div></div>' +
+      '<div class="row opts"><label class="check"><input type="checkbox" data-f="waitRounds"' + (p.waitRounds ? ' checked' : '') + '> Další kolo spustit až mezerníkem</label>' +
+      '<label class="check"><input type="checkbox" data-f="ambient"' + (p.ambient ? ' checked' : '') + (L.ambient().length ? '' : ' disabled') + '> Ambient v pauzách' + (L.ambient().length ? ' <span class="muted">(' + L.ambient().length + ' skladeb)</span>' : ' <span class="muted">(složka _ambient je prázdná)</span>') + '</label></div></div>';
+    if (live) html += '<div class="notice info">Practise právě hraje – měnit lze jen to, co ještě nezaznělo.</div>';
+    var dances = L.dances();
+    p.rounds.forEach(function (r, ri) {
+      var rk = es.filter(function (e) { return e.ri === ri; }), lk = function (k) { return E.isLocked(k); };
+      var anyLocked = live && rk.some(function (e) { return lk(e.key); }), allLocked = anyLocked && rk.every(function (e) { return lk(e.key); }) && !(E.cur && rk.some(function (e) { return e.key === E.cur.key; }));
+      html += '<div class="card round' + (allLocked ? ' locked' : '') + '"><div class="row"><span class="num">' + (ri + 1) + '</span><input type="text" class="short rname" data-f="r:' + r.id + ':name" value="' + esc(r.name) + '">' +
+        '<div class="seg"><button data-act="mode" data-r="' + r.id + '" data-m="random" class="' + (r.mode === 'random' ? 'on' : '') + '">Náhodně</button><button data-act="mode" data-r="' + r.id + '" data-m="manual" class="' + (r.mode === 'manual' ? 'on' : '') + '">Ručně</button></div>' +
+        (r.mode === 'random' ? '<button class="btn sm" data-act="shuffle" data-r="' + r.id + '"' + (r.dances.length ? '' : ' disabled') + '>⟳ Zamíchat skladby</button>' : '<button class="btn sm primary" data-act="manual" data-r="' + r.id + '"' + (r.dances.length ? '' : ' disabled') + '>Vybrat skladby</button>') +
+        '<span class="grow"></span><span class="small muted">' + P.roundCount(r) + ' vystoupení · ' + fmt(P.roundDur(r)) + '</span>' +
+        '<button class="btn sm ghost" data-act="r-up" data-r="' + r.id + '"' + (ri === 0 || anyLocked ? ' disabled' : '') + '>↑</button><button class="btn sm ghost" data-act="r-down" data-r="' + r.id + '"' + (ri === p.rounds.length - 1 || anyLocked ? ' disabled' : '') + '>↓</button>' +
+        '<button class="btn sm" data-act="r-dup" data-r="' + r.id + '">Duplikovat</button><button class="btn sm danger" data-act="r-del" data-r="' + r.id + '"' + (anyLocked ? ' disabled' : '') + '>Odebrat</button></div>';
+      if (!allLocked) html += '<div class="bubbles">' + (dances.length ? dances.map(function (d) { return '<button class="bub" data-act="d-add" data-r="' + r.id + '" data-f="' + esc(d.folder) + '"' + (d.count ? '' : ' disabled') + '>+ ' + esc(L.label(d.folder)) + '</button>'; }).join('') : '<span class="small muted">Nejdřív vyberte složku s hudbou v Nastavení.</span>') + '</div>';
+      html += '<div class="tiles">' + (r.dances.length ? '' : '<div class="empty small" style="padding:14px">Klikáním na bubliny výše sestavte pořadí tanců.</div>') + r.dances.map(function (d, di) {
+        var dk = rk.filter(function (e) { return e.di === di; }), nl = dk.filter(function (e) { return lk(e.key); }).length;
+        var prevLocked = di > 0 && rk.some(function (e) { return e.di === di - 1 && lk(e.key); }), known = L.hasDance(d.folder);
+        return '<div class="tile' + (nl ? ' locked' : '') + (known ? '' : ' bad') + '"><div class="tt"><b>' + esc(L.label(d.folder)) + '</b>' +
+          '<span class="grp"><button data-act="g-minus" data-r="' + r.id + '" data-d="' + d.uid + '"' + (d.groups <= Math.max(1, nl) ? ' disabled' : '') + '>−</button>' + d.groups + (d.groups === 1 ? ' skupina' : d.groups < 5 ? ' skupiny' : ' skupin') + '<button data-act="g-plus" data-r="' + r.id + '" data-d="' + d.uid + '"' + (d.groups >= 20 ? ' disabled' : '') + '>+</button></span></div>' +
+          '<div class="songs">' + d.tracks.map(function (t, g) {
+            var ok = t && L.resolve(t);
+            return '<div class="s' + (ok ? '' : ' miss') + (lk(dk[g] && dk[g].key) ? ' done' : '') + '"' + (r.mode === 'manual' && !lk(dk[g] && dk[g].key) ? ' data-act="manual" data-r="' + r.id + '" title="Vybrat skladbu"' : '') + '>' + (d.groups > 1 ? (g + 1) + '. ' : '') + (t ? esc(t.name) + (ok ? '' : ' – nenalezena') : (known ? 'vyberte skladbu' : 'tanec není ve složce')) + '</div>';
+          }).join('') + '</div><div class="tb"><button data-act="d-left" data-r="' + r.id + '" data-d="' + d.uid + '"' + (di === 0 || nl || prevLocked ? ' disabled' : '') + '>‹</button><button data-act="d-right" data-r="' + r.id + '" data-d="' + d.uid + '"' + (di === r.dances.length - 1 || nl ? ' disabled' : '') + '>›</button>' +
+          (r.mode === 'random' && !nl ? '<button data-act="d-shuffle" data-r="' + r.id + '" data-d="' + d.uid + '" title="Jiná náhodná skladba">⟳</button>' : '') +
+          '<button data-act="d-del" data-r="' + r.id + '" data-d="' + d.uid + '"' + (nl ? ' disabled' : '') + ' title="Odebrat">✕</button></div></div>';
+      }).join('') + '</div>';
+      html += '<div class="timing">' + P.TK.map(function (k) { return '<label class="field"><span>' + TL[k] + '</span><input type="number" min="0" data-f="r:' + r.id + ':' + k + '" value="' + r.timing[k] + '"' + (allLocked || (k === 'pause' && r.waitNext) ? ' disabled' : '') + '></label>'; }).join('') +
+        '<label class="field"><span>&nbsp;</span><label class="check"><input type="checkbox" data-f="r:' + r.id + ':waitNext"' + (r.waitNext ? ' checked' : '') + (allLocked ? ' disabled' : '') + '> Další tanec až mezerníkem</label></label>' +
+        '<div class="field"><span>Jedno vystoupení</span><b style="line-height:36px">' + fmt(P.itemDur(r.timing)) + '</b></div></div>' +
+        (r.dances.length ? A.roundSvg(r, { h: 80 }) : '') + '</div>';
+    });
+    html += '<div class="row"><button class="btn primary" data-act="r-add">+ Přidat kolo</button></div>';
+    main().innerHTML = html;
+  };
+
+  /* Ruční výběr skladeb pro kolo */
+  A.manualPick = async function (r) {
+    var p = A.p, es = P.entries(p).filter(function (e) { return e.round === r; }), keys = {};
+    es.forEach(function (e) { keys[e.key] = true; });
+    var usedOut = P.usedIds(p, keys);
+    var box = document.createElement('div');
+    box.innerHTML = r.dances.map(function (d) {
+      var pool = L.pool(d.folder);
+      return '<div class="mp"><b>' + esc(L.label(d.folder)) + '</b>' + d.tracks.map(function (t, g) {
+        var k = r.id + '|' + d.uid + '|' + g, locked = E.isLocked(k);
+        return '<label class="row" style="margin-top:6px">' + (d.groups > 1 ? '<span class="small muted" style="width:70px">skupina ' + (g + 1) + '</span>' : '') +
+          '<select data-k="' + k + '" class="grow"' + (locked ? ' disabled' : '') + '><option value="">— vyberte skladbu —</option>' + pool.map(function (x) {
+            return '<option value="' + esc(x.id) + '"' + (t && t.id === x.id ? ' selected' : '') + '>' + esc(x.name) + (usedOut[x.id] ? '  · už v practise' : '') + '</option>';
+          }).join('') + '</select></label>';
+      }).join('') + '</div>';
+    }).join('');
+    var res = await U.modal('Skladby – ' + r.name, box, [{ label: 'Zrušit', value: null }, { label: 'Uložit', cls: 'primary', value: 'ok' }], { wide: true });
+    if (res !== 'ok') return;
+    var dup = 0, seen = {};
+    U.$$('select[data-k]', box).forEach(function (s) {
+      if (s.disabled) return;
+      var e = es.filter(function (x) { return x.key === s.dataset.k; })[0]; if (!e) return;
+      var t = s.value ? L.byId[s.value] : null;
+      e.dance.tracks[e.g] = t ? L.refOf(t) : null;
+      if (t) { if (seen[t.id] || usedOut[t.id]) dup++; seen[t.id] = 1; }
+    });
+    A.touch(); A.render();
+    if (dup) U.toast('Pozor: ' + dup + '× je vybraná skladba, která v practise už hraje.', 'err', 6000);
+  };
+
+  /* =================== NASTAVENÍ =================== */
+  A.views.settings = function () {
+    var S = DJ.settings.data, ix = L.index;
+    var html = (L.status === 'needPermission' ? A.banner() : '') + '<div class="card"><h2><span class="num">1</span>Hudba</h2><div class="row">' +
+      (DJ.fsSupported ? '<button class="btn primary" data-act="pick">' + (ix.root ? 'Změnit složku' : 'Vybrat složku artimo_practise') + '</button>' : '<button class="btn primary" data-act="pick-mem">Načíst složku artimo_practise</button>') +
+      (L.handle || L.mem ? '<button class="btn" data-act="rescan"' + (L.available() ? '' : ' disabled') + '>Načíst znovu</button>' : '') +
+      (ix.root ? '<span class="chip">' + esc(ix.root) + '</span><span class="muted">' + ix.dances.length + ' tanců · ' + ix.tracks.length + ' skladeb · načteno ' + U.date(ix.scannedAt) + '</span>' : '') + '</div>' +
+      (ix.root && ix.root !== 'artimo_practise' ? '<div class="small" style="color:var(--warn);margin-top:8px">Vybraná složka se jmenuje „' + esc(ix.root) + '“, ne artimo_practise.</div>' : '') +
+      (ix.dances.length ? '<div class="dgrid">' + ix.dances.map(function (d) { return '<div class="dcard' + (d.count ? '' : ' bad') + '"><b>' + esc(L.label(d.folder)) + '</b><span>' + d.count + ' skladeb</span></div>'; }).join('') + '</div>' : '') + '</div>';
+    html += '<div class="card"><h2><span class="num">2</span>Výchozí hodnoty</h2><div class="timing">' +
+      P.TK.map(function (k) { return '<label class="field"><span>' + TL[k] + '</span><input type="number" min="0" data-s="' + k + '" value="' + S.timing[k] + '"></label>'; }).join('') +
+      '<label class="field"><span>Pauza mezi koly (s)</span><input type="number" min="0" data-s="betweenRounds" value="' + S.betweenRounds + '"></label>' +
+      '<label class="field"><span>Hlasitost (%)</span><input type="number" min="0" max="100" data-s="volume" value="' + S.volume + '"></label></div>' +
+      '<div style="margin-top:12px;max-width:520px">' + A.roundSvg({ id: 'x', timing: S.timing, dances: [{ uid: 'x', folder: 'Vystoupení ' + fmt(P.itemDur(S.timing)), groups: 1 }] }, { h: 70 }) + '</div></div>';
+    var amb = L.ambient();
+    html += '<div class="card"><h2><span class="num">3</span>Ambient v pauzách</h2><div class="row"><span class="chip">_ambient</span><span class="muted">' + (amb.length ? amb.length + ' skladeb' : 'podsložka _ambient je prázdná nebo chybí') + '</span></div><div class="timing" style="margin-top:12px">' +
+      '<label class="field"><span>Hlasitost ambientu (%)</span><input type="number" min="0" max="100" data-s="amb:level" value="' + S.ambient.level + '"></label>' +
+      '<label class="field"><span>Náběh (s)</span><input type="number" min="0" data-s="amb:fadeIn" value="' + S.ambient.fadeIn + '"></label>' +
+      '<label class="field"><span>Stažení před tancem (s)</span><input type="number" min="0" data-s="amb:fadeOut" value="' + S.ambient.fadeOut + '"></label></div></div>';
+    html += '<div class="card"><h2><span class="num">4</span>Export a import</h2><div class="row">' + (A.list.length ? '<select id="expSel">' + A.list.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join('') + '</select>' +
+      '<button class="btn" data-act="export-sel">Stáhnout JSON</button><span style="width:20px"></span>' : '') + '<button class="btn" data-act="import">Načíst JSON</button></div></div>';
+    main().innerHTML = html;
+  };
+
+  /* =================== AKCE =================== */
+  function R(id) { return A.p.rounds.filter(function (r) { return r.id === id; })[0]; }
+  function D(r, uid) { return r.dances.filter(function (d) { return d.uid === uid; })[0]; }
+  function move(a, i, j) { var x = a.splice(i, 1)[0]; a.splice(j, 0, x); }
+  /* po změně kola doplní prázdná místa (jen v náhodném režimu) */
+  function refill(r) {
+    P.syncTracks(A.p);
+    if (r.mode === 'random') P.fill(A.p, P.keysWhere(A.p, function (e) { return e.round === r && !e.ref && !E.isLocked(e.key); }));
+    A.touch(); A.render();
+  }
+  var acts = {};
+  acts.tab = async function (b) { if (A.view === 'editor') await A.flush(); A.show(b.dataset.v); };
+  acts.regrant = async function () { if (await L.regrant()) U.toast('Přístup k hudbě povolen.', 'ok'); else U.toast('Přístup nebyl povolen.', 'err'); A.render(); };
+  acts.pick = async function () { try { await L.pick(); } catch (e) { return; } await acts.rescan(); };
+  acts['pick-mem'] = async function () { var fl = await U.pickFile('', true); if (!fl || !fl.length) return; L.useFileList(fl); await acts.rescan(); };
+  acts.rescan = async function () {
+    var done = U.busy('Načítám hudbu', 'Načteno <b id="scn">0</b> skladeb');
+    try { await L.scan(function (n) { var e = U.$('#scn'); if (e) e.textContent = n; }); U.toast('Načteno ' + L.index.dances.length + ' tanců a ' + L.index.tracks.length + ' skladeb.', 'ok'); }
+    catch (e) { U.toast('Načtení selhalo: ' + e.message, 'err', 8000); }
+    done(); A.render();
+  };
+  acts['new'] = async function () { await A.flush(); var p = P.newPractise(); await A.add(p); A.p = p; A.save.state = 'saved'; A.show('editor'); };
+  acts.edit = async function (b) { await A.flush(); A.p = A.byId(b.dataset.id); A.save.state = 'saved'; A.show('editor'); };
+  acts.dup = async function (b) {
+    await A.flush();
+    var src = A.byId(b.dataset.id), c = P.clone(src), now = new Date().toISOString();
+    c.id = DJ.uid('p'); c.name = src.name.replace(/ – kopie – \d{4}-\d\d-\d\d$/, '') + ' – kopie – ' + U.ymd(); c.createdAt = c.updatedAt = now; c.rev = 0;
+    await A.add(c); U.toast('Vytvořena kopie včetně skladeb.', 'ok');
+    if (A.view === 'editor') { A.p = c; A.save.state = 'saved'; }
+    A.render();
+  };
+  acts['export'] = function (b) {
+    var p = A.byId(b.dataset.id);
+    var slug = p.name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'practise';
+    U.download('artimo-dj-' + slug + '-' + U.ymd() + '.json', JSON.stringify(P.exportObj(p), null, 1));
+  };
+  acts['export-sel'] = function () { acts['export']({ dataset: { id: U.$('#expSel').value } }); };
+  acts['import'] = async function () {
+    var fl = await U.pickFile('.json,application/json'); if (!fl || !fl[0]) return;
+    var r; try { r = P.importObj(await fl[0].text()); } catch (e) { return U.modal('Import se nepodařil', '<div class="notice err">' + esc(e.message) + '</div>'); }
+    await A.add(r.p); A.p = r.p; A.save.state = 'saved'; A.show('editor');
+    U.modal('Načteno', 'Practise „' + esc(r.p.name) + '“ byl přidán.' + (r.warnings.length ? '<div class="notice warn" style="margin-top:10px">' + r.warnings.map(esc).join('<br>') + '</div>' : ''));
+  };
+  acts.del = async function (b) {
+    var p = A.byId(b.dataset.id);
+    if (E.running() && E.p && E.p.id === p.id) return U.toast('Practise právě hraje.', 'err');
+    if (!(await U.confirm('Smazat practise', 'Opravdu smazat <b>' + esc(p.name) + '</b>?<br><span class="muted">Naposledy upraveno ' + U.date(p.updatedAt) + '</span>', 'Smazat', true))) return;
+    await DJ.store.remove(A.path(p));
+    A.list = A.list.filter(function (x) { return x !== p; }); if (A.p === p) A.p = null;
+    A.render();
+  };
+  acts.back = function () { A.playId = null; A.render(); };
+  acts['play-open'] = function (b) { A.playId = b.dataset.id; A.startVol = null; A.render(); };
+  acts.play = async function () {
+    var p = A.byId(A.playId), es = P.entries(p), fails = [];
+    var done = U.busy('Kontrola skladeb', 'Ověřuji <b id="vp">0</b> / ' + es.length);
+    for (var i = 0; i < es.length; i++) {
+      var t = L.resolve(es[i].ref), m = t ? await L.verify(t) : { ok: false, err: 'nenalezena' };
+      if (!m.ok) fails.push(L.label(es[i].dance.folder) + ': ' + (es[i].ref ? es[i].ref.name : '—') + ' – ' + m.err);
+      var vp = U.$('#vp'); if (vp) vp.textContent = i + 1;
+    }
+    done();
+    if (fails.length) return U.modal('Některé skladby nejdou přehrát', '<div class="notice err">' + fails.map(esc).join('<br>') + '</div>Vyměňte je v Editoru.', null, { wide: true });
+    var vol = (A.startVol != null ? A.startVol : DJ.settings.data.volume) / 100;
+    if (A.p && A.p.id === p.id) await A.flush();
+    try { await E.start(p, vol); } catch (e) { return U.toast(e.message, 'err'); }
+    A.render();
+  };
+  acts['p-toggle'] = function () { E.toggle(); };
+  acts['p-go'] = function () { E.next(); };
+  acts['p-restart'] = function (b) { if (U.arm(b, 'Restart? Stiskni znovu')) E.restart(); };
+  acts['p-next'] = function (b) { if (U.arm(b, 'Další? Stiskni znovu')) E.next(); };
+  acts['p-stop'] = function (b) { if (U.arm(b, 'Zastavit? Stiskni znovu')) { E.stop(); A.playId = E.p && E.p.id; A.render(); } };
+  acts['p-ext'] = function (b) { E.extend(+b.dataset.s); };
+  acts['p-auto'] = function () { E.takeover(); };
+  acts.fs = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); };
+
+  /* editor */
+  acts['r-add'] = function () { var r = P.newRound('Kolo ' + (A.p.rounds.length + 1)); A.p.rounds.push(r); A.touch(); A.render(); };
+  acts['r-del'] = async function (b) { var r = R(b.dataset.r); if (r.dances.length && !(await U.confirm('Odebrat kolo', 'Odebrat kolo <b>' + esc(r.name) + '</b>?', 'Odebrat', true))) return; A.p.rounds.splice(A.p.rounds.indexOf(r), 1); A.touch(); A.render(); };
+  acts['r-up'] = function (b) { var i = A.p.rounds.indexOf(R(b.dataset.r)); move(A.p.rounds, i, i - 1); A.touch(); A.render(); };
+  acts['r-down'] = function (b) { var i = A.p.rounds.indexOf(R(b.dataset.r)); move(A.p.rounds, i, i + 1); A.touch(); A.render(); };
+  acts['r-dup'] = function (b) {
+    var r = R(b.dataset.r), c = P.clone(r); c.id = DJ.uid('r'); c.name = r.name + ' (kopie)';
+    c.dances.forEach(function (d) { d.uid = DJ.uid('d'); d.tracks = d.tracks.map(function () { return null; }); });
+    A.p.rounds.splice(A.p.rounds.indexOf(r) + 1, 0, c); refill(c);
+  };
+  acts.mode = function (b) { var r = R(b.dataset.r); r.mode = b.dataset.m; refill(r); };
+  acts.shuffle = function (b) { var r = R(b.dataset.r); P.fill(A.p, P.keysWhere(A.p, function (e) { return e.round === r && !E.isLocked(e.key); })); A.touch(); A.render(); };
+  acts.manual = function (b) { A.manualPick(R(b.dataset.r)); };
+  acts['d-add'] = function (b) { var r = R(b.dataset.r); r.dances.push(P.newDance(b.dataset.f)); refill(r); };
+  acts['d-del'] = function (b) { var r = R(b.dataset.r); r.dances.splice(r.dances.indexOf(D(r, b.dataset.d)), 1); A.touch(); A.render(); };
+  acts['d-left'] = function (b) { var r = R(b.dataset.r), i = r.dances.indexOf(D(r, b.dataset.d)); move(r.dances, i, i - 1); A.touch(); A.render(); };
+  acts['d-right'] = function (b) { var r = R(b.dataset.r), i = r.dances.indexOf(D(r, b.dataset.d)); move(r.dances, i, i + 1); A.touch(); A.render(); };
+  acts['g-plus'] = function (b) { var r = R(b.dataset.r); D(r, b.dataset.d).groups++; refill(r); };
+  acts['g-minus'] = function (b) { var r = R(b.dataset.r); D(r, b.dataset.d).groups--; refill(r); };
+  acts['d-shuffle'] = function (b) { var r = R(b.dataset.r), d = D(r, b.dataset.d); P.fill(A.p, P.keysWhere(A.p, function (e) { return e.dance === d && !E.isLocked(e.key); })); A.touch(); A.render(); };
+
+  /* =================== UDÁLOSTI =================== */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
+    var f = acts[b.dataset.act]; if (!f) return;
+    ev.preventDefault();
+    Promise.resolve(f(b)).catch(function (e) { console.error(e); U.toast('Chyba: ' + (e.message || e), 'err', 7000); });
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.dataset.actInput === 'startvol') { A.startVol = +t.value; U.$('#volTxt').textContent = t.value + ' %'; return; }
+    if (t.dataset.actInput === 'vol') { E.setManual(+t.value / 100); U.$('#volV').textContent = t.value + ' %'; return; }
+    if (t.dataset.f && (t.type === 'text')) field(t, false);
+  });
+  document.addEventListener('change', async function (ev) {
+    var t = ev.target;
+    if (t.dataset.actChange === 'switch') { await A.flush(); A.p = t.value ? A.byId(t.value) : null; A.save.state = 'saved'; return A.render(); }
+    if (t.dataset.f) return field(t, true);
+    if (t.dataset.pf) { var p = A.byId(A.playId); p.betweenRounds = Math.max(0, +t.value || 0); p.updatedAt = new Date().toISOString(); await DJ.store.writeJSON(A.path(p), p); return A.render(); }
+    if (t.dataset.s) {
+      var S = DJ.settings.data, k = t.dataset.s, v = Math.max(0, +t.value || 0);
+      if (k.indexOf('amb:') === 0) { k = k.slice(4); S.ambient[k] = k === 'level' ? Math.min(100, v) : v; }
+      else if (k === 'betweenRounds') S.betweenRounds = v; else if (k === 'volume') S.volume = Math.min(100, Math.round(v)); else S.timing[k] = k === 'downLevel' ? Math.min(100, v) : v;
+      if (S.timing.main < 1) S.timing.main = 1;
+      await DJ.settings.save(); A.render();
+    }
+  });
+  function field(t, rerender) {
+    var p = A.p; if (!p) return;
+    var f = t.dataset.f.split(':'), v = t.type === 'checkbox' ? t.checked : t.value;
+    if (f[0] === 'name') p.name = v;
+    else if (f[0] === 'note') p.note = v;
+    else if (f[0] === 'betweenRounds') p.betweenRounds = Math.max(0, +v || 0);
+    else if (f[0] === 'waitRounds' || f[0] === 'ambient') p[f[0]] = !!v;
+    else if (f[0] === 'r') {
+      var r = R(f[1]); if (!r) return;
+      if (f[2] === 'name') r.name = v;
+      else if (f[2] === 'waitNext') r.waitNext = !!v;
+      else { r.timing[f[2]] = Math.max(0, f[2] === 'downLevel' ? Math.min(100, +v || 0) : (+v || 0)); if (r.timing.main < 1) r.timing.main = 1; }
+    }
+    A.touch();
+    if (rerender && t.type !== 'text') A.render();
+    if (f[0] === 'name') A.renderHeader();
+  }
+
+  /* ----- přetahování jezdce po křivce kola ----- */
+  document.addEventListener('pointerdown', function (ev) {
+    var box = ev.target.closest('.rcurve .curvebox'), cur = U.$('#cursor');
+    if (!box || !cur || !E.running()) return;
+    var e = E.curEntry(); if (!e) return;
+    var rect = box.getBoundingClientRect(), cx = cur.getBoundingClientRect().left + cur.offsetWidth / 2;
+    if (ev.pointerType !== 'mouse' && Math.abs(ev.clientX - cx) > 44) return;   // prstem jen za jezdec
+    ev.preventDefault();
+    var round = e.round, tl = P.timeline(round), T = tl.total || 1;
+    var tip = document.createElement('div'); tip.className = 'ctip'; box.appendChild(tip);
+    A.drag = { t: 0 };
+    box.classList.add('dragging');
+    try { box.setPointerCapture(ev.pointerId); } catch (x) {}
+    function move(ev) {
+      var f = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width)), t = f * T;
+      A.drag.t = t; cur.style.left = (f * 100).toFixed(2) + '%'; tip.style.left = (f * 100).toFixed(2) + '%';
+      var it = tl.items.filter(function (x) { return t >= x.start && t < x.start + x.dur; })[0];
+      tip.textContent = it ? L.label(it.dance.folder) + (it.dance.groups > 1 ? ' ' + (it.g + 1) : '') + ' · ' + fmt(t - it.start) : 'pauza';
+    }
+    function end(ok) {
+      box.onpointermove = box.onpointerup = box.onpointercancel = null;
+      box.classList.remove('dragging'); tip.remove();
+      var t = A.drag && A.drag.t; A.drag = null;
+      if (ok) E.seek(round, t); else A.updateStage();
+    }
+    move(ev);
+    box.onpointermove = move;
+    box.onpointerup = function () { end(true); };
+    box.onpointercancel = function () { end(false); };
+  });
+
+  /* ----- displej nezhasíná během přehrávání (telefon, tablet) ----- */
+  A.wake = async function () {
+    try {
+      if (E.running() && !document.hidden) { if (!A.lock && navigator.wakeLock) { A.lock = await navigator.wakeLock.request('screen'); A.lock.addEventListener('release', function () { A.lock = null; }); } }
+      else if (A.lock && !E.running()) { A.lock.release(); A.lock = null; }
+    } catch (e) {}
+  };
+  document.addEventListener('visibilitychange', A.wake);
+
+  var lastKey = { k: '', t: 0 };
+  document.addEventListener('keydown', function (ev) {
+    if (A.view !== 'practise' || U.modalOpen) return;
+    var tg = ev.target, tn = tg.tagName;
+    if (tn === 'INPUT' && tg.type !== 'range' || tn === 'TEXTAREA' || tn === 'SELECT') return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var k = ev.key.toLowerCase();
+    if (k === 'f') { acts.fs(); return; }
+    if (!E.running()) return;
+    if (k === ' ') { ev.preventDefault(); if (E.cur && E.cur.wait && !E.paused) E.next(); else E.toggle(); }
+    else if (k === 'r' || k === 'n') {
+      if (lastKey.k === k && Date.now() - lastKey.t < 1500) { lastKey.k = ''; if (k === 'r') E.restart(); else E.next(); }
+      else { lastKey = { k: k, t: Date.now() }; U.toast(k === 'r' ? 'Restart tance: stiskněte R znovu' : 'Další tanec: stiskněte N znovu', '', 1500); }
+    }
+    else if (k === 'm') E.takeover();
+    else if (k === 'arrowup' || k === 'arrowdown') {
+      ev.preventDefault();
+      var base = E.mode === 'manual' ? E.manualVol : (E.cur && E.cur.kind === 'item' ? E.currentGain() : E.vol);
+      E.setManual(Math.max(0, Math.min(1, base + (k === 'arrowup' ? 0.05 : -0.05)))); A.updateStage();
+    }
+  });
+  document.addEventListener('fullscreenchange', function () { document.body.classList.toggle('fs', !!document.fullscreenElement && A.view === 'practise'); });
+  window.addEventListener('beforeunload', function (ev) {
+    if (A.save.state !== 'saved') A.flush();
+    if (E.running()) { ev.preventDefault(); ev.returnValue = ''; }
+  });
+  var lastHdr = '';
+  E.on(function () {
+    A.paintPlayer(false);
+    var h = E.state + (E.cur && E.cur.key);
+    if (h !== lastHdr) { lastHdr = h; A.renderHeader(); A.wake(); if (A.view === 'editor' && !(document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) && !U.modalOpen) A.render(); }
+  });
+  document.addEventListener('DOMContentLoaded', A.boot);
+})();
+
+
+</script>
+</body>
+</html>
