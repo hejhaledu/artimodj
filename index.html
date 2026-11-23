@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Artimo DJ v2.6 – sestaveno 23. 11. 2026 – Martin Hejhal. Jeden soubor, offline, Chrome/Edge. -->
+<!-- Artimo DJ v2.7 – sestaveno 23. 11. 2026 – Martin Hejhal. Jeden soubor, offline, Chrome/Edge. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -340,8 +340,11 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   .btn.go{font-size:20px;padding:16px}
 }
 
+/* ===== v2.7 ===== */
+.btn.go .gosub{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
+
 </style>
-<script>window.DJ = { VERSION: 'v2.6', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
+<script>window.DJ = { VERSION: 'v2.7', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
 </head>
 <body>
 <header class="top hidden" id="hdr">
@@ -863,6 +866,59 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     running: function () { return this.state === 'run'; },
     elapsed: function () { return this.cur && this.cur.t0 != null ? Math.max(0, this.now() - this.cur.t0) : 0; },
 
+    /* ---------- Pět stálých přehrávačů (iOS) ----------
+       iOS dovolí spustit zvuk jen přehrávači, který byl aspoň jednou spuštěn klepnutím.
+       Proto se při klepnutí na PLAY odemkne 5 přehrávačů (4 pro tance, 1 pro ambient)
+       a skladby se v nich jen střídají – nové přehrávače se už nevytvářejí. */
+    POOL: 5,
+    silent: function () {
+      if (this._silent) return this._silent;
+      var n = 400, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer);
+      function s(o, t) { for (var i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); }
+      s(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 2, true);
+      var bin = ''; for (var i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+      return (this._silent = 'data:audio/wav;base64,' + btoa(bin));
+    },
+    initPool: function () {
+      if (this.decks) return;
+      this.decks = [];
+      for (var i = 0; i < this.POOL; i++) this.decks.push(this.newDeck(i === this.POOL - 1));
+    },
+    newDeck: function (amb) {
+      var a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', '');
+      var s = this.ctx.createMediaElementSource(a); s.connect(amb ? this.ambGain : this.gain);
+      return { a: a, s: s, busy: false, url: null, ok: false, amb: !!amb };
+    },
+    /* Volat SYNCHRONNĚ v obsluze klepnutí / klávesy */
+    unlock: function () {
+      try {
+        this.ensureCtx(); this.initPool();
+        if (this.ctx.state === 'suspended' && !this.paused) this.ctx.resume();
+        var sil = this.silent();
+        this.decks.forEach(function (d) {
+          if (d.busy || d.ok) return;
+          d.a.src = sil;
+          var pr = d.a.play();
+          if (pr && pr.then) pr.then(function () { d.ok = true; if (!d.busy) { d.a.pause(); d.a.removeAttribute('src'); d.a.load(); } }).catch(function () {});
+          else d.ok = true;
+        });
+      } catch (e) {}
+    },
+    takeDeck: function (url, amb) {
+      this.initPool();
+      var d = this.decks.filter(function (x) { return !x.busy && x.amb === !!amb; })[0];
+      if (!d) { d = this.newDeck(amb); this.decks.push(d); }
+      d.busy = true; d.url = url; d.a.src = url;
+      return d;
+    },
+    releaseDeck: function (d) {
+      if (!d) return;
+      d.a.onended = d.a.onerror = null; d.a.pause(); d.a.removeAttribute('src'); d.a.load();
+      if (d.url) URL.revokeObjectURL(d.url);
+      d.url = null; d.busy = false;
+    },
+
     ensureCtx: function () {
       if (this.ctx) return;
       var C = window.AudioContext || window.webkitAudioContext;
@@ -886,7 +942,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
 
     /* ---------- Řízení ---------- */
     start: async function (p, vol01) {
-      this.ensureCtx();
+      this.ensureCtx(); this.initPool();
       if (this.ctx.state !== 'running') await this.ctx.resume();
       this.stopAudio(); this.dropPre();
       this.p = p; this.vol = vol01; this.manualVol = vol01; this.mode = 'auto';
@@ -918,12 +974,13 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       this.warn = '';
       await this.ctx.resume();
       if (this.cur && this.cur.kind === 'item' && this.audio) {
-        try { await this.audio.play(); } catch (e) { this.paused = true; this.ctx.suspend(); this.warn = 'Prohlížeč nespustil zvuk: ' + e.message; this.emit(); return; }
+        try { await this.audio.play(); } catch (e) { this.paused = true; this.ctx.suspend(); this.needTap = e && e.name === 'NotAllowedError'; this.warn = this.needTap ? '' : 'Prohlížeč nespustil zvuk: ' + e.message; this.emit(); return; }
       }
       if (this.amb && this.ambActive) this.amb.play().catch(function () {});
       this.pausedTotal += Date.now() - this.pauseStartWall;
       this.paused = false; this.lastWall = performance.now();
-      if (this.cur && this.cur.kind === 'held') { await this.startItem(this.entryByKey(this.cur.key)); return; }
+      this.needTap = false;
+      if (this.cur && this.cur.kind === 'held') { await this.startItem(this.entryByKey(this.cur.key), this.cur.off || 0); return; }
       this.emit();
     },
     toggle: function () { return this.paused ? this.resume() : this.pause(); },
@@ -998,20 +1055,18 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       this.ambIdx = this.ambIdx == null ? Math.floor(Math.random() * list.length) : (this.ambIdx + 1) % list.length;
       var t = list[this.ambIdx], self = this;
       try {
-        var f = await DJ.lib.getFile(t), url = URL.createObjectURL(f), a = new Audio();
-        a.src = url; a.preload = 'auto';
-        var s = this.ctx.createMediaElementSource(a); s.connect(this.ambGain);
+        var f = await DJ.lib.getFile(t);
         this.ambRelease();
-        this.amb = a; this.ambSrc = s; this.ambUrl = url;
+        var d = this.takeDeck(URL.createObjectURL(f), true), a = d.a;
+        this.amb = a; this.ambDeck = d;
         a.onended = function () { self.ambRelease(); if (self.ambActive) self.ambLoad().then(function (ok) { if (ok && self.ambActive && !self.paused) self.amb.play().catch(function () {}); }); };
         return true;
       } catch (e) { return false; }
     },
     ambRelease: function () {
-      if (!this.amb) return;
-      this.amb.onended = null; this.amb.pause(); try { this.ambSrc.disconnect(); } catch (e) {}
-      this.amb.removeAttribute('src'); this.amb.load(); URL.revokeObjectURL(this.ambUrl);
-      this.amb = this.ambSrc = this.ambUrl = null;
+      if (!this.ambDeck) return;
+      this.releaseDeck(this.ambDeck);
+      this.amb = this.ambDeck = null;
     },
     ambIn: async function () {
       if (!this.ambOk()) return;
@@ -1100,12 +1155,12 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       this.cur = { kind: 'loading', key: e.key };
       this.emit();
       try {
-        var a, url;
-        if (this.pre && this.pre.key === e.key && this.pre.id === t.id) { a = this.pre.audio; url = this.pre.url; this.pre = null; }
-        else { this.dropPre(); var f = await DJ.lib.getFile(t); url = URL.createObjectURL(f); a = new Audio(); a.preload = 'auto'; a.src = url; }
-        if (this._token !== token) { URL.revokeObjectURL(url); return; }
-        var src = this.ctx.createMediaElementSource(a); src.connect(this.gain);
-        this.audio = a; this.url = url; this.src = src;
+        var d;
+        if (this.pre && this.pre.key === e.key && this.pre.id === t.id) { d = this.pre.deck; this.pre = null; }
+        else { this.dropPre(); var f = await DJ.lib.getFile(t); d = this.takeDeck(URL.createObjectURL(f)); }
+        if (this._token !== token) { this.releaseDeck(d); return; }
+        var a = d.a;
+        this.deck = d; this.audio = a;
         var self = this, key = e.key;
         a.onended = function () { if (self.cur && self.cur.key === key && self.cur.kind === 'item') self.endItem(true); };
         a.onerror = function () { if (self.cur && self.cur.key === key) self.safePause('Soubor ' + t.id + ' se nepodařilo přehrát (chybí nebo je poškozený).'); };
@@ -1118,7 +1173,9 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
         this.emit();
         this.preload();
       } catch (err) {
-        this.cur = { kind: 'held', key: e.key, reason: 'Nelze spustit skladbu ' + t.id + ': ' + (err.message || err) };
+        var tap = err && err.name === 'NotAllowedError';
+        if (this.deck) { this.releaseDeck(this.deck); this.deck = this.audio = null; }
+        this.cur = { kind: 'held', key: e.key, off: off, tap: tap, reason: tap ? 'Telefon nedovolil spustit zvuk bez klepnutí.' : 'Nelze spustit skladbu ' + t.id + ': ' + (err.message || err) };
         this.paused = true; this.pauseStartWall = Date.now(); this.emit();
       }
     },
@@ -1136,17 +1193,18 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     },
     finish: function () { this.stopAudio(); this.dropPre(); this.ambStop(); this.state = 'done'; this.cur = null; this.paused = false; this.emit(); },
     fadeStop: function () {
-      var a = this.audio, s = this.src, u = this.url;
-      this.audio = this.src = this.url = null;
-      if (!a) return;
+      var d = this.deck, self = this;
+      this.deck = this.audio = null;
+      if (!d) return;
+      d.a.onended = d.a.onerror = null;
       var g = this.gain.gain, n = this.now();
       g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(0, n + 0.04);
-      setTimeout(function () { a.pause(); try { s.disconnect(); } catch (e) {} a.removeAttribute('src'); a.load(); URL.revokeObjectURL(u); }, 60);
+      setTimeout(function () { self.releaseDeck(d); }, 60);
     },
     stopAudio: function () {
       this._token = null;
-      if (this.audio) { this.audio.onended = this.audio.onerror = null; this.audio.pause(); try { this.src.disconnect(); } catch (e) {} this.audio.removeAttribute('src'); this.audio.load(); URL.revokeObjectURL(this.url); }
-      this.audio = this.src = this.url = null;
+      if (this.deck) this.releaseDeck(this.deck);
+      this.deck = this.audio = null;
     },
     preload: async function () {
       var cur = this.cur; if (!cur) return;
@@ -1156,12 +1214,13 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       if (this.pre && this.pre.key === nx.key && this.pre.id === t.id) return;
       this.dropPre();
       try {
-        var f = await DJ.lib.getFile(t), url = URL.createObjectURL(f), a = new Audio();
-        a.preload = 'auto'; a.src = url; a.load();
-        this.pre = { key: nx.key, id: t.id, audio: a, url: url };
+        var f = await DJ.lib.getFile(t);
+        if (this.pre) this.dropPre();
+        var d = this.takeDeck(URL.createObjectURL(f)); d.a.load();
+        this.pre = { key: nx.key, id: t.id, deck: d };
       } catch (e) { this.warn = 'Další skladbu (' + t.id + ') se nepodařilo připravit: ' + e.message; this.emit(); }
     },
-    dropPre: function () { if (this.pre) { this.pre.audio.removeAttribute('src'); this.pre.audio.load(); URL.revokeObjectURL(this.pre.url); this.pre = null; } },
+    dropPre: function () { if (this.pre) { this.releaseDeck(this.pre.deck); this.pre = null; } },
     /* Po úpravě playlistu za běhu: zahodit připravenou skladbu, pokud už neodpovídá. */
     changed: function () {
       if (this.state !== 'run') return;
@@ -1428,7 +1487,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   };
 
   /* ----- přehrávač ----- */
-  A.sig = function () { var c = E.cur || {}; return [E.state, c.kind, c.key, c.afterKey, E.paused, E.mode, E.warn, c.reason, c.dur, c.wait, E.ambActive, E.p && E.p.updatedAt].join('|'); };
+  A.sig = function () { var c = E.cur || {}; return [E.state, c.kind, c.key, c.afterKey, E.paused, E.needTap, E.mode, E.warn, c.reason, c.dur, c.wait, E.ambActive, E.p && E.p.updatedAt].join('|'); };
   A.paintPlayer = function (force) {
     if (A.view !== 'practise') return;
     if (E.state !== 'run') { if (force || A._sig !== 'end') { A._sig = 'end'; A.playId = E.p ? E.p.id : A.playId; A.views.practise(); A.renderHeader(); } return; }
@@ -1439,7 +1498,9 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   A.buildStage = function () {
     var p = E.p, c = E.cur || {}, es = P.entries(p), e = E.curEntry(), html = '';
     if (E.warn) html += '<div class="notice err"><b>Pozor</b>' + esc(E.warn) + '</div>';
-    if (c.kind === 'held') html += '<div class="notice err row"><span class="grow"><b>Practise čeká</b>' + esc(c.reason) + '</span><button class="btn sm primary" data-act="tab" data-v="editor">Otevřít editor</button><button class="btn sm" data-act="p-toggle">Zkusit znovu</button><button class="btn sm" data-act="p-next">Přeskočit</button></div>';
+    var tapNeeded = (c.kind === 'held' && c.tap) || (E.paused && E.needTap);
+    if (tapNeeded) html += '<button class="btn primary go" data-act="p-toggle" style="margin-bottom:14px">▶ POKRAČOVAT<span class="gosub">telefon potřebuje klepnutí pro spuštění zvuku</span></button>';
+    else if (c.kind === 'held') html += '<div class="notice err row"><span class="grow"><b>Practise čeká</b>' + esc(c.reason) + '</span><button class="btn sm primary" data-act="tab" data-v="editor">Otevřít editor</button><button class="btn sm" data-act="p-toggle">Zkusit znovu</button><button class="btn sm" data-act="p-next">Přeskočit</button></div>';
     var prev = c.kind === 'gap' ? E.entryByKey(c.afterKey) : null, roundGap = prev && e && prev.round.id !== e.round.id;
     var phase = { gap: c.wait ? 'Připraveno – čeká na start' : (roundGap ? 'Pauza mezi koly' : 'Pauza mezi tanci'), held: 'Čeká', loading: 'Načítám' }[c.kind] || '';
     var nx = e ? E.nextAfter(e.key) : null, rounds = p.rounds.filter(function (r) { return P.roundCount(r); }), rNo = e ? rounds.indexOf(e.round) + 1 : 0;
@@ -1700,6 +1761,8 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
     var f = acts[b.dataset.act]; if (!f) return;
+    // klepnutí = jediná chvíle, kdy iOS dovolí odemknout přehrávače → hned, synchronně
+    if (b.dataset.act === 'play' || /^p-/.test(b.dataset.act) || E.running()) E.unlock();
     ev.preventDefault();
     Promise.resolve(f(b)).catch(function (e) { console.error(e); U.toast('Chyba: ' + (e.message || e), 'err', 7000); });
   });
@@ -1744,6 +1807,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   document.addEventListener('pointerdown', function (ev) {
     var box = ev.target.closest('.rcurve .curvebox'), cur = U.$('#cursor');
     if (!box || !cur || !E.running()) return;
+    E.unlock();
     var e = E.curEntry(); if (!e) return;
     var rect = box.getBoundingClientRect(), cx = cur.getBoundingClientRect().left + cur.offsetWidth / 2;
     if (ev.pointerType !== 'mouse' && Math.abs(ev.clientX - cx) > 44) return;   // prstem jen za jezdec
@@ -1784,6 +1848,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   document.addEventListener('keydown', function (ev) {
     if (A.view !== 'practise' || U.modalOpen) return;
     var tg = ev.target, tn = tg.tagName;
+    if (E.running() && ev.key === ' ') E.unlock();
     if (tn === 'INPUT' && tg.type !== 'range' || tn === 'TEXTAREA' || tn === 'SELECT') return;
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     var k = ev.key.toLowerCase();
