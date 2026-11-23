@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Artimo DJ v3.0 – sestaveno 23. 11. 2026 – Martin Hejhal. Jeden soubor, offline, Chrome/Edge. -->
+<!-- Artimo DJ v3.1 – sestaveno 23. 11. 2026 – Martin Hejhal. Jeden soubor, offline, Chrome/Edge. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -371,8 +371,52 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   .stage .sptop .btn.sp{min-height:30px;padding:4px 9px}
 }
 
+/* ===== v3.1 – kompaktnější přehrávač ===== */
+.times{margin:6px 0 4px}
+.times .el b{font-size:clamp(24px,2.1vw,32px)}
+.times .rem b{font-size:clamp(36px,3.4vw,52px)}
+.ctlcard{padding:10px 12px}
+.ctlcard .btn.lg{padding:6px 12px;font-size:13px;min-height:0}
+.ctlcard .vol{margin-top:8px !important}
+.btn.go{font-size:16px;padding:9px;margin-bottom:8px}
+@media (pointer:coarse){
+  .ctlcard .btn.lg{min-height:36px}
+}
+@media (max-width:760px){
+  .stage{padding:12px 14px;gap:8px}
+  .stage .phase{font-size:12px;padding:3px 10px}
+  .times{gap:10px;margin:4px 0 2px}
+  .times span{font-size:10px;margin-bottom:0}
+  .times .el b,.times .rem b{font-size:10vw}
+  .times .el i{margin-top:2px;font-size:11px}
+  .stage .dn{font-size:20px}
+  .stage .sub{font-size:12px;margin-top:2px}
+  .stage .side{gap:6px}
+  .stage .kv{padding:5px 10px}
+  .stage .kv span{font-size:10px}
+  .stage .kv b{font-size:16px}
+  .stage .song{font-size:13px !important}
+  .ctlcard{padding:8px 10px}
+  .ctlcard .controls{gap:6px}
+  .ctlcard .btn.lg{padding:6px 6px;font-size:13px;min-height:36px}
+  .btn.go{font-size:16px;padding:10px}
+  .ctlcard .vol{margin-top:6px !important;gap:6px}
+  .ctlcard .vol input[type=range]{height:26px}
+  #main > .stage, #main > .card{margin-top:10px}
+}
+@media (max-width:760px) and (max-height:720px){
+  .times .el i{display:inline;margin:0 0 0 4px}
+  .times .el b,.times .rem b{font-size:9vw}
+  .stage{gap:6px;padding:10px 12px}
+  .stage .kv{padding:3px 9px}
+  .stage .kv b{font-size:14px}
+  .ctlcard .controls{gap:5px}
+  .ctlcard .btn.lg{min-height:32px;padding:4px 6px}
+  .ctlcard .vol{margin-top:4px !important}
+}
+
 </style>
-<script>window.DJ = { VERSION: 'v3.0', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
+<script>window.DJ = { VERSION: 'v3.1', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
 </head>
 <body>
 <header class="top hidden" id="hdr">
@@ -1759,7 +1803,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     var p = E.p, c = E.cur || {}, es = P.entries(p), e = E.curEntry(), html = '';
     if (E.warn) html += '<div class="notice err"><b>Pozor</b>' + esc(E.warn) + '</div>';
     var tapNeeded = (c.kind === 'held' && c.tap) || (E.paused && E.needTap);
-    if (tapNeeded) html += '<button class="btn primary go" data-act="p-toggle" style="margin-bottom:14px">▶ POKRAČOVAT<span class="gosub">telefon potřebuje klepnutí pro spuštění zvuku</span></button>';
+    if (tapNeeded) html += '<button class="btn primary go" data-act="p-toggle" style="margin-bottom:14px">POKRAČOVAT<span class="gosub">telefon potřebuje klepnutí pro spuštění zvuku</span></button>';
     else if (c.kind === 'held') html += '<div class="notice err row"><span class="grow"><b>Practise čeká</b>' + esc(c.reason) + '</span><button class="btn sm primary" data-act="tab" data-v="editor">Otevřít editor</button><button class="btn sm" data-act="p-toggle">Zkusit znovu</button><button class="btn sm" data-act="p-next">Přeskočit</button></div>';
     var prev = c.kind === 'gap' ? E.entryByKey(c.afterKey) : null, roundGap = prev && e && prev.round.id !== e.round.id;
     var phase = { gap: c.wait ? 'Připraveno – čeká na start' : (roundGap ? 'Pauza mezi koly' : 'Pauza mezi tanci'), held: 'Čeká', loading: 'Načítám' }[c.kind] || '';
@@ -1773,13 +1817,13 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       '<div class="kv"><span>Skladba</span><b class="song">' + esc(e && e.ref ? e.ref.name : '–') + '</b></div>' + (E.ambActive ? '<div class="kv amb"><span>V pauze hraje</span><b>ambient</b></div>' : '') + '</div>' +
       (e ? '<div class="rcurve' + (roundGap ? ' dim' : '') + '">' + A.roundSvg(e.round, { h: 34, cursor: 'cursor', cur: c.kind === 'gap' ? null : c.key }) + '</div>' : '') + '</div>';
     var canFs = !!document.documentElement.requestFullscreen;
-    html += '<div class="card ctlcard" style="margin-top:14px">' + (c.wait ? '<button class="btn primary go" data-act="p-go">▶ SPUSTIT ' + esc(e ? L.label(e.dance.folder).toUpperCase() : 'DALŠÍ') + '</button>' : '') + '<div class="controls">' +
-      (E.paused ? '<button class="btn lg primary" data-act="p-toggle">' + (E.spec ? '▶ POKRAČOVAT V PRACTISE' : '▶ POKRAČOVAT') + '</button>' + (E.spec ? '<button class="btn lg" data-act="sp-end">■ Ukončit ' + (E.spec.kind === 'fanfara' ? 'fanfáru' : 'nástup') + '</button>' : '')
-        : '<button class="btn lg" data-act="p-pamb"' + (E.ambAvail() ? '' : ' disabled title="Podsložka _ambient je prázdná"') + '>❚❚ PAUZA + AMBIENT</button><button class="btn lg" data-act="p-toggle">❚❚ PAUZA DO TICHA</button>') +
-      '<button class="btn lg" data-act="p-restart">⟲ RESTART TANCE</button>' +
-      (c.wait ? '' : '<button class="btn lg" data-act="p-next">' + (c.kind === 'gap' ? '⏭ PŘESKOČIT PAUZU' : '⏭ DALŠÍ TANEC') + '</button>') +
+    html += '<div class="card ctlcard" style="margin-top:14px">' + (c.wait ? '<button class="btn primary go" data-act="p-go">SPUSTIT ' + esc(e ? L.label(e.dance.folder).toUpperCase() : 'DALŠÍ') + '</button>' : '') + '<div class="controls">' +
+      (E.paused ? '<button class="btn lg primary" data-act="p-toggle">' + (E.spec ? 'POKRAČOVAT V PRACTISE' : 'POKRAČOVAT') + '</button>' + (E.spec ? '<button class="btn lg" data-act="sp-end">UKONČIT ' + (E.spec.kind === 'fanfara' ? 'FANFÁRU' : 'NÁSTUP') + '</button>' : '')
+        : '<button class="btn lg" data-act="p-pamb"' + (E.ambAvail() ? '' : ' disabled title="Podsložka _ambient je prázdná"') + '>PAUZA AMBIENT</button><button class="btn lg" data-act="p-toggle">PAUZA TICHO</button>') +
+      '<button class="btn lg" data-act="p-restart">RESTART TANCE</button>' +
+      (c.wait ? '' : '<button class="btn lg" data-act="p-next">' + (c.kind === 'gap' ? 'PŘESKOČIT PAUZU' : 'DALŠÍ TANEC') + '</button>') +
       (c.kind === 'gap' && !c.wait ? '<button class="btn lg" data-act="p-ext" data-s="10">+10 s</button><button class="btn lg" data-act="p-ext" data-s="30">+30 s</button>' : '') +
-      '<span class="grow"></span>' + (canFs ? '<button class="btn lg fsb" data-act="fs">Celá obrazovka</button>' : '') + '<button class="btn lg danger" data-act="p-stop">■ STOP</button></div>' +
+      '<span class="grow"></span>' + (canFs ? '<button class="btn lg fsb" data-act="fs">Celá obrazovka</button>' : '') + '<button class="btn lg danger" data-act="p-stop">STOP</button></div>' +
       '<div class="vol" style="margin-top:16px"><span class="mode ' + (E.mode === 'auto' ? 'auto' : 'man') + '">' + (E.mode === 'auto' ? 'AUTO' : 'MANUÁL') + '</span>' +
       '<input type="range" min="0" max="100" id="volR" data-act-input="vol"><b id="volV" style="min-width:52px">0 %</b>' +
       '<button class="btn take" data-act="p-auto"' + (E.mode === 'auto' ? ' disabled' : '') + '>PŘEVZÍT AUTOMATEM</button></div></div>';
