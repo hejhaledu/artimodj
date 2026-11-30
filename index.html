@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- Artimo DJ v3.5 – sestaveno 28. 11. 2026 – Martin Hejhal. Jeden soubor, offline, Chrome/Edge. -->
+<!-- Artimo DJ v3.6 – sestaveno 30. 11. 2026 – Martin Hejhal. Jeden soubor, offline. Řídí se claude/frontend-pravidla.md. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05072B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Artimo DJ">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==">
 <title>Artimo DJ</title>
@@ -41,13 +41,12 @@ header.top{display:flex;align-items:center;gap:16px;height:50px;padding:0 10px;b
 .brand .name small{display:block;font-weight:600;font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:0;max-width:220px;overflow:hidden;text-overflow:ellipsis}
 nav.tabs{display:flex;gap:2px;margin-left:12px;background:var(--hbtn);border-radius:8px;padding:3px}
 nav.tabs button{border:0;background:transparent;padding:6px 16px;border-radius:6px;font-weight:600;font-size:13px;color:var(--text-2);cursor:pointer;position:relative}
-nav.tabs button:hover:not(:disabled){color:var(--text)}
 nav.tabs button.on{background:var(--tab);color:#fff}
 nav.tabs button:disabled{opacity:.35;cursor:default}
 nav.tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--danger);margin-left:6px;vertical-align:middle;box-shadow:0 0 8px var(--danger)}
 .tools{display:flex;gap:6px;margin-left:8px}
 .hbtn{border:0;background:var(--hbtn);color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:7px;cursor:pointer}
-.hbtn:hover,.hbtn.on{background:var(--tab)}
+.hbtn.on{background:var(--tab)}
 .top .right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:7px;background:var(--line);font-size:11px;font-weight:700;color:var(--text-2);white-space:nowrap}
 .chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)}
@@ -60,14 +59,11 @@ footer.sig{flex:none;text-align:right;font-size:11px;color:var(--muted);padding:
 /* Prvky */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-2);background:var(--card-2);color:var(--text);
   padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap;line-height:1.2;font-size:13px}
-.btn:hover{border-color:#50558f;background:#1F2352}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.btn.primary:hover{background:var(--accent-2)}
-.btn.danger{color:var(--danger)} .btn.danger:hover{border-color:var(--danger)}
+.btn.danger{color:var(--danger)}
 .btn.danger.solid{background:var(--danger);border-color:var(--danger);color:#fff}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--text-2)}
-.btn.ghost:hover{background:var(--card-2);color:var(--text)}
 .btn.sm{padding:5px 9px;font-size:12px;border-radius:7px}
 .btn.lg{padding:13px 20px;font-size:16px;border-radius:10px}
 .btn.armed{background:var(--danger);border-color:var(--danger);color:#fff}
@@ -126,7 +122,6 @@ table.t tr:last-child td{border-bottom:0}
 .dance .code{font-weight:800;min-width:34px;color:var(--accent)}
 .dance input[type=number]{width:52px;padding:4px 6px;font-size:14px}
 .dance .x{border:0;background:transparent;cursor:pointer;color:var(--muted);padding:2px 5px;border-radius:6px;font-size:15px}
-.dance .x:hover{background:var(--line);color:var(--text)}
 .dance .x:disabled{opacity:.3;cursor:default}
 .sumline{font-size:12px;color:var(--text-2);margin-top:6px}
 
@@ -178,7 +173,6 @@ body.fs main{max-width:none}
 .login h1{margin:0 0 4px;font-size:22px}
 .pick{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
 .pick .o{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
-.pick .o:hover{background:var(--card-2)}
 .pick .o.used{color:var(--muted)}
 kbd{font-family:var(--mono);font-size:12px;background:var(--card-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:1px 6px}
 @media (max-width:1000px){.stage{grid-template-columns:1fr} .g3,.g4{grid-template-columns:1fr 1fr}}
@@ -192,7 +186,6 @@ input.rname{width:200px;font-weight:700}
 .seg button.on{background:var(--accent);color:var(--accent-fg)}
 .bubbles{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .bub{border:1px solid var(--line-2);background:transparent;color:var(--text-2);border-radius:999px;padding:5px 12px;font-weight:700;font-size:12px;cursor:pointer}
-.bub:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .bub:disabled{opacity:.35;cursor:default}
 .tiles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .tile{width:210px;border:1px solid var(--line-2);background:var(--card-2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
@@ -202,11 +195,10 @@ input.rname{width:200px;font-weight:700}
 .tile .tt b{font-size:16px;color:var(--accent)}
 .grp{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--text-2);white-space:nowrap}
 .grp button,.tb button{border:1px solid var(--line-2);background:transparent;color:var(--text-2);border-radius:6px;width:22px;height:22px;line-height:1;cursor:pointer;font-weight:700;padding:0}
-.grp button:hover:not(:disabled),.tb button:hover:not(:disabled){color:var(--text);border-color:var(--accent)}
 .grp button:disabled,.tb button:disabled{opacity:.3;cursor:default}
 .songs{display:flex;flex-direction:column;gap:2px;min-height:18px}
 .songs .s{font-size:11px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.songs .s[data-act]{cursor:pointer} .songs .s[data-act]:hover{color:var(--accent)}
+.songs .s[data-act]{cursor:pointer}
 .songs .s.miss{color:var(--danger)} .songs .s.done{color:var(--muted);text-decoration:line-through}
 .tb{display:flex;gap:4px;justify-content:flex-end}
 .curvebox{position:relative;margin-top:8px}
@@ -451,7 +443,6 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
 .fd{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 16px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--text);cursor:pointer;text-align:left;min-height:86px}
 .fd b{font-size:20px;font-weight:800}
 .fd span{font-size:12px;color:var(--muted)}
-.fd:hover:not(:disabled){border-color:#50558f;background:var(--card-2)}
 .fd:disabled{opacity:.4;cursor:not-allowed}
 .fd.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .fd.on span{color:var(--accent-fg);opacity:.75}
@@ -497,8 +488,90 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   .vol .btn.take{flex:none}
 }
 
+
+/* ===== v3.6: najetí myší jen na zařízeních s myší (na dotyku se stav „zasekne“) ===== */
+@media (hover:hover){
+  nav.tabs button:hover:not(:disabled){color:var(--text)}
+  .hbtn:hover{background:var(--tab)}
+  .btn:hover{border-color:#50558f;background:#1F2352}
+  .btn.primary:hover{background:var(--accent-2)}
+  .btn.danger:hover{border-color:var(--danger)}
+  .btn.ghost:hover{background:var(--card-2);color:var(--text)}
+  .dance .x:hover{background:var(--line);color:var(--text)}
+  .pick .o:hover{background:var(--card-2)}
+  .bub:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .grp button:hover:not(:disabled),.tb button:hover:not(:disabled){color:var(--text);border-color:var(--accent)}
+  .songs .s[data-act]:hover{color:var(--accent)}
+  .fd:hover:not(:disabled){border-color:#50558f;background:var(--card-2)}
+  .fd.on:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+}
+
+/* ===== v3.6 – pravidla frontendu (claude/frontend-pravidla.md) ===== */
+html,body{overflow-x:clip;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100dvh;touch-action:manipulation}
+*{-webkit-tap-highlight-color:transparent}
+header.top{position:sticky;top:0;z-index:30;background:var(--bg)}
+.brand{flex:none}
+.top .right{min-width:0;overflow:hidden;justify-content:flex-end}
+.top .right .chip{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+main > *{min-width:0}
+/* mezery: 16 mezi kartami, oznámeními a samostatnými řádky tlačítek */
+.card + .card,.card + .notice,.card + .row,.row + .card,.card + .fdances{margin-top:16px}
+.notice{margin-bottom:16px}
+.card > .notice:last-child{margin-bottom:0}
+.notice + .card,.notice + .row{margin-top:0}
+.timing{grid-template-columns:repeat(auto-fill,minmax(min(130px,100%),1fr))}
+.timing .field input:not([type=checkbox]),.timing .field select{width:100%;min-width:0}
+.btn:active:not(:disabled),.fd:active:not(:disabled),.bub:active:not(:disabled){transform:scale(.97)}
+.btn:focus,.fd:focus,.bub:focus,nav.tabs button:focus{outline:none}
+.btn:focus-visible,.fd:focus-visible,.bub:focus-visible,nav.tabs button:focus-visible,.switch input:focus-visible + .sl{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation-duration:.01ms !important}}
+
+/* přepínač on/off místo zaškrtávátka */
+label.switch{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;min-height:36px;user-select:none;-webkit-user-select:none}
+label.switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+label.switch .sl{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:var(--line-2);transition:background .15s}
+label.switch .sl::after{content:'';position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#C9CCE4;transition:transform .15s,background .15s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+label.switch input:checked + .sl{background:var(--accent)}
+label.switch input:checked + .sl::after{transform:translateX(16px);background:var(--accent-fg)}
+label.switch input:disabled + .sl{opacity:.4}
+label.switch:has(input:disabled){cursor:not-allowed;color:var(--muted)}
+.timing .field.echo .switch{height:36px}
+
+/* editor: řádek s názvem + ozubené kolečko */
+.ehead{display:flex;align-items:center;gap:8px}
+.ehead select{flex:1 1 auto;min-width:0}
+.ehead .ttl{flex:1 1 auto;min-width:0;font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ehead .sum{color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
+.btn.gear{width:40px;height:40px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.gear .i{width:20px;height:20px}
+.btn.gear.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.eset{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.eset .row{gap:12px}
+.esub{color:var(--muted);font-size:12px;font-weight:600;margin-top:6px}
+.round .bubbles{margin-top:12px}
+.round .tiles{margin-top:12px}
+.round.locked .ehead .ttl{color:var(--muted)}
+
+/* log */
+.logbox{margin-top:12px;max-height:320px;overflow:auto;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:var(--mono);font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.logbox .e{color:var(--danger)}
+.logbox .a{color:var(--accent)}
+
+@media (max-width:760px){
+  input,select,textarea{font-size:16px}
+  .timing{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ehead .sum{display:none}
+  .eset .row > .field{flex:1 1 100%}
+  label.switch{min-height:44px}
+}
+/* přepínače v mřížce časování na vlastním řádku */
+.timing > .field:has(> label.switch){grid-column:1/-1}
+.timing > .field:has(> label.switch) > span{display:none}
+@media (pointer:coarse),(hover:none){ .btn.ic .kb,.fd .kb,.kbdhint{display:none !important} }
+
 </style>
-<script>window.DJ = { VERSION: 'v3.5', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
+<script>window.DJ = { VERSION: 'v3.6', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
 </head>
 <body>
 <header class="top hidden" id="hdr">
@@ -518,30 +591,62 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
 
 
 (function () {
+  /* ---------- Log (Nastavení → Log): posledních 200 řádků, přežije restart ---------- */
+  var LOGK = 'artimo-dj:log', logBuf = [];
+  try { logBuf = JSON.parse(localStorage.getItem(LOGK) || '[]'); } catch (e) { logBuf = []; }
+  DJ.log = function (area, msg, err) {
+    var d = new Date(), t = ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + ' ' + d.toTimeString().slice(0, 8);
+    logBuf.push({ t: t, a: area, m: String(msg).slice(0, 400), e: err ? 1 : 0 });
+    if (logBuf.length > 200) logBuf.splice(0, logBuf.length - 200);
+    try { localStorage.setItem(LOGK, JSON.stringify(logBuf)); } catch (e) {}
+    if (DJ.onLog) try { DJ.onLog(); } catch (e) {}
+  };
+  DJ.log.all = function () { return logBuf.slice(); };
+  DJ.log.clear = function () { logBuf = []; try { localStorage.removeItem(LOGK); } catch (e) {} };
+  DJ.log.text = function () { return logBuf.map(function (r) { return r.t + ' · ' + r.a + (r.e ? ' · CHYBA' : '') + ' · ' + r.m; }).join('\n'); };
+  window.addEventListener('error', function (ev) { DJ.log('chyba', (ev.message || 'neznámá chyba') + (ev.filename ? ' @' + ev.lineno : ''), true); });
+  window.addEventListener('unhandledrejection', function (ev) { var r = ev.reason; DJ.log('chyba', (r && (r.name ? r.name + ': ' : '') + (r && r.message || r)) || 'neznámá chyba', true); });
+
+  /* ---------- IndexedDB: při zavřeném spojení (iOS) otevřít znovu a zkusit ještě jednou ---------- */
   var dbp = null;
   function idb() {
     if (!dbp) dbp = new Promise(function (res, rej) {
-      var r = indexedDB.open('artimo-dj', 1);
+      var r;
+      try { r = indexedDB.open('artimo-dj', 1); } catch (e) { dbp = null; return rej(e); }
       r.onupgradeneeded = function () {
         var d = r.result;
         if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
         if (!d.objectStoreNames.contains('files')) d.createObjectStore('files');
       };
-      r.onsuccess = function () { res(r.result); };
-      r.onerror = function () { rej(r.error); };
+      r.onsuccess = function () {
+        var d = r.result;
+        d.onclose = function () { dbp = null; DJ.log('úložiště', 'Prohlížeč zavřel spojení s IndexedDB'); };
+        d.onversionchange = function () { try { d.close(); } catch (e) {} dbp = null; };
+        res(d);
+      };
+      r.onerror = function () { dbp = null; rej(r.error); };
+      r.onblocked = function () { DJ.log('úložiště', 'Otevření IndexedDB čeká (blokováno jiným oknem)'); };
     });
     return dbp;
   }
-  function tx(store, mode, fn) {
+  function tx1(store, mode, fn) {
     return idb().then(function (d) {
       return new Promise(function (res, rej) {
-        var t = d.transaction(store, mode), out;
-        var r = fn(t.objectStore(store));
+        var t;
+        try { t = d.transaction(store, mode); } catch (e) { return rej(e); }
+        var out, r = fn(t.objectStore(store));
         if (r) r.onsuccess = function () { out = r.result; };
         t.oncomplete = function () { res(out); };
         t.onerror = function () { rej(t.error); };
-        t.onabort = function () { rej(t.error); };
+        t.onabort = function () { rej(t.error || new Error('Transakce přerušena')); };
       });
+    });
+  }
+  function tx(store, mode, fn) {
+    return tx1(store, mode, fn).catch(function (e) {
+      DJ.log('úložiště', 'IndexedDB ' + mode + ' ' + store + ': ' + (e && (e.name + ' ' + e.message)) + ' – zkouším znovu', true);
+      dbp = null;
+      return new Promise(function (r) { setTimeout(r, 150); }).then(function () { return tx1(store, mode, fn); });
     });
   }
   DJ.kv = {
@@ -779,12 +884,17 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     },
     /* Záložní režim bez File System Access API (jen do zavření aplikace) */
     useFileList: function (files) {
-      var m = new Map(), root = '';
+      // bere poslední dvě části cesty (podsložka/soubor), ať funguje i výběr nadřazené složky
+      var m = new Map(), root = '', skip = 0, sample = [];
       Array.prototype.forEach.call(files, function (f) {
-        var p = (f.webkitRelativePath || f.name).split('/');
-        if (p.length !== 3) return;
-        root = p[0]; m.set(p[1] + '/' + p[2], f);
+        var rp = f.webkitRelativePath || f.name, p = rp.split('/').filter(Boolean);
+        if (sample.length < 3) sample.push(rp);
+        if (p.length < 3 || /^\./.test(p[p.length - 1])) { skip++; return; }
+        var i = p.length - 3;
+        if (!root || lc(p[i]) === 'artimo_practise') root = p[i];
+        m.set(p[i + 1] + '/' + p[i + 2], f);
       });
+      DJ.log('složka', 'Soubory: ' + files.length + ', použito ' + m.size + ', vynecháno ' + skip + (sample.length ? ' · např. ' + sample.join(' | ') : ''), !m.size);
       this.mem = m; this.handle = null; this.status = 'mem'; this.memRoot = root; this.writable = false;
     },
     supported: function (n) { return !!EXT[ext(n)]; },
@@ -1963,9 +2073,15 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   };
   U.pickFile = function (accept, dir) {
     return new Promise(function (res) {
+      // iOS: vstup musí být v dokumentu, jinak se událost change občas ztratí
       var i = document.createElement('input'); i.type = 'file'; if (accept) i.accept = accept;
       if (dir) { i.webkitdirectory = true; i.multiple = true; }
-      i.onchange = function () { res(i.files); }; i.click();
+      i.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+      document.body.appendChild(i);
+      var done = false, fin = function (v) { if (done) return; done = true; setTimeout(function () { i.remove(); }, 0); res(v); };
+      i.addEventListener('change', function () { if (DJ.log) DJ.log('složka', 'Výběr souborů: ' + (i.files ? i.files.length : 0) + ' položek'); fin(i.files); });
+      i.addEventListener('cancel', function () { if (DJ.log) DJ.log('složka', 'Výběr zrušen'); fin(null); });
+      i.click();
     });
   };
   /* Ikony ovládání (jednotný styl, barva podle textu tlačítka) */
@@ -1979,7 +2095,8 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     stop: '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor" stroke="none"/>',
     swap: '<path d="M4 8.5h14M14.5 5l3.5 3.5-3.5 3.5M20 15.5H6M9.5 12L6 15.5 9.5 19"/>',
     cut: '<path d="M3 7.5h8.5l9.5 9.5"/><path d="M3 17h18" opacity=".35"/>',
-    fs: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'
+    fs: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path stroke-width="1.9" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
   };
   U.ic = function (n) { return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; };
   /* Tlačítko s ikonou: nápověda při najetí myší, v rohu klávesová zkratka (na dotykových zařízeních skrytá) */
@@ -2015,7 +2132,10 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     if (!window.indexedDB || !window.crypto || !crypto.subtle) { main().innerHTML = '<div class="notice err"><b>Nepodporovaný prohlížeč</b>Otevřete aplikaci v aktuálním Chrome nebo Edge.</div>'; return; }
     await DJ.store.useIdb();
     var r = await DJ.settings.load(); if (r.missing) await DJ.settings.save();
+    var sa = window.matchMedia && matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    DJ.log('start', 'Artimo DJ ' + DJ.VERSION + ' · ' + (sa ? 'z plochy' : 'v prohlížeči') + ' · ' + (navigator.onLine ? 'online' : 'offline') + ' · ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120));
     await L.load();
+    DJ.log('start', 'Knihovna: ' + L.status + ', ' + L.index.dances.length + ' tanců' + (L.index.root ? ' (' + L.index.root + ')' : ''));
     await DJ.loud.load();
     E.vol = (DJ.settings.data.volume || 80) / 100;
     await A.loadList();
@@ -2333,7 +2453,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       '<input type="range" min="0" max="100" id="volR" data-act-input="vol"><b id="volV" style="min-width:52px">0 %</b>' +
       '<button class="btn take" data-act="p-auto"' + (E.mode === 'auto' ? ' disabled' : '') + '>PŘEVZÍT AUTOMATEM</button></div>' +
       A.rateRow() +
-      '<label class="check flashck"><input type="checkbox" data-act-change="flash"' + (DJ.settings.data.flash ? ' checked' : '') + '> Bliknout 10 s před koncem</label></div>';
+      '<label class="switch flashck"><input type="checkbox" data-act-change="flash"' + (DJ.settings.data.flash ? ' checked' : '') + '><span class="sl"></span>Bliknout 10 s před koncem</label></div>';
     var up = es.slice(e ? e.n : 0, (e ? e.n : 0) + 5);
     html += '<div class="card"><h2>Pořadí<span class="grow"></span><button class="btn sm" data-act="tab" data-v="editor">Upravit zbývající</button></h2><table class="t">' +
       up.map(function (x) { return '<tr class="' + (x.key === c.key && c.kind !== 'gap' ? 'cur' : '') + '"><td>' + (x.n + 1) + '</td><td><b>' + esc(L.label(x.dance.folder)) + '</b></td><td>' + (x.dance.groups > 1 ? 'skupina ' + (x.g + 1) + '/' + x.dance.groups : '') + '</td><td class="small muted">' + esc(x.round.name) + '</td><td class="track">' + esc(x.ref ? x.ref.name : '—') + '</td></tr>'; }).join('') + '</table></div>';
@@ -2379,31 +2499,33 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   };
 
   /* =================== EDITOR =================== */
+  /* Editor: practise i kola = řádek s názvem + ozubené kolečko, nastavení až pod ním */
+  A.open = { p: {}, r: {} };
+  A.gear = function (act, id, on, tip) { return '<button class="btn gear' + (on ? ' on' : '') + '" data-act="' + act + '" data-id="' + id + '" title="' + tip + '" aria-label="' + tip + '" aria-expanded="' + (on ? 'true' : 'false') + '">' + U.ic('gear') + '</button>'; };
   A.views.editor = function () {
     var p = A.p;
-    var sel = '<select data-act-change="switch"><option value="">— vyberte practise —</option>' + A.list.map(function (x) { return '<option value="' + x.id + '"' + (p && p.id === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>';
-    var html = A.banner() + '<div class="card"><div class="row">' + sel + '<button class="btn primary" data-act="new">Nový practise</button>';
-    if (!p) { main().innerHTML = html + '</div></div>'; return; }
+    var sel = '<select data-act-change="switch" aria-label="Practise"><option value="">— vyberte practise —</option>' + A.list.map(function (x) { return '<option value="' + x.id + '"' + (p && p.id === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>';
+    var po = p && A.open.p[p.id];
+    var html = A.banner() + '<div class="card"><div class="ehead">' + sel + (p ? A.gear('set-p', p.id, po, 'Nastavení practise') : '') + '<button class="btn primary" data-act="new">+ Nový</button></div>';
+    if (!p) { main().innerHTML = html + '</div>'; return; }
     var live = A.live(), es = P.entries(p);
-    html += '<span class="grow"></span><button class="btn sm" data-act="dup" data-id="' + p.id + '">Duplikovat</button><button class="btn sm" data-act="export" data-id="' + p.id + '">JSON</button></div>' +
-      '<div class="row" style="margin-top:12px"><label class="field"><span>Název</span><input type="text" class="short" maxlength="60" data-f="name" value="' + esc(p.name) + '"></label>' +
+    html += '<div class="esub">' + p.rounds.length + (p.rounds.length === 1 ? ' kolo' : p.rounds.length < 5 && p.rounds.length ? ' kola' : ' kol') + ' · ' + es.length + ' vystoupení · ' + fmt(P.totalDur(p)) + (p.note ? ' · ' + esc(p.note) : '') + '</div>';
+    if (po) html += '<div class="eset"><div class="row"><label class="field"><span>Název</span><input type="text" class="short" maxlength="60" data-f="name" value="' + esc(p.name) + '"></label>' +
       '<label class="field"><span>Popis</span><input type="text" class="short" style="width:320px" maxlength="120" data-f="note" value="' + esc(p.note) + '"></label>' +
-      '<label class="field"><span>Pauza mezi koly (s)</span><input type="number" min="0" data-f="betweenRounds" value="' + p.betweenRounds + '"' + (p.waitRounds ? ' disabled' : '') + '></label>' +
-      '<div class="field"><span>Celkem</span><b style="font-size:16px;line-height:36px">' + es.length + ' vystoupení · ' + fmt(P.totalDur(p)) + '</b></div></div>' +
-      '<div class="row opts"><label class="check"><input type="checkbox" data-f="waitRounds"' + (p.waitRounds ? ' checked' : '') + '> Další kolo spustit až mezerníkem</label>' +
-      '<label class="check"><input type="checkbox" data-f="ambient"' + (p.ambient ? ' checked' : '') + (L.ambient().length ? '' : ' disabled') + '> Ambient v pauzách' + (L.ambient().length ? ' <span class="muted">(' + L.ambient().length + ' skladeb)</span>' : ' <span class="muted">(složka _ambient je prázdná)</span>') + '</label></div></div>';
+      '<label class="field"><span>Pauza mezi koly (s)</span><input type="number" min="0" inputmode="numeric" data-f="betweenRounds" value="' + p.betweenRounds + '"' + (p.waitRounds ? ' disabled' : '') + '></label></div>' +
+      '<div class="row opts"><label class="switch"><input type="checkbox" data-f="waitRounds"' + (p.waitRounds ? ' checked' : '') + '><span class="sl"></span>Další kolo spustit až mezerníkem</label>' +
+      '<label class="switch"><input type="checkbox" data-f="ambient"' + (p.ambient ? ' checked' : '') + (L.ambient().length ? '' : ' disabled') + '><span class="sl"></span>Ambient v pauzách' + (L.ambient().length ? ' <span class="muted">(' + L.ambient().length + ')</span>' : ' <span class="muted">(_ambient je prázdná)</span>') + '</label></div>' +
+      '<div class="row"><button class="btn sm" data-act="dup" data-id="' + p.id + '">Duplikovat</button><button class="btn sm" data-act="export" data-id="' + p.id + '">Stáhnout JSON</button></div></div>';
+    html += '</div>';
     if (live) html += '<div class="notice info">Practise právě hraje – měnit lze jen to, co ještě nezaznělo.</div>';
     if (es.length && A.chk[p.id] && A.chk[p.id].sig.indexOf(p.id + '|' + p.updatedAt) === 0 && A.chk[p.id].problems.length) html += A.checkHtml(p).replace(/<div class="notice info chk">[\s\S]*$/, '');
     var dances = L.dances();
     p.rounds.forEach(function (r, ri) {
       var rk = es.filter(function (e) { return e.ri === ri; }), lk = function (k) { return E.isLocked(k); };
       var anyLocked = live && rk.some(function (e) { return lk(e.key); }), allLocked = anyLocked && rk.every(function (e) { return lk(e.key); }) && !(E.cur && rk.some(function (e) { return e.key === E.cur.key; }));
-      html += '<div class="card round' + (allLocked ? ' locked' : '') + '"><div class="row"><span class="num">' + (ri + 1) + '</span><input type="text" class="short rname" data-f="r:' + r.id + ':name" value="' + esc(r.name) + '">' +
-        '<div class="seg"><button data-act="mode" data-r="' + r.id + '" data-m="random" class="' + (r.mode === 'random' ? 'on' : '') + '">Náhodně</button><button data-act="mode" data-r="' + r.id + '" data-m="manual" class="' + (r.mode === 'manual' ? 'on' : '') + '">Ručně</button></div>' +
-        (r.mode === 'random' ? '<button class="btn sm" data-act="shuffle" data-r="' + r.id + '"' + (r.dances.length ? '' : ' disabled') + '>⟳ Zamíchat skladby</button>' : '<button class="btn sm primary" data-act="manual" data-r="' + r.id + '"' + (r.dances.length ? '' : ' disabled') + '>Vybrat skladby</button>') +
-        '<span class="grow"></span><span class="small muted">' + P.roundCount(r) + ' vystoupení · ' + fmt(P.roundDur(r)) + '</span>' +
-        '<button class="btn sm ghost" data-act="r-up" data-r="' + r.id + '"' + (ri === 0 || anyLocked ? ' disabled' : '') + '>↑</button><button class="btn sm ghost" data-act="r-down" data-r="' + r.id + '"' + (ri === p.rounds.length - 1 || anyLocked ? ' disabled' : '') + '>↓</button>' +
-        '<button class="btn sm" data-act="r-dup" data-r="' + r.id + '">Duplikovat</button><button class="btn sm danger" data-act="r-del" data-r="' + r.id + '"' + (anyLocked ? ' disabled' : '') + '>Odebrat</button></div>';
+      var ro = A.open.r[r.id];
+      html += '<div class="card round' + (allLocked ? ' locked' : '') + '" data-rid="' + r.id + '"><div class="ehead"><span class="num">' + (ri + 1) + '</span><span class="ttl">' + esc(r.name) + '</span>' + A.gear('set-r', r.id, ro, 'Nastavení kola') + '</div>' +
+        '<div class="esub">' + P.roundCount(r) + ' vystoupení · ' + fmt(P.roundDur(r)) + ' · ' + (r.mode === 'random' ? 'náhodně' : 'ručně') + ' · ' + (r.timing.echo ? 'dozvuk' : 'bez dozvuku') + (r.waitNext ? ' · tance mezerníkem' : '') + '</div>';
       if (!allLocked) html += '<div class="bubbles">' + (dances.length ? dances.map(function (d) { return '<button class="bub" data-act="d-add" data-r="' + r.id + '" data-f="' + esc(d.folder) + '"' + (d.count ? '' : ' disabled') + '>+ ' + esc(L.label(d.folder)) + '</button>'; }).join('') : '<span class="small muted">Nejdřív vyberte složku s hudbou v Nastavení.</span>') + '</div>';
       html += '<div class="tiles">' + (r.dances.length ? '' : '<div class="empty small" style="padding:14px">Klikáním na bubliny výše sestavte pořadí tanců.</div>') + r.dances.map(function (d, di) {
         var dk = rk.filter(function (e) { return e.di === di; }), nl = dk.filter(function (e) { return lk(e.key); }).length;
@@ -2418,11 +2540,19 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
           (r.mode === 'random' && !nl ? '<button data-act="d-shuffle" data-r="' + r.id + '" data-d="' + d.uid + '" title="Jiná náhodná skladba">⟳</button>' : '') +
           '<button data-act="d-del" data-r="' + r.id + '" data-d="' + d.uid + '"' + (nl ? ' disabled' : '') + ' title="Odebrat">✕</button></div></div>';
       }).join('') + '</div>';
-      html += '<div class="timing">' + '<label class="field echo"><span>&nbsp;</span><label class="check"><input type="checkbox" data-f="r:' + r.id + ':echo"' + (r.timing.echo ? ' checked' : '') + (allLocked ? ' disabled' : '') + '> Dozvuk</label></label>' +
+      if (ro) {
+        html += '<div class="eset"><div class="row"><label class="field"><span>Název kola</span><input type="text" class="short rname" data-f="r:' + r.id + ':name" value="' + esc(r.name) + '"></label>' +
+          '<div class="field"><span>Skladby</span><div class="row" style="gap:8px"><div class="seg"><button data-act="mode" data-r="' + r.id + '" data-m="random" class="' + (r.mode === 'random' ? 'on' : '') + '">Náhodně</button><button data-act="mode" data-r="' + r.id + '" data-m="manual" class="' + (r.mode === 'manual' ? 'on' : '') + '">Ručně</button></div>' +
+          (r.mode === 'random' ? '<button class="btn sm" data-act="shuffle" data-r="' + r.id + '"' + (r.dances.length ? '' : ' disabled') + '>⟳ Zamíchat</button>' : '<button class="btn sm primary" data-act="manual" data-r="' + r.id + '"' + (r.dances.length ? '' : ' disabled') + '>Vybrat skladby</button>') + '</div></div></div>';
+        html += '<div class="timing">' + '<label class="field echo"><span>&nbsp;</span><label class="switch"><input type="checkbox" data-f="r:' + r.id + ':echo"' + (r.timing.echo ? ' checked' : '') + (allLocked ? ' disabled' : '') + '><span class="sl"></span>Dozvuk</label></label>' +
         P.TK.map(function (k) { var off = !r.timing.echo && P.ECHO_ONLY[k]; return '<label class="field' + (off ? ' off' : '') + '"><span>' + TL[k] + '</span><input type="number" min="0"' + (P.PCT[k] ? ' max="100"' : '') + ' data-f="r:' + r.id + ':' + k + '" value="' + r.timing[k] + '"' + (allLocked || off || (k === 'pause' && r.waitNext) ? ' disabled' : '') + '></label>'; }).join('') +
-        '<label class="field"><span>&nbsp;</span><label class="check"><input type="checkbox" data-f="r:' + r.id + ':waitNext"' + (r.waitNext ? ' checked' : '') + (allLocked ? ' disabled' : '') + '> Další tanec až mezerníkem</label></label>' +
+        '<label class="field"><span>&nbsp;</span><label class="switch"><input type="checkbox" data-f="r:' + r.id + ':waitNext"' + (r.waitNext ? ' checked' : '') + (allLocked ? ' disabled' : '') + '><span class="sl"></span>Další tanec až mezerníkem</label></label>' +
         '<div class="field"><span>Jedno vystoupení</span><b style="line-height:36px">' + fmt(P.itemDur(r.timing)) + '</b></div></div>' +
-        (r.dances.length ? A.roundSvg(r, { h: 80 }) : '') + '</div>';
+        (r.dances.length ? A.roundSvg(r, { h: 80 }) : '') +
+          '<div class="row"><button class="btn sm ghost" data-act="r-up" data-r="' + r.id + '"' + (ri === 0 || anyLocked ? ' disabled' : '') + '>↑ Výš</button><button class="btn sm ghost" data-act="r-down" data-r="' + r.id + '"' + (ri === p.rounds.length - 1 || anyLocked ? ' disabled' : '') + '>↓ Níž</button>' +
+          '<span class="grow"></span><button class="btn sm" data-act="r-dup" data-r="' + r.id + '">Duplikovat</button><button class="btn sm danger" data-act="r-del" data-r="' + r.id + '"' + (anyLocked ? ' disabled' : '') + '>Odebrat</button></div></div>';
+      }
+      html += '</div>';
     });
     html += '<div class="row"><button class="btn primary" data-act="r-add">+ Přidat kolo</button></div>';
     main().innerHTML = html;
@@ -2459,6 +2589,19 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     if (dup) U.toast('Pozor: ' + dup + '× je vybraná skladba, která v practise už hraje.', 'err', 6000);
   };
 
+  /* ----- Log (Nastavení, sbalený) ----- */
+  A.logOpen = false;
+  A.logCard = function () {
+    var all = DJ.log.all(), errs = all.filter(function (r) { return r.e; }).length;
+    var h = '<div class="card"><div class="ehead"><span class="num">7</span><span class="ttl">Log</span><span class="sum">' + all.length + ' záznamů' + (errs ? ' · <b style="color:var(--danger)">' + errs + ' chyb</b>' : '') + '</span>' + A.gear('log-toggle', 'log', A.logOpen, 'Zobrazit log') + '</div>';
+    if (A.logOpen) h += '<div class="logbox" id="logbox">' + (all.length ? all.slice().reverse().map(function (r) { return '<div' + (r.e ? ' class="e"' : '') + '>' + esc(r.t) + ' · <span class="a">' + esc(r.a) + '</span> · ' + esc(r.m) + '</div>'; }).join('') : 'Zatím nic.') + '</div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn sm" data-act="log-copy">Kopírovat</button><button class="btn sm ghost" data-act="log-clear">Vymazat</button><span class="muted small">Nejnovější nahoře. Při potížích log zkopírujte a pošlete.</span></div>';
+    return h + '</div>';
+  };
+  DJ.onLog = function () { if (A.view === 'settings' && A.logOpen && !(document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName))) { clearTimeout(A._logT); A._logT = setTimeout(function () { var b = U.$('#logbox'); if (b) A.render(); }, 300); } };
+  window.addEventListener('online', function () { DJ.log('síť', 'online'); });
+  window.addEventListener('offline', function () { DJ.log('síť', 'offline'); });
+
   /* =================== NASTAVENÍ =================== */
   A.views.settings = function () {
     var S = DJ.settings.data, ix = L.index;
@@ -2470,7 +2613,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
       (ix.root ? '<div class="row pstat"><span class="chip">_practise</span>' + (L.writable ? '<span class="chip ok">practise se ukládají do složky</span>' : (L.mem ? '<span class="chip info">jen čtení – změny zůstanou v tomto zařízení</span>' : '<span class="chip warn">zápis do složky není povolen</span><button class="btn sm primary" data-act="regrant">Povolit ukládání do složky</button>')) + (A.folderCount != null ? '<span class="muted small">' + A.folderCount + ' practise ve složce</span>' : '') + '</div>' : '') +
       (ix.dances.length ? '<div class="dgrid">' + ix.dances.map(function (d) { return '<div class="dcard' + (d.count ? '' : ' bad') + '"><b>' + esc(L.label(d.folder)) + '</b><span>' + d.count + ' skladeb</span></div>'; }).join('') + '</div>' : '') + '</div>';
     html += '<div class="card"><h2><span class="num">2</span>Výchozí hodnoty</h2><div class="timing">' +
-      '<label class="field echo"><span>&nbsp;</span><label class="check"><input type="checkbox" data-s="echo"' + (S.timing.echo ? ' checked' : '') + '> Dozvuk</label></label>' +
+      '<label class="field echo"><span>&nbsp;</span><label class="switch"><input type="checkbox" data-s="echo"' + (S.timing.echo ? ' checked' : '') + '><span class="sl"></span>Dozvuk</label></label>' +
       P.TK.map(function (k) { var off = !S.timing.echo && P.ECHO_ONLY[k]; return '<label class="field' + (off ? ' off' : '') + '"><span>' + TL[k] + '</span><input type="number" min="0"' + (P.PCT[k] ? ' max="100"' : '') + ' data-s="' + k + '" value="' + S.timing[k] + '"' + (off ? ' disabled' : '') + '></label>'; }).join('') +
       '<label class="field"><span>Pauza mezi koly (s)</span><input type="number" min="0" data-s="betweenRounds" value="' + S.betweenRounds + '"></label>' +
       '<label class="field"><span>Hlasitost (%)</span><input type="number" min="0" max="100" data-s="volume" value="' + S.volume + '"></label></div>' +
@@ -2486,14 +2629,15 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     }).join('') + '</div></div>';
     var lo = DJ.loud, miss = L.available() ? lo.missing().length : 0, all = lo.all().length;
     html += '<div class="card"><h2><span class="num">5</span>Přehrávání</h2><div class="row opts">' +
-      '<label class="check"><input type="checkbox" data-s="normalize"' + (S.normalize ? ' checked' : '') + '> Srovnat hlasitost skladeb</label>' +
+      '<label class="switch"><input type="checkbox" data-s="normalize"' + (S.normalize ? ' checked' : '') + '><span class="sl"></span>Srovnat hlasitost skladeb</label>' +
       '<span class="muted small">' + (!S.normalize ? 'vypnuto' : lo.busy ? 'měřím ' + lo.done + ' / ' + lo.total : (all ? (all - miss) + ' z ' + all + ' skladeb změřeno' + (miss && !L.available() ? '' : '') : 'žádné skladby')) + '</span>' +
       (S.normalize && miss && !lo.busy && L.available() ? '<button class="btn sm" data-act="loud-run">Změřit ' + miss + ' skladeb</button>' : '') +
       (S.normalize && all - miss > 0 && !lo.busy ? '<button class="btn sm ghost" data-act="loud-reset">Změřit znovu vše</button>' : '') + '</div>' +
-      '<div class="row opts"><label class="check"><input type="checkbox" data-s="flash"' + (S.flash ? ' checked' : '') + '> Bliknout obrazovkou 10 s před koncem tance</label></div>' +
+      '<div class="row opts"><label class="switch"><input type="checkbox" data-s="flash"' + (S.flash ? ' checked' : '') + '><span class="sl"></span>Bliknout obrazovkou 10 s před koncem tance</label></div>' +
       '<div class="timing" style="margin-top:10px"><label class="field"><span>Prolnutí skladeb na Startu (s)</span><input type="number" min="0.5" max="15" step="0.5" data-s="xfade" value="' + S.xfade + '"></label></div></div>';
     html += '<div class="card"><h2><span class="num">6</span>Export a import</h2><div class="row">' + (A.list.length ? '<select id="expSel">' + A.list.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join('') + '</select>' +
       '<button class="btn" data-act="export-sel">Stáhnout JSON</button><span style="width:20px"></span>' : '') + '<button class="btn" data-act="import">Načíst JSON</button></div></div>';
+    html += A.logCard();
     main().innerHTML = html;
   };
 
@@ -2508,14 +2652,33 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     A.touch(); A.render();
   }
   var acts = {};
+  acts['log-toggle'] = function () { A.logOpen = !A.logOpen; A.render(); };
+  acts['log-clear'] = function () { DJ.log.clear(); A.render(); };
+  acts['log-copy'] = async function () {
+    var t = 'Artimo DJ ' + DJ.VERSION + '\n' + DJ.log.text();
+    try { await navigator.clipboard.writeText(t); U.toast('Log zkopírován.', 'ok'); }
+    catch (e) { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); U.toast('Log zkopírován.', 'ok'); } catch (e2) { U.toast('Kopírování se nepodařilo.', 'err'); } ta.remove(); }
+  };
   acts.tab = async function (b) { if (A.view === 'editor') await A.flush(); A.show(b.dataset.v); };
   acts.regrant = async function () { if (await L.regrant()) { U.toast(L.writable ? 'Přístup ke složce povolen.' : 'Povoleno jen čtení – practise se budou ukládat jen v tomto zařízení.', L.writable ? 'ok' : 'err'); await A.syncFolder(true); } else U.toast('Přístup nebyl povolen.', 'err'); A.render(); };
-  acts.pick = async function () { try { await L.pick(); } catch (e) { return; } await acts.rescan(); };
-  acts['pick-mem'] = async function () { var fl = await U.pickFile('', true); if (!fl || !fl.length) return; L.useFileList(fl); await acts.rescan(); };
+  acts.pick = async function () { try { await L.pick(); DJ.log('složka', 'Vybrána složka ' + L.handle.name + (L.writable ? ' (zápis povolen)' : ' (jen čtení)')); } catch (e) { DJ.log('složka', 'Výběr složky: ' + (e.name || '') + ' ' + e.message, e.name !== 'AbortError'); return; } await acts.rescan(); };
+  acts['pick-mem'] = async function () {
+    DJ.log('složka', 'Otevírám výběr složky (iPhone/iPad)');
+    var fl = await U.pickFile('', true);
+    if (!fl || !fl.length) { if (fl) DJ.log('složka', 'Výběr nevrátil žádné soubory', true); return; }
+    L.useFileList(fl);
+    if (!L.mem.size) { U.toast('Ve vybrané složce nejsou podsložky s hudbou. Vyberte složku artimo_practise.', 'err', 7000); return; }
+    await acts.rescan();
+  };
   acts.rescan = async function () {
-    var done = U.busy('Načítám hudbu', 'Načteno <b id="scn">0</b> skladeb');
-    try { await L.scan(function (n) { var e = U.$('#scn'); if (e) e.textContent = n; }); U.toast('Načteno ' + L.index.dances.length + ' tanců a ' + L.index.tracks.length + ' skladeb.', 'ok'); }
-    catch (e) { U.toast('Načtení selhalo: ' + e.message, 'err', 8000); }
+    var done = U.busy('Načítám hudbu', 'Načteno <b id="scn">0</b> skladeb'), t0 = Date.now();
+    DJ.log('složka', 'Načítám ' + (L.mem ? 'vybrané soubory (' + L.mem.size + ')' : 'složku ' + (L.handle ? L.handle.name : '?')) + (navigator.onLine ? '' : ' · offline'));
+    try {
+      await L.scan(function (n) { var e = U.$('#scn'); if (e) e.textContent = n; });
+      DJ.log('složka', 'Hotovo za ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s: ' + L.index.dances.length + ' tanců, ' + L.index.tracks.length + ' skladeb, ambient ' + L.ambient().length);
+      U.toast('Načteno ' + L.index.dances.length + ' tanců a ' + L.index.tracks.length + ' skladeb.', 'ok');
+    }
+    catch (e) { DJ.log('složka', 'Načtení selhalo: ' + (e.name || '') + ' ' + e.message, true); U.toast('Načtení selhalo: ' + e.message + ' – podrobnosti v Nastavení → Log.', 'err', 8000); }
     done();
     DJ.loud._target = null;
     await A.syncFolder(false);
@@ -2527,7 +2690,9 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     if (!(await U.confirm('Změřit znovu', 'Změřit hlasitost všech skladeb znovu? Trvá to asi minutu na každých 50 skladeb.', 'Změřit'))) return;
     DJ.loud.data = {}; DJ.loud._target = null; await DJ.loud.save(); E.renorm(); A.loudRun(); A.render();
   };
-  acts['new'] = async function () { await A.flush(); var p = P.newPractise(); await A.add(p); A.p = p; A.save.state = 'saved'; A.show('editor'); };
+  acts['new'] = async function () { await A.flush(); var p = P.newPractise(); await A.add(p); A.p = p; A.open.p[p.id] = true; A.save.state = 'saved'; A.show('editor'); };
+  acts['set-p'] = function (b) { var id = b.dataset.id; A.open.p[id] = !A.open.p[id]; A.render(); };
+  acts['set-r'] = function (b) { var id = b.dataset.id; A.open.r[id] = !A.open.r[id]; A.render(); };
   acts.edit = async function (b) { await A.flush(); A.p = A.byId(b.dataset.id); A.save.state = 'saved'; A.show('editor'); };
   acts.dup = async function (b) {
     await A.flush();
@@ -2617,7 +2782,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
   acts.fs = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); };
 
   /* editor */
-  acts['r-add'] = function () { var r = P.newRound('Kolo ' + (A.p.rounds.length + 1)); A.p.rounds.push(r); A.touch(); A.render(); };
+  acts['r-add'] = function () { var r = P.newRound('Kolo ' + (A.p.rounds.length + 1)); A.p.rounds.push(r); A.open.r[r.id] = true; A.touch(); A.render(); };
   acts['r-del'] = async function (b) { var r = R(b.dataset.r); if (r.dances.length && !(await U.confirm('Odebrat kolo', 'Odebrat kolo <b>' + esc(r.name) + '</b>?', 'Odebrat', true))) return; A.p.rounds.splice(A.p.rounds.indexOf(r), 1); A.touch(); A.render(); };
   acts['r-up'] = function (b) { var i = A.p.rounds.indexOf(R(b.dataset.r)); move(A.p.rounds, i, i - 1); A.touch(); A.render(); };
   acts['r-down'] = function (b) { var i = A.p.rounds.indexOf(R(b.dataset.r)); move(A.p.rounds, i, i + 1); A.touch(); A.render(); };
@@ -2644,7 +2809,8 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     // klepnutí = jediná chvíle, kdy iOS dovolí odemknout přehrávače → hned, synchronně
     if (b.dataset.act === 'play' || /^[pf]-/.test(b.dataset.act) || E.running() || F.playing()) E.unlock();
     ev.preventDefault();
-    Promise.resolve(f(b)).catch(function (e) { console.error(e); U.toast('Chyba: ' + (e.message || e), 'err', 7000); });
+    if (ev.detail > 0 && b.blur) b.blur();   // po klepnutí prstem/myší nenechat tlačítko „zamáčknuté“
+    Promise.resolve(f(b)).catch(function (e) { console.error(e); DJ.log('akce', b.dataset.act + ': ' + (e.message || e), true); U.toast('Chyba: ' + (e.message || e), 'err', 7000); });
   });
   document.addEventListener('input', function (ev) {
     var t = ev.target;
@@ -2692,6 +2858,7 @@ button,.bub,.seg button,label.check{touch-action:manipulation;-webkit-tap-highli
     }
     A.touch();
     if (rerender && t.type !== 'text') A.render();
+    if (f[0] === 'r' && f[2] === 'name') { var tt = U.$('.round[data-rid="' + f[1] + '"] .ehead .ttl'); if (tt) tt.textContent = v; }
     if (f[0] === 'name') { A.renderHeader(); var op = U.$('select[data-act-change=switch] option[value="' + p.id + '"]'); if (op) op.textContent = p.name; }
   }
 
