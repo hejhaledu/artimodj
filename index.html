@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Artimo DJ v3.6 – sestaveno 30. 11. 2026 – Martin Hejhal. Jeden soubor, offline. Řídí se claude/frontend-pravidla.md. -->
+<!-- Artimo DJ v3.6.2 – sestaveno 30. 11. 2026 – Martin Hejhal. Jeden soubor, offline. Řídí se claude/frontend-pravidla.md. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -570,8 +570,20 @@ label.switch:has(input:disabled){cursor:not-allowed;color:var(--muted)}
 .timing > .field:has(> label.switch) > span{display:none}
 @media (pointer:coarse),(hover:none){ .btn.ic .kb,.fd .kb,.kbdhint{display:none !important} }
 
+/* ===== v3.6.2 – telefon: patička nad spodní lištou, hlavička mimo rozmazaný horní okraj ===== */
+html{height:auto}
+body{height:auto;min-height:100dvh}
+@media (max-width:760px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  footer.sig{padding-bottom:12px}
+}
+/* aplikace z plochy: iOS rozmazává horní okraj obrazovky → hlavička níž, nad ní jen plná barva */
+@media (display-mode: standalone){
+  header.top{padding-top:calc(env(safe-area-inset-top) + 22px)}
+}
+
 </style>
-<script>window.DJ = { VERSION: 'v3.6', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
+<script>window.DJ = { VERSION: 'v3.6.2', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
 </head>
 <body>
 <header class="top hidden" id="hdr">
@@ -619,12 +631,14 @@ label.switch:has(input:disabled){cursor:not-allowed;color:var(--muted)}
         if (!d.objectStoreNames.contains('files')) d.createObjectStore('files');
       };
       r.onsuccess = function () {
+        clearTimeout(to);
         var d = r.result;
         d.onclose = function () { dbp = null; DJ.log('úložiště', 'Prohlížeč zavřel spojení s IndexedDB'); };
         d.onversionchange = function () { try { d.close(); } catch (e) {} dbp = null; };
         res(d);
       };
-      r.onerror = function () { dbp = null; rej(r.error); };
+      r.onerror = function () { clearTimeout(to); dbp = null; rej(r.error); };
+      var to = setTimeout(function () { DJ.log('úložiště', 'IndexedDB se neotevřela do 5 s', true); dbp = null; rej(new Error('Úložiště prohlížeče neodpovídá')); }, 5000);
       r.onblocked = function () { DJ.log('úložiště', 'Otevření IndexedDB čeká (blokováno jiným oknem)'); };
     });
     return dbp;
@@ -2127,22 +2141,48 @@ label.switch:has(input:disabled){cursor:not-allowed;color:var(--muted)}
   var TL = { main: 'Hraje (s)', fadeDown: 'Zeslabení (s)', downLevel: 'Útlum na (%)', hold: 'Držet útlum (s)', fadeUp: 'Zesílení (s)', upLevel: 'Dozvuk na (%)', up: 'Dozvuk (s)', fadeOut: 'Doznění (s)', pause: 'Pauza mezi tanci (s)' };
 
   /* =================== START =================== */
+  /* Spuštění: každý krok do logu; nekritické kroky nesmí start zastavit; při chybě nebo zaseknutí
+     se místo „Načítám“ ukáže, kde se to zastavilo, a log */
+  A.step = function (s) { A._step = s; DJ.log('start', s); };
+  A.safe = async function (name, fn) {
+    try { return await fn(); } catch (e) { DJ.log('start', name + ' selhalo: ' + (e && (e.name + ' ' + e.message)), true); return null; }
+  };
   A.boot = async function () {
     U.$('#ver').textContent = DJ.VERSION;
-    if (!window.indexedDB || !window.crypto || !crypto.subtle) { main().innerHTML = '<div class="notice err"><b>Nepodporovaný prohlížeč</b>Otevřete aplikaci v aktuálním Chrome nebo Edge.</div>'; return; }
-    await DJ.store.useIdb();
-    var r = await DJ.settings.load(); if (r.missing) await DJ.settings.save();
+    if (!window.indexedDB || !window.crypto || !crypto.subtle) { main().innerHTML = '<div class="notice err"><b>Nepodporovaný prohlížeč</b>Otevřete aplikaci v aktuálním Chrome, Edge nebo Safari.</div>'; return; }
     var sa = window.matchMedia && matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     DJ.log('start', 'Artimo DJ ' + DJ.VERSION + ' · ' + (sa ? 'z plochy' : 'v prohlížeči') + ' · ' + (navigator.onLine ? 'online' : 'offline') + ' · ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120));
-    await L.load();
-    DJ.log('start', 'Knihovna: ' + L.status + ', ' + L.index.dances.length + ' tanců' + (L.index.root ? ' (' + L.index.root + ')' : ''));
-    await DJ.loud.load();
+    A.step('Úložiště prohlížeče');
+    await DJ.store.useIdb();
+    A.step('Nastavení');
+    var r = await DJ.settings.load(); if (r.missing) await DJ.settings.save();
+    A.step('Knihovna');
+    await A.safe('Knihovna', function () { return L.load(); });
+    DJ.log('start', 'Knihovna: ' + L.status + ', ' + (L.index ? L.index.dances.length : 0) + ' tanců' + (L.index && L.index.root ? ' (' + L.index.root + ')' : ''));
+    A.step('Hlasitosti');
+    await A.safe('Hlasitosti', function () { return DJ.loud.load(); });
     E.vol = (DJ.settings.data.volume || 80) / 100;
+    A.step('Seznam practise');
     await A.loadList();
     A.ready = true;
-    if (L.status === 'ok') await A.syncFolder(true);
-    A.show(L.index.dances.length ? 'start' : 'settings');
+    if (L.status === 'ok') { A.step('Practise ve složce'); await A.safe('Practise ve složce', function () { return A.syncFolder(true); }); }
+    A.step('Hotovo');
+    A.show(L.index && L.index.dances.length ? 'start' : 'settings');
     A.loudRun();
+  };
+  A.bootFail = function (msg) {
+    if (A.view && A._shown) return;
+    main().innerHTML = '<div class="notice err"><b>Aplikace se nespustila</b>' + esc(msg) + '</div>' +
+      '<div class="card"><div class="row"><button class="btn primary" data-act="reload">Zkusit znovu</button><button class="btn" data-act="log-copy">Kopírovat log</button></div>' +
+      '<div class="logbox">' + DJ.log.all().slice().reverse().map(function (r) { return '<div' + (r.e ? ' class="e"' : '') + '>' + esc(r.t) + ' · ' + esc(r.a) + ' · ' + esc(r.m) + '</div>'; }).join('') + '</div></div>';
+  };
+  A.bootSafe = function () {
+    var wd = setTimeout(function () { if (!A._shown) { DJ.log('start', 'Zaseknuto v kroku: ' + A._step, true); A.bootFail('Spuštění se zaseklo v kroku „' + A._step + '“. Zkuste stránku obnovit, případně zavřete ostatní okna s Artimo DJ. Log níže prosím zkopírujte a pošlete.'); } }, 10000);
+    A.boot().then(function () { clearTimeout(wd); }, function (e) {
+      clearTimeout(wd);
+      DJ.log('start', 'Chyba při spuštění (krok ' + A._step + '): ' + (e && (e.name + ' ' + e.message)), true);
+      A.bootFail('Chyba v kroku „' + A._step + '“: ' + (e && e.message || e));
+    });
   };
   /* Srovnání hlasitosti na pozadí (měří jen nové skladby) */
   A.loudRun = function () {
@@ -2161,7 +2201,7 @@ label.switch:has(input:disabled){cursor:not-allowed;color:var(--muted)}
   };
   A.byId = function (id) { return A.list.filter(function (p) { return p.id === id; })[0] || null; };
 
-  A.show = function (v) { A.view = v; U.disarm(); A.render(); };
+  A.show = function (v) { A.view = v; A._shown = true; U.disarm(); A.render(); };
   A.render = function () {
     document.body.classList.toggle('fs', !!document.fullscreenElement && A.view === 'practise');
     A.renderHeader();
@@ -2652,6 +2692,7 @@ label.switch:has(input:disabled){cursor:not-allowed;color:var(--muted)}
     A.touch(); A.render();
   }
   var acts = {};
+  acts.reload = function () { location.reload(); };
   acts['log-toggle'] = function () { A.logOpen = !A.logOpen; A.render(); };
   acts['log-clear'] = function () { DJ.log.clear(); A.render(); };
   acts['log-copy'] = async function () {
@@ -2950,7 +2991,7 @@ label.switch:has(input:disabled){cursor:not-allowed;color:var(--muted)}
     var h = E.state + (E.cur && E.cur.key) + '|' + F.state + F.folder;
     if (h !== lastHdr) { lastHdr = h; A.renderHeader(); A.wake(); if (A.view === 'editor' && !(document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) && !U.modalOpen) A.render(); }
   });
-  document.addEventListener('DOMContentLoaded', A.boot);
+  document.addEventListener('DOMContentLoaded', A.bootSafe);
 })();
 
 
