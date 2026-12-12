@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Artimo DJ v4.0 – sestaveno 11. 12. 2026 – Martin Hejhal. Jeden soubor, offline. Řídí se claude/frontend-pravidla.md. -->
+<!-- Artimo DJ v4.0.1 – sestaveno 12. 12. 2026 – Martin Hejhal. Jeden soubor, offline. Řídí se claude/frontend-pravidla.md. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -624,9 +624,12 @@ body{height:auto;min-height:100dvh}
   .stage .phase{padding:2px 9px}
   .stage .phnext{font-size:11.5px}
 }
+.mode.amb{background:rgba(87,214,141,.16);color:#7BE3A8}
+.mode.spec{background:rgba(182,147,255,.18);color:#C9B3FF}
+.mode.off{background:#1C1F4A;color:#8487A8}
 
 </style>
-<script>window.DJ = { VERSION: 'v4.0', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
+<script>window.DJ = { VERSION: 'v4.0.1', LOGO: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAoCAYAAACIC2hQAAADYUlEQVR4Xu2YTYhWVRjHf2PqqJRCQVpalBJuQgkyRRQkhRkqITctatlOmMVs3KjQLjIqmI3RIiJIBUt3gYEoKYLlIpCUFApLwr4GUlT8qL/8L8+t6+u99z33vtfFwPzg8r7zzvn4n+c8H+fcIUkPMAWYMQU0ZkwL7ZopY9GZHa18GFgICPgNuNli3AeBFcALwKPA4Xg68VEv9FXgJ+AccB44C2wCZiWI9Y7OBV4HTgNH4u9d8f1/nJ5aPnMkvaVqxiXNqhl7rqQtkk7FEBckvSxlv9+jqa1QC1hTIzJnRYlY931E0kSh/6+Snqpb2CA+OpqwtevCFXK81fblz4HV8eMlYCNwMXy8lEGELksQujRy9b/x+QTwJbA8+v4J2WIu1Ik0bYXaMrZEP9zGIo0teQx4vNBpHPi5n8hBKpMn/6qfSuBEtJkDfNgj8hPgYGEh9bSMeEelo/NQTUB9LGm2lGWHt3vaTUpaLGlm6vyDCLXYBZJ2SrpdEPK3pDFJ80LIhpLFvFuVhqqED/U55s0G5kFWeeyXrjhXgRvhV0OQPd7aZ4FbwJn4dJVy36PAc4V9tdssAf5I8c2csmB6Bngjqouj05UjPxN4Eou1mEPA3kgr/u3bGNQC80Dd2iPSfARMNhGZUWLq9ZLek7JKkcIPkj6QtDr8Mfe7hZIulgww2sQ3c31VPjoc/ucyeCVFbfBpVBgHWplv3pD0ZJdC85XYOi5tdv5UHEzbJD0Utfx6oePpPvW/MphSot5inWZeqtjKKg6E9VZJuhSN3klNR73tUoTmnXyYeFrKfDKVc5Iei12xz4+0FdovPfXi6H8Y2AO8eM9/y/E5czNkZ4PvIavvjWkq1DhvOj9+DaxMnPEUMAJcbpyWgjZ3JufJa8BrMXEKzwM7gdbvENpYNMeWXRuVx99TcPtvUhqW+VxbbNmTwPsNBtgPzG/Q/j/abH2R28AE8Ffi5Ishuxk0nrdxhxJ8OH4zUagZi4BsRBdC/wGOAz8mzuwMkB9ckulCqLkCfJYwq9vsSD7VFxgk6u8aB1gE/FIjdhuwG7he06aSrizqrfw9Lm+9uDK9EkHXSqTpSqix2C8KKi1qe9zffch2hmhN2+tyGRb6Xbwz2he31NqXCk3oykfvO11u/X1lWmjXTBmL3gGyc2g3K3QoGgAAAABJRU5ErkJggg==' };</script>
 </head>
 <body>
 <header class="top hidden" id="hdr">
@@ -1889,6 +1892,16 @@ body{height:auto;min-height:100dvh}
       pts.forEach(function (pt) { if (pt[0] > from) g.linearRampToValueAtTime(v * pt[1], t0 + pt[0]); });
     },
     currentGain: function () { return this.gain ? this.gain.gain.value : this.vol; },
+    /* skutečně slyšená hlasitost a její zdroj (pro ukazatel) */
+    audible: function () {
+      var d = this.gain && this.audio && !this.audio.paused && !(this.ctx && this.ctx.state !== 'running') ? this.gain.gain.value : 0;
+      var am = this.ambGain && this.ambActive && this.amb && !this.amb.paused ? this.ambGain.gain.value : 0;
+      var sp = this.specGain && this.spec ? this.specGain.gain.value : 0;
+      if (d > 0.005 && d >= am && d >= sp) return { src: 'dance', v: d };
+      if (sp > 0.005 && sp >= am) return { src: 'spec', v: sp };
+      if (am > 0.005) return { src: 'amb', v: am };
+      return { src: 'off', v: 0 };
+    },
 
     /* ---------- Položky ---------- */
     entryByKey: function (k) { return P().entries(this.p).filter(function (e) { return e.key === k; })[0] || null; },
@@ -2688,7 +2701,7 @@ body{height:auto;min-height:100dvh}
     if (c.kind === 'gap' && !c.wait) ctl += '<button class="btn lg ext" data-act="p-ext" data-s="10">+10 s</button><button class="btn lg ext" data-act="p-ext" data-s="30">+30 s</button>';
     ctl += (canFs ? U.ibtn('fs', 'fs', 'Celá obrazovka', 'F', { cls: 'fsb' }) : '') + U.ibtn('p-stop', 'stop', 'Stop – ukončit practise', '', { cls: 'danger' });
     html += '<div class="card ctlcard" style="margin-top:14px">' + (c.wait ? '<button class="btn primary go" data-act="p-go">SPUSTIT ' + esc(e ? L.label(e.dance.folder).toUpperCase() : 'DALŠÍ') + '</button>' : '') + '<div class="controls">' + ctl + '</div>' +
-      '<div class="vol" style="margin-top:16px"><span class="mode ' + (E.mode === 'auto' ? 'auto' : 'man') + '">' + (E.mode === 'auto' ? 'AUTO' : 'MANUÁL') + '</span>' +
+      '<div class="vol" style="margin-top:16px"><span id="volM" class="mode ' + (E.mode === 'auto' ? 'auto' : 'man') + '">' + (E.mode === 'auto' ? 'AUTO' : 'MANUÁL') + '</span>' +
       '<input type="range" min="0" max="100" id="volR" data-act-input="vol"><b id="volV" style="min-width:52px">0 %</b>' +
       '<button class="btn take" data-act="p-auto"' + (E.mode === 'auto' ? ' disabled' : '') + '>PŘEVZÍT AUTOMATEM</button></div>' +
       A.rateRow() + A.flashRow() + '</div>';
@@ -2743,7 +2756,12 @@ body{height:auto;min-height:100dvh}
     var cur = U.$('#cursor'), e = E.curEntry();
     if (cur && e && !A.drag) { var T = P.timeline(e.round).total || 1; cur.style.left = Math.min(100, A.roundPos() / T * 100).toFixed(2) + '%'; }
     var vr = U.$('#volR');
-    if (vr && document.activeElement !== vr) { var g = Math.round((E.mode === 'manual' ? E.manualVol : (c.kind === 'item' && !E.paused ? E.currentGain() : E.vol)) * 100); vr.value = g; U.$('#volV').textContent = g + ' %'; }
+    // ukazatel = co je opravdu slyšet: tanec (i útlum a ztišení v pauze), jinak ambient nebo fanfára, jinak ticho
+    if (vr && document.activeElement !== vr && !A._volDrag) {
+      var lv = E.audible(), vm = U.$('#volM');
+      vr.value = Math.round(lv.v * 100); U.$('#volV').textContent = Math.round(lv.v * 100) + ' %';
+      if (vm) { vm.textContent = lv.src === 'dance' ? (E.mode === 'auto' ? 'AUTO' : 'MANUÁL') : lv.src === 'amb' ? 'AMBIENT' : lv.src === 'spec' ? 'FANFÁRA' : 'TICHO'; vm.className = 'mode ' + (lv.src === 'dance' ? (E.mode === 'auto' ? 'auto' : 'man') : lv.src === 'amb' ? 'amb' : lv.src === 'spec' ? 'spec' : 'off'); }
+    }
   };
 
   /* =================== EDITOR =================== */
@@ -3108,7 +3126,7 @@ body{height:auto;min-height:100dvh}
   document.addEventListener('input', function (ev) {
     var t = ev.target;
     if (t.dataset.actInput === 'startvol') { A.startVol = +t.value; U.$('#volTxt').textContent = t.value + ' %'; return; }
-    if (t.dataset.actInput === 'vol') { E.setManual(+t.value / 100); U.$('#volV').textContent = t.value + ' %'; return; }
+    if (t.dataset.actInput === 'vol') { E.setManual(+t.value / 100); U.$('#volV').textContent = t.value + ' %'; clearTimeout(A._volDragT); A._volDrag = true; A._volDragT = setTimeout(function () { A._volDrag = false; }, 700); return; }
     if (t.dataset.actInput === 'rate') { E.setRate(+t.value / 100); A.syncRate(); return; }
     if (t.dataset.actInput === 'fvol') { F.setVol(+t.value / 100); U.$('#fvolV').textContent = t.value + ' %'; return; }
     if (t.dataset.f && (t.type === 'text')) field(t, false);
